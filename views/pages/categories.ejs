@@ -1,62 +1,154 @@
-<div class="categories-page">
+<div class="categories-page categories-showcase">
 
-    <!-- Page Header -->
-    <header class="info-hero">
-        <span class="info-eyebrow">Explore Stays</span>
-        <h1 class="info-title">Browse by Category</h1>
-        <p class="info-subtitle">
-            Find the exact kind of stay you are looking for - from luxury private villas and beach resorts to boutique hotels and cozy guesthouses.
+    <!-- Editorial Hero Header -->
+    <header class="cat-hero">
+        <span class="cat-eyebrow">
+            <%- include('../partials/brand-mark.ejs') %>
+            <span>Explore Stays</span>
+        </span>
+        <h1 class="cat-title">Browse by Category.</h1>
+        <p class="cat-subtitle">
+            Find the exact kind of stay you are looking for. From private coastal villas and scenic resorts to modern apartments and heritage guesthouses.
         </p>
-
-        <!-- Quick Category Jump Links -->
-        <nav class="category-pills" aria-label="Jump to category">
-            <% for (let category of categories) { %>
-                <a href="#cat-<%= category.type %>" class="category-pill"><%= category.heading %></a>
-            <% } %>
-        </nav>
+        <div class="cat-meta-strip" aria-label="Collection highlights">
+            <span class="cat-meta-item"><%= categories.length %> Stay Styles</span>
+            <span class="cat-meta-dot" aria-hidden="true"></span>
+            <span class="cat-meta-item">Verified Properties</span>
+            <span class="cat-meta-dot" aria-hidden="true"></span>
+            <span class="cat-meta-item">Instant Availability</span>
+        </div>
     </header>
 
-    <!-- Category-Wise Sections -->
-    <% for (let category of categories) { %>
-        <section class="category-section" id="cat-<%= category.type %>">
-
-            <div class="category-section-head">
-                <div>
-                    <h2 class="category-heading"><%= category.heading %></h2>
-                    <p class="category-desc"><%= category.description %></p>
-                </div>
-
+    <!-- Floating Frosted-Glass Category Jump Dock -->
+    <div class="cat-dock-wrap">
+        <nav class="cat-dock" aria-label="Jump to category" data-cat-dock>
+            <% for (let i = 0; i < categories.length; i++) { %>
+                <% const category = categories[i]; %>
                 <a
-                    href="/listings?type=<%= category.type %>&price=Any+Price&sort=Low+to+High"
-                    class="category-view-all"
+                    href="#cat-<%= category.type %>"
+                    class="cat-dock-pill <%= i === 0 ? 'is-active' : '' %>"
+                    data-cat-link="cat-<%= category.type %>"
                 >
-                    View all <%= category.heading %> &rarr;
+                    <span class="cat-pill-icon" aria-hidden="true">
+                        <% if (category.type === 'hotel') { %>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M16 10h2a2 2 0 0 1 2 2v9"></path><path d="M2 21h20"></path><path d="M8 7h1"></path><path d="M11 7h1"></path><path d="M8 11h1"></path><path d="M11 11h1"></path><path d="M8 15h4v6H8z"></path></svg>
+                        <% } else if (category.type === 'resort') { %>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6" r="2.5"></circle><path d="M2 18c2.2-1.4 4.3-1.4 6.5 0s4.3 1.4 6.5 0 4.3-1.4 7 0"></path><path d="M7 17V9"></path><path d="M7 9c-2.5 0-4.2 1-5 2.5"></path><path d="M7 9c2.5 0 4.2 1 5 2.5"></path><path d="M7 9c-.8-2.4-2.4-3.7-4.5-4"></path><path d="M7 9c.8-2.4 2.4-3.7 4.5-4"></path></svg>
+                        <% } else if (category.type === 'villa') { %>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg>
+                        <% } else if (category.type === 'apartment') { %>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 7h1"></path><path d="M14 7h1"></path><path d="M9 11h1"></path><path d="M14 11h1"></path><path d="M9 15h1"></path><path d="M14 15h1"></path><path d="M10 21v-3h4v3"></path></svg>
+                        <% } else if (category.type === 'guesthouse') { %>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 4l10 8"></path><path d="M5 10.5V20h14v-9.5"></path><path d="M12 13.5a2.2 2.2 0 1 0 0 .01z"></path><path d="M9 20v-2.2a3 3 0 0 1 6 0V20"></path></svg>
+                        <% } else { %>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v11"></path><path d="M21 7v11"></path><path d="M3 12h18"></path><path d="M3 16h18"></path><path d="M7 9.5h3"></path><path d="M14 9.5h3"></path></svg>
+                        <% } %>
+                    </span>
+                    <span><%= category.heading %></span>
                 </a>
-            </div>
-
-            <% if (category.properties.length === 0) { %>
-                <p class="empty-muted">No properties available in this category right now.</p>
-            <% } else { %>
-                <div class="category-cards-grid">
-                    <% for (let item of category.properties) { %>
-                        <article class="listing-card">
-                            <div class="listing-img-box">
-                                <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img">
-                                <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
-                            </div>
-
-                            <div class="listing-info">
-                                <h3 class="listing-title"><%= item.title %></h3>
-                                <p class="listing-location"><%= item.city %>, <%= item.state %></p>
-                                <p class="listing-price">From &#8377;<%= item.price_per_night %> <span>/ night</span></p>
-                                <a href="/listings/<%= item.ID %>" class="view-more-btn">View More</a>
-                            </div>
-                        </article>
-                    <% } %>
-                </div>
             <% } %>
+        </nav>
+    </div>
 
-        </section>
-    <% } %>
+    <!-- Category-Wise Editorial Sections -->
+    <div class="cat-sections-wrap">
+        <% for (let i = 0; i < categories.length; i++) { %>
+            <% const category = categories[i]; %>
+            <section
+                class="cat-section"
+                id="cat-<%= category.type %>"
+                data-cat-section="cat-<%= category.type %>"
+                data-cat-reveal
+            >
+                <div class="cat-section-head">
+                    <div class="cat-head-left">
+                        <div class="cat-icon-badge" aria-hidden="true">
+                            <% if (category.type === 'hotel') { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path><path d="M16 10h2a2 2 0 0 1 2 2v9"></path><path d="M2 21h20"></path><path d="M8 7h1"></path><path d="M11 7h1"></path><path d="M8 11h1"></path><path d="M11 11h1"></path><path d="M8 15h4v6H8z"></path></svg>
+                            <% } else if (category.type === 'resort') { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="6" r="2.5"></circle><path d="M2 18c2.2-1.4 4.3-1.4 6.5 0s4.3 1.4 6.5 0 4.3-1.4 7 0"></path><path d="M7 17V9"></path><path d="M7 9c-2.5 0-4.2 1-5 2.5"></path><path d="M7 9c2.5 0 4.2 1 5 2.5"></path><path d="M7 9c-.8-2.4-2.4-3.7-4.5-4"></path><path d="M7 9c.8-2.4 2.4-3.7 4.5-4"></path></svg>
+                            <% } else if (category.type === 'villa') { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg>
+                            <% } else if (category.type === 'apartment') { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M9 7h1"></path><path d="M14 7h1"></path><path d="M9 11h1"></path><path d="M14 11h1"></path><path d="M9 15h1"></path><path d="M14 15h1"></path><path d="M10 21v-3h4v3"></path></svg>
+                            <% } else if (category.type === 'guesthouse') { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 12 4l10 8"></path><path d="M5 10.5V20h14v-9.5"></path><path d="M12 13.5a2.2 2.2 0 1 0 0 .01z"></path><path d="M9 20v-2.2a3 3 0 0 1 6 0V20"></path></svg>
+                            <% } else { %>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v11"></path><path d="M21 7v11"></path><path d="M3 12h18"></path><path d="M3 16h18"></path><path d="M7 9.5h3"></path><path d="M14 9.5h3"></path></svg>
+                            <% } %>
+                        </div>
+                        <div class="cat-head-copy">
+                            <div class="cat-heading-row">
+                                <h2 class="cat-heading"><%= category.heading %></h2>
+                                <span class="cat-index-tag">0<%= i + 1 %></span>
+                            </div>
+                            <p class="cat-desc"><%= category.description %></p>
+                        </div>
+                    </div>
+
+                    <a
+                        href="/listings?type=<%= encodeURIComponent(category.type) %>&price=Any+Price&sort=Low+to+High"
+                        class="cat-view-all"
+                    >
+                        <span>View all <%= category.heading %></span>
+                        <svg class="cat-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+
+                <% if (category.properties.length === 0) { %>
+                    <div class="cat-empty-card">
+                        <p class="cat-empty-text">No properties available in <%= category.heading.toLowerCase() %> right now. Check back soon.</p>
+                    </div>
+                <% } else { %>
+                    <div class="cat-cards-grid">
+                        <% for (let item of category.properties) { %>
+                            <article class="listing-card cat-card">
+                                <a href="/listings/<%= item.ID %>" class="listing-img-box" aria-label="View <%= item.title %>">
+                                    <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy">
+                                    <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
+                                </a>
+
+                                <div class="listing-info">
+                                    <h3 class="listing-title">
+                                        <a href="/listings/<%= item.ID %>" class="listing-title-link"><%= item.title %></a>
+                                    </h3>
+                                    <p class="listing-location"><%= item.city %>, <%= item.state %></p>
+
+                                    <div class="listing-card-footer">
+                                        <p class="listing-price">
+                                            <span class="listing-price-from">From</span>
+                                            &#8377;<%= Number(item.price_per_night).toLocaleString("en-IN") %>
+                                            <span class="listing-price-unit">/ night</span>
+                                        </p>
+                                        <a href="/listings/<%= item.ID %>" class="listing-explore-pill">Explore &rarr;</a>
+                                    </div>
+                                </div>
+                            </article>
+                        <% } %>
+                    </div>
+                <% } %>
+            </section>
+        <% } %>
+    </div>
+
+    <!-- Bottom Studio Banner -->
+    <section class="cat-bottom-cta" data-cat-reveal>
+        <div class="cat-cta-content">
+            <span class="cat-cta-eyebrow">Curated Discovery</span>
+            <h2 class="cat-cta-title">Still deciding where to stay?</h2>
+            <p class="cat-cta-sub">
+                Filter across all verified stays by city, budget, and rating, or explore our most-loved Indian destinations.
+            </p>
+            <div class="cat-cta-actions">
+                <a href="/listings" class="cat-cta-primary">Browse All Stays</a>
+                <a href="/destinations" class="cat-cta-secondary">Popular Destinations &rarr;</a>
+            </div>
+        </div>
+    </section>
 
 </div>
+
+<script src="/js/categoriesMotion.js" defer></script>

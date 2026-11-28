@@ -549,6 +549,596 @@ body:has(.categories-page) {
 }
 
 /* ==========================================================================
+   Categories Showcase (/categories) — Clean Apple Store Editorial UI/UX
+   ========================================================================== */
+
+body:has(.categories-showcase) {
+    background-color: #f5f5f7;
+    background-image:
+        radial-gradient(ellipse 80% 420px at 50% -60px, rgba(0, 113, 227, 0.065), transparent 72%);
+    background-repeat: no-repeat;
+}
+
+.categories-showcase {
+    max-width: 1280px;
+    padding: 40px 18px 96px;
+}
+
+/* 1. Editorial Hero */
+.cat-hero {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto 30px;
+    animation: catHeroReveal 0.68s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+}
+
+@keyframes catHeroReveal {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.cat-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--apple-font-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.085em;
+    color: #0071e3;
+    background-color: rgba(0, 113, 227, 0.09);
+    border: 1px solid rgba(0, 113, 227, 0.13);
+    padding: 6px 14px;
+    border-radius: 9999px;
+    margin-bottom: 18px;
+}
+
+.cat-eyebrow .brand-mark-svg {
+    width: 15px;
+    height: 13.5px;
+    color: currentColor;
+}
+
+.cat-title {
+    font-family: var(--apple-font-display);
+    font-size: clamp(36px, 5.4vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.036em;
+    line-height: 1.05;
+    text-wrap: balance;
+    color: #1d1d1f;
+    margin: 0 0 16px;
+}
+
+.cat-subtitle {
+    font-family: var(--apple-font-text);
+    font-size: clamp(16.5px, 2vw, 19.5px);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.48;
+    text-wrap: pretty;
+    color: #6e6e73;
+    max-width: 610px;
+    margin: 0 auto 22px;
+}
+
+.cat-meta-strip {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--apple-font-text);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #86868b;
+}
+
+.cat-meta-dot {
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background-color: #c7c7cc;
+}
+
+/* 2. Sticky Floating Frosted-Glass Category Dock */
+.cat-dock-wrap {
+    position: sticky;
+    top: 14px;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 40px;
+    pointer-events: none;
+}
+
+.cat-dock {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    background-color: rgba(255, 255, 255, 0.82);
+    backdrop-filter: saturate(190%) blur(20px);
+    -webkit-backdrop-filter: saturate(190%) blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 9999px;
+    box-shadow:
+        0 10px 30px -10px rgba(15, 23, 42, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    transition: box-shadow 0.3s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cat-dock::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-dock.is-stuck {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow:
+        0 16px 38px -10px rgba(15, 23, 42, 0.16),
+        0 2px 8px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.cat-dock-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-family: var(--apple-font-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: #424245;
+    background-color: transparent;
+    padding: 9px 16px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.cat-pill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    opacity: 0.72;
+    transition: opacity 0.2s ease, transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+}
+
+.cat-pill-icon svg {
+    width: 15px;
+    height: 15px;
+}
+
+.cat-dock-pill:hover {
+    color: #1d1d1f;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.cat-dock-pill:hover .cat-pill-icon {
+    opacity: 1;
+}
+
+.cat-dock-pill.is-active {
+    color: #ffffff;
+    background-color: #1d1d1f;
+    box-shadow: 0 4px 14px -2px rgba(29, 29, 31, 0.32);
+}
+
+.cat-dock-pill.is-active .cat-pill-icon {
+    opacity: 1;
+}
+
+.cat-dock-pill:active {
+    transform: scale(0.96);
+    transition-duration: 0.12s;
+}
+
+/* 3. Editorial Category Sections */
+.cat-sections-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+}
+
+.cat-section {
+    padding-top: 40px;
+    border-top: 1px solid rgba(0, 0, 0, 0.065);
+    scroll-margin-top: 94px;
+}
+
+.cat-section:first-child {
+    padding-top: 8px;
+    border-top: none;
+}
+
+/* Progressive Scroll Reveal (only activates when JS sets .has-cat-motion) */
+.has-cat-motion [data-cat-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+        opacity 0.62s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.62s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.has-cat-motion [data-cat-reveal].is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.cat-section-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.cat-head-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.cat-icon-badge {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #f5f7fb 100%);
+    border: 1px solid rgba(0, 0, 0, 0.065);
+    box-shadow:
+        0 4px 14px -4px rgba(15, 23, 42, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    color: #0071e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.cat-icon-badge svg {
+    width: 21px;
+    height: 21px;
+}
+
+.cat-head-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cat-heading-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.cat-heading {
+    font-family: var(--apple-font-display);
+    font-size: clamp(25px, 3.2vw, 34px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.cat-index-tag {
+    font-family: var(--apple-font-text);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: #86868b;
+}
+
+.cat-desc {
+    font-family: var(--apple-font-text);
+    font-size: 15.5px;
+    font-weight: 400;
+    letter-spacing: -0.011em;
+    line-height: 1.48;
+    color: #6e6e73;
+    margin: 0;
+    max-width: 560px;
+}
+
+.cat-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--apple-font-text);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    color: #0071e3;
+    background-color: rgba(0, 113, 227, 0.085);
+    border: 1px solid rgba(0, 113, 227, 0.12);
+    padding: 9px 18px;
+    border-radius: 9999px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+}
+
+.cat-arrow {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+}
+
+.cat-view-all:hover {
+    background-color: #0071e3;
+    border-color: #0071e3;
+    color: #ffffff;
+    box-shadow: 0 8px 22px -4px rgba(0, 113, 227, 0.34);
+    transform: translateY(-1px);
+}
+
+.cat-view-all:hover .cat-arrow {
+    transform: translateX(3px);
+}
+
+.cat-view-all:active {
+    transform: scale(0.965);
+    transition-duration: 0.12s;
+}
+
+/* 4. Cards Grid (Uses upgraded .listing-card + .listing-card-footer) */
+.cat-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.cat-cards-grid .cat-card {
+    animation: none;
+}
+
+.cat-cards-grid .listing-info {
+    padding: 18px 20px 20px;
+}
+
+.cat-cards-grid .listing-title {
+    font-size: 17px;
+}
+
+.cat-cards-grid .listing-location {
+    margin-bottom: 16px;
+}
+
+.cat-cards-grid .listing-price {
+    font-size: 17.5px;
+}
+
+.cat-cards-grid .listing-card-footer {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.cat-cards-grid .listing-explore-pill {
+    padding: 7px 13px;
+    font-size: 13px;
+}
+
+.cat-empty-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.055);
+    border-radius: 22px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+}
+
+.cat-empty-text {
+    font-size: 15px;
+    color: #6e6e73;
+    margin: 0;
+}
+
+/* 5. Bottom Deep Ocean Blue Studio CTA Banner */
+.cat-bottom-cta {
+    margin-top: 68px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 68% 80% at 50% 0%, rgba(41, 151, 255, 0.24), transparent 65%),
+        linear-gradient(160deg, #071d38 0%, #061830 55%, #041022 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
+    padding: 46px 24px;
+    text-align: center;
+    box-shadow:
+        0 26px 56px -18px rgba(4, 16, 34, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cat-cta-content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+}
+
+.cat-cta-eyebrow {
+    display: inline-block;
+    font-family: var(--apple-font-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #64d2ff;
+    margin-bottom: 12px;
+}
+
+.cat-cta-title {
+    font-family: var(--apple-font-display);
+    font-size: clamp(26px, 3.6vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: #f5f5f7;
+    margin: 0 0 12px;
+}
+
+.cat-cta-sub {
+    font-family: var(--apple-font-text);
+    font-size: 16px;
+    line-height: 1.52;
+    letter-spacing: -0.011em;
+    color: rgba(245, 245, 247, 0.72);
+    margin: 0 0 26px;
+}
+
+.cat-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.cat-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--apple-font-text);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    background-color: #0071e3;
+    padding: 12px 26px;
+    border-radius: 9999px;
+    text-decoration: none;
+    box-shadow: 0 8px 22px -4px rgba(0, 113, 227, 0.45);
+    transition:
+        background-color 0.22s ease,
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.22s ease;
+}
+
+.cat-cta-primary:hover {
+    background-color: #1482f0;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 28px -4px rgba(0, 113, 227, 0.55);
+}
+
+.cat-cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--apple-font-text);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #f5f5f7;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 11px 24px;
+    border-radius: 9999px;
+    text-decoration: none;
+    transition:
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+}
+
+.cat-cta-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.38);
+    transform: translateY(-1px);
+}
+
+.cat-cta-primary:active,
+.cat-cta-secondary:active {
+    transform: scale(0.965);
+    transition-duration: 0.12s;
+}
+
+/* Responsive Breakpoints for Categories Showcase */
+@media (min-width: 640px) {
+    .cat-section-head {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .cat-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .cat-bottom-cta {
+        padding: 58px 40px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .categories-showcase {
+        padding: 58px 28px 112px;
+    }
+
+    .cat-hero {
+        margin-bottom: 36px;
+    }
+
+    .cat-dock-wrap {
+        margin-bottom: 48px;
+    }
+
+    .cat-sections-wrap {
+        gap: 64px;
+    }
+
+    .cat-section {
+        padding-top: 48px;
+    }
+
+    .cat-cards-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cat-hero,
+    .has-cat-motion [data-cat-reveal] {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================================
    Popular Destinations Page (/destinations) - Mobile-First Apple-Like UI
    ========================================================================== */
 
