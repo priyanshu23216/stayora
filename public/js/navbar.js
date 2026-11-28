@@ -26,24 +26,60 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Modern Apple-style flash notification dismiss + gentle auto-hide
-    const flashToasts = document.querySelectorAll(".flash-toast");
-    for (let toast of flashToasts) {
+    // Modern Apple-style flash notification — smooth post-paint entrance, hover-pause & gentle exit
+    const flashToasts = Array.from(document.querySelectorAll(".flash-toast"));
+    flashToasts.forEach((toast, idx) => {
         const closeBtn = toast.querySelector(".flash-close");
+        let dismissed = false;
+        let remainingMs = 5000;
+        let startedAt = Date.now();
+        let hideTimer = null;
 
         const dismissToast = () => {
+            if (dismissed) return;
+            dismissed = true;
+            if (hideTimer) window.clearTimeout(hideTimer);
+            toast.classList.remove("is-visible");
             toast.classList.add("is-hiding");
             window.setTimeout(() => {
                 toast.remove();
-            }, 220);
+            }, 360);
         };
+
+        const scheduleHide = (delay) => {
+            if (dismissed) return;
+            startedAt = Date.now();
+            hideTimer = window.setTimeout(dismissToast, Math.max(delay, 300));
+        };
+
+        // Wait for initial page paint to settle before gliding in (prevents frame-drop stutter on redirect)
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                window.setTimeout(() => {
+                    if (!dismissed) {
+                        toast.classList.add("is-visible");
+                        scheduleHide(remainingMs);
+                    }
+                }, 40 + idx * 75);
+            });
+        });
+
+        toast.addEventListener("pointerenter", () => {
+            if (dismissed || !hideTimer) return;
+            window.clearTimeout(hideTimer);
+            hideTimer = null;
+            remainingMs = Math.max(1200, remainingMs - (Date.now() - startedAt));
+        });
+
+        toast.addEventListener("pointerleave", () => {
+            if (dismissed || hideTimer) return;
+            scheduleHide(remainingMs);
+        });
 
         if (closeBtn) {
             closeBtn.addEventListener("click", dismissToast);
         }
-
-        window.setTimeout(dismissToast, 5000);
-    }
+    });
 
     // Auto-open and scroll to targeted <details> FAQ item (e.g. /help#hosting-guide)
     const openTargetedFaq = () => {
