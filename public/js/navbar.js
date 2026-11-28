@@ -204,21 +204,33 @@ document.addEventListener("DOMContentLoaded", () => {
         };
 
         const openPopover = () => {
+            const wasOpen = searchForm.classList.contains("is-open");
             filterCities();
-            searchForm.classList.add("is-open");
-            searchInput.setAttribute("aria-expanded", "true");
+            if (!wasOpen) {
+                document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "navbar" } }));
+                searchForm.classList.add("is-open");
+                searchInput.setAttribute("aria-expanded", "true");
+            }
         };
 
         const closePopover = () => {
+            if (!searchForm.classList.contains("is-open")) return;
             searchForm.classList.remove("is-open");
             searchInput.setAttribute("aria-expanded", "false");
             setActiveIndex(-1);
         };
 
+        document.addEventListener("stayora:popover-open", (event) => {
+            if (event.detail && event.detail.source !== "navbar") {
+                closePopover();
+            }
+        });
+
         searchInput.addEventListener("focus", openPopover);
         searchInput.addEventListener("click", openPopover);
         searchInput.addEventListener("input", () => {
             if (!searchForm.classList.contains("is-open")) {
+                document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "navbar" } }));
                 searchForm.classList.add("is-open");
                 searchInput.setAttribute("aria-expanded", "true");
             }

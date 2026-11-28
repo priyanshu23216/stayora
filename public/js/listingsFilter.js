@@ -45,9 +45,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const selectOption = (opt) => {
             const val = opt.dataset.value || "";
             const label = opt.dataset.label || opt.textContent.trim();
+            const changed = valueEl.textContent !== label;
 
             hiddenInput.value = val;
             valueEl.textContent = label;
+
+            if (changed) {
+                valueEl.classList.remove("is-changing");
+                void valueEl.offsetWidth;
+                valueEl.classList.add("is-changing");
+            }
 
             const isDefault = val === "" || val === "All Types" || val === "Any Price";
             if (hiddenInput.name !== "sort") {
@@ -86,19 +93,48 @@ document.addEventListener("DOMContentLoaded", () => {
         const toggleMenu = () => {
             const willOpen = !group.classList.contains("is-open");
             closeAll(group);
+            if (willOpen) {
+                document.dispatchEvent(new CustomEvent("stayora:popover-open", { detail: { source: "listings" } }));
+            }
             group.classList.toggle("is-open", willOpen);
             trigger.setAttribute("aria-expanded", String(willOpen));
 
             if (willOpen && searchInput) {
                 searchInput.value = "";
                 filterMenuOptions();
-                window.setTimeout(() => searchInput.focus(), 40);
+                window.requestAnimationFrame(() => {
+                    searchInput.focus({ preventScroll: true });
+                });
             }
         };
 
         trigger.addEventListener("click", (event) => {
             event.stopPropagation();
             toggleMenu();
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+            const isOpen = group.classList.contains("is-open");
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                if (!isOpen) toggleMenu();
+                if (!searchInput) setHighlight(highlightIndex + 1);
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                if (!isOpen) toggleMenu();
+                if (!searchInput) {
+                    const visible = getVisibleOptions();
+                    setHighlight(highlightIndex <= 0 ? visible.length - 1 : highlightIndex - 1);
+                }
+            } else if (event.key === "Enter" && isOpen && !searchInput && highlightIndex >= 0) {
+                const visible = getVisibleOptions();
+                if (visible[highlightIndex]) {
+                    event.preventDefault();
+                    selectOption(visible[highlightIndex]);
+                }
+            } else if (event.key === "Escape" && isOpen) {
+                closeAll();
+            }
         });
 
         if (menuEl) {
@@ -138,6 +174,12 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
     }
+
+    document.addEventListener("stayora:popover-open", (event) => {
+        if (event.detail && event.detail.source !== "listings") {
+            closeAll();
+        }
+    });
 
     document.addEventListener("click", () => closeAll());
 
