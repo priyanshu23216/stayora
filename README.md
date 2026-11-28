@@ -20,7 +20,7 @@
   </p>
 
   <p>
-    <strong>Stayora</strong> is a full-stack hospitality marketplace engineered to connect travelers, property hosts, and platform administrators. Built with an 11-table MySQL relational schema, Redis session &amp; O(1) versioned query caching, race-condition-safe transactional room bookings with peak nightly occupancy checks, a <strong>My Bookings</strong> dashboard with policy-snapshotted cancellations, auto check-out completion sync &amp; verified guest reviews, a complete Host Portal (Property &amp; Room CRUD, automatic re-moderation on edits, and a <strong>Guest Bookings &amp; Revenue</strong> dashboard), an Admin Moderation Portal (Approve / Reject / Host Verification with strict separation of duties and automated emails), Popular Destinations &amp; Category discovery pages, Cloudinary multi-image uploads with binary magic-byte validation, login-time synchronizer-token CSRF protection, strict RBAC &amp; IDOR/BOLA protection, atomic Redis Lua rate limiters, Zod + regex validation, and verified Google OAuth 2.0.
+    <strong>Stayora</strong> is a full-stack hospitality marketplace engineered to connect travelers, property hosts, and platform administrators. Built with an 11-table MySQL relational schema, Redis session &amp; O(1) versioned query caching with MySQL fallback, race-condition-safe transactional <strong>multi-room</strong> bookings with peak nightly occupancy checks, a <strong>My Bookings</strong> dashboard with policy-snapshotted cancellations, auto check-out sync &amp; verified guest reviews, a complete Host Portal (Property &amp; Room CRUD, automatic re-moderation on edits, and a <strong>Guest Bookings &amp; Revenue</strong> dashboard), an Admin Moderation Portal (Approve / Reject / Host Verification with strict separation of duties and automated emails), Apple-inspired Liquid Glass &amp; Spotlight discovery UX, Cloudinary multi-image uploads with binary magic-byte validation, login-time synchronizer-token CSRF protection, strict RBAC &amp; IDOR/BOLA guards, atomic Redis Lua rate limiters, per-signup UUID OTP sessions, Zod + regex validation, and state-verified Google OAuth 2.0.
   </p>
 
 </div>
@@ -29,13 +29,13 @@
 
 ## 📌 Architectural Highlights
 
-- **Clean Hospitality Relational Model:** 11-table MySQL schema with foreign keys and relational integrity across `users`, `properties`, `rooms`, photo galleries, `amenities`, `review` (with `UNIQUE KEY (BOOKING_ID)` &amp; `CHECK (RATING BETWEEN 1 AND 5)`), `bookings`, and `payments` — including `bookings.cancellation_policy` snapshots and `users.session_version` for instant cross-device session revocation.
-- **Complete Host Portal — Property/Room CRUD &amp; Guest Bookings (`/host`):** Full property management (`/host/dashboard`, create, view more, edit, delete), nested room management (`/host/listings/:propertyId/rooms/*`), and a dedicated **Guest Bookings** management console (`/host/bookings`) featuring auto check-out completion sync, 4 KPI cards (All, Upcoming &amp; Ongoing, Completed, **Earned Revenue** excluding cancellations), segmented status tabs, IDOR-safe property filter dropdown, guest contact details (name, email, phone), booking references, and deterministic 10-per-page pagination. All property/room writes use transactional MySQL queries, pessimistic `FOR UPDATE` locks, automatic property stat syncing, post-approval re-moderation, active-booking guards, and Apple-like frosted-glass confirmation modals.
+- **Clean Hospitality Relational Model:** 11-table MySQL schema with foreign keys and relational integrity across `users`, `properties`, `rooms`, photo galleries, `amenities`, `review` (with `UNIQUE KEY (BOOKING_ID)` &amp; `CHECK (RATING BETWEEN 1 AND 5)`), `bookings`, and `payments` — including `bookings.rooms_count` for multi-room reservations, `bookings.cancellation_policy` snapshots, and `users.session_version` for instant cross-device session revocation.
+- **Complete Host Portal — Property/Room CRUD &amp; Guest Bookings (`/host`):** Full property management (`/host/dashboard`, create, view more, edit, delete), nested room management (`/host/listings/:propertyId/rooms/*`), and a dedicated **Guest Bookings** management console (`/host/bookings`) featuring auto check-out completion sync, 4 KPI cards (All, Upcoming &amp; Ongoing, Completed, **Earned Revenue** excluding cancellations), segmented status tabs, IDOR-safe property filter dropdown, multi-room counts, guest contact details (name, email, phone), booking references, and deterministic 10-per-page pagination. All property/room writes use transactional MySQL queries, pessimistic `FOR UPDATE` locks, automatic property stat syncing, post-approval re-moderation, active-booking guards, and Apple-like frosted-glass confirmation modals.
 - **Admin Moderation Portal &amp; Separation of Duties (`/admin`):** Role-protected moderation panel (`/admin/dashboard`) with KPI summary cards, segmented `All` / `Pending` / `Approved` / `Rejected` tabs, 12-per-page pagination, full property/room review pages (`/admin/listings/:propertyId`), **Approve** (blocked if 0 bookable rooms exist, with automated host notification email), Apple-like **Reject / Delist** modal with Zod-validated reasons &amp; active-booking warning alerts, and atomic **Verified Host** badge toggling (`users.is_host_verified`). Admin accounts follow strict separation of duties — blocked from bookings, reviews, host upgrades, and Google OAuth auto-linking.
-- **Race-Condition-Safe Booking Engine &amp; Confirmation Emails (`/bookings`):** End-to-end room reservation flow (`/bookings/new/:roomId`) powered by MySQL ACID transactions, pessimistic row-level locking (`SELECT ... FOR UPDATE`), **peak nightly occupancy** calculation across `[checkIn, checkOut)` (avoiding false sold-out blocks on sequential stays), strict calendar-date &amp; stay-horizon bounds (max 60 nights, max 365 days advance, max 15 active bookings per user), same-day check-in cutoff enforcement, double-submit protection (client + server), `bookings.cancellation_policy` snapshotting, backend price calculation, host self-booking prevention, and non-blocking confirmation emails (`utils/mailer.js`).
-- **My Bookings, Policy-Snapshotted Cancellations &amp; Verified Guest Reviews (`/guest/dashboard`):** Accessible to guests and hosts (`isLoggedIn` + `isGuest`). Features live MySQL reads, timezone-consistent auto check-out completion sync (`confirmed` → `completed`), live `Ongoing` stay detection, 4 KPI cards, segmented tabs, 10-per-page pagination, and a frosted-glass cancellation modal powered by `utils/cancellationPolicy.js` (Flexible 24h, Free 48h, 4-tier Moderate 5d/3d/48h, and Strict 7d slabs). Completed stays unlock a **1-time Verified Review Modal** (1–5 star picker + 10–1000 char comment) protected by Zod validation, rate limiting, ownership + `completed`-only checks, DB `UNIQUE KEY (BOOKING_ID)` race protection, and instant property/listings cache refresh.
-- **Property, Category &amp; Popular Destinations Discovery:** Unified, hang-proof, HPP-safe stays catalog (`/listings`) with city autocomplete, persistent property type/price/sort filters, URL-encoded pagination, **Popular Destinations** showcase (`/destinations` — top cities by stay count with starting `₹` prices), **Category Discovery** (`/categories`), and full stay detail views (`/listings/:id`) showcasing photo galleries, verified host badges, amenities, room tiers, and newest-first star-rated reviews.
-- **High-Performance Redis Layer &amp; O(1) Cache Invalidation:** Redis-backed session persistence (`ioredis` + `connect-redis`), OTP/reset-token storage, 10-minute TTL caching for `/listings`, `/categories` (`categories:all`), `/destinations` (`destinations:popular`), and `/listings/:id` (`property:${id}`), using an **O(1) version counter** (`stayora:listings:version`) instead of blocking `KEYS *` scans — automatically invalidated across all host CRUD, admin moderation, and guest review mutations, and never caching empty queries to prevent cache-bombing DoS.
+- **Race-Condition-Safe Multi-Room Booking Engine &amp; Confirmation Emails (`/bookings`):** End-to-end room reservation flow (`/bookings/new/:roomId`) supporting **multiple rooms of a room type in a single booking** (`bookings.rooms_count`, subject to live availability and scaled capacity `CAPACITY × roomsCount`). Powered by MySQL ACID transactions, pessimistic row-level locking (`SELECT ... FOR UPDATE`), **peak nightly occupancy** calculation across `[checkIn, checkOut)` summing `rooms_count` (avoiding false sold-out blocks on sequential stays), strict calendar-date &amp; stay-horizon bounds (max 60 nights, max 365 days advance, max 15 active bookings per user), same-day check-in cutoff enforcement, double-submit protection (client + server), `bookings.cancellation_policy` snapshotting, backend price calculation (`nights × price × roomsCount`), host self-booking prevention, and non-blocking confirmation emails (`utils/mailer.js`).
+- **My Bookings, Policy-Snapshotted Cancellations &amp; Verified Guest Reviews (`/guest/dashboard`):** Accessible to guests and hosts (`isLoggedIn` + `isGuest`). Features live MySQL reads, timezone-consistent auto check-out completion sync (`confirmed` → `completed`), live `Ongoing` stay detection, room-count badges, 4 KPI cards, segmented tabs, 10-per-page pagination, and a frosted-glass cancellation modal powered by `utils/cancellationPolicy.js` (Flexible 24h, Free 48h, 4-tier Moderate 5d/3d/48h, and Strict 7d slabs). Completed stays unlock a **1-time Verified Review Modal** (1–5 star picker + 10–1000 char comment) protected by Zod validation, rate limiting, ownership + `completed`-only checks, DB `UNIQUE KEY (BOOKING_ID)` race protection, and instant property/listings cache refresh.
+- **Property, Category &amp; Popular Destinations Discovery:** Unified, hang-proof, HPP-safe stays catalog (`/listings`) featuring an Apple Spotlight destination popover in the navbar (`navbar.js`) and a custom frosted-glass segmented filter capsule (`listingsFilter.js` — searchable Destination filter, Property Type, Price Range, Sort By) with spring animations and URL-encoded pagination, **Popular Destinations** showcase (`/destinations` — top cities by stay count with starting `₹` prices), **Category Discovery** (`/categories`), and full stay detail views (`/listings/:id`) showcasing photo galleries, verified host badges, amenities, room tiers, and newest-first star-rated reviews.
+- **High-Performance Redis Layer, O(1) Invalidation &amp; Graceful Fallback:** Redis-backed session persistence (`ioredis` with `maxRetriesPerRequest: 3` + `connect-redis`), OTP/reset-token storage, 10-minute TTL caching for `/listings`, `/categories` (`categories:all`), `/destinations` (`destinations:popular`), and `/listings/:id` (`property:${id}`), using an **O(1) version counter** (`stayora:listings:version`) instead of blocking `KEYS *` scans — automatically invalidated across all host CRUD, admin moderation, and guest review mutations, falling back cleanly to live MySQL reads if Redis is temporarily unavailable, and never caching empty queries to prevent cache-bombing DoS.
 
 ---
 
@@ -46,16 +46,16 @@ Stayora implements **Defense in Depth** across every layer of the request pipeli
 ### 1. CSRF, Cross-Origin & Session Cookie Protection (`middlewares/csrf.js`, `config/session.js`, `server.js`)
 - **Zero Session & Zero CSRF Token Creation on `GET`:** Unauthenticated `GET` requests (including `/favicon.ico` and `/.well-known` probes) never create a Redis session or cookie (`saveUninitialized: false`, conditional flash reads), preventing Redis session-flooding DoS. Even for logged-in users, `GET` requests **never generate** CSRF tokens — `csrfProtection` only reads an existing `req.session.csrfToken` into `res.locals.csrfToken`.
 - **Login-Time Synchronizer Token Pattern:** A 256-bit cryptographically random CSRF token (`crypto.randomBytes(32)`) is generated **once inside the Redis session when authentication succeeds** (`POST /authenticate/login/verify`, `POST /authenticate/signup/verify-otp`, and `GET /authenticate/google/callback`), embedded via `<input type="hidden" name="_csrf">` across all state-changing EJS forms, and verified with `crypto.timingSafeEqual` on every authenticated `POST`, `PUT`, `PATCH`, and `DELETE` request.
-- **Origin / Referer Verification & Proxy Hardening:** Pre-auth `POST` routes (login, signup, OTP, forgot/reset password) enforce same-origin (`Origin` / `Referer` host === server `Host`) without false `_csrf` lockouts; all authenticated mutations enforce **both** `Origin`/`Referer` and `_csrf`. Supports `X-Forwarded-Host` (strictly when `TRUST_PROXY=1` or `NODE_ENV=production`) and explicit `:80`/`:443` ports while rejecting cross-origin and `Origin: null` requests (`403 Forbidden`).
+- **Fail-Closed Origin / Referer Verification & Proxy Hardening:** Pre-auth `POST` routes (login, signup, OTP, forgot/reset password) enforce same-origin (`Origin` / `Referer` host === server `Host`) and **fail closed** (`403 Forbidden`) when both `Origin` and `Referer` are missing, cross-origin, or `Origin: null`; all authenticated mutations enforce **both** `Origin`/`Referer` and `_csrf`. Supports `X-Forwarded-Host` (strictly when `TRUST_PROXY=1` or `NODE_ENV=production`) and explicit `:80`/`:443` ports.
 - **Browser-Safe `Referrer-Policy`:** Configures Helmet with `Referrer-Policy: strict-origin-when-cross-origin` (instead of Helmet's `no-referrer` default) so browsers send the real `Origin` on same-site `POST` forms while stripping paths/tokens on cross-origin navigations and HTTPS→HTTP downgrades.
 - **Multipart Bypass Prevention:** `multipart/form-data` CSRF deferral is strictly restricted to an explicit allowlist of the 4 Multer host upload routes (which run `verifyCsrfToken` immediately after Multer); all other routes reject multipart requests without a valid CSRF token (`403 Forbidden`).
 - **Strict Session Cookies:** Custom cookie name (`stayora.sid`), `httpOnly: true`, `sameSite: "lax"`, `secure: true` in production, 7-day expiry, `trust proxy` support, and startup `SESSION_SECRET` minimum-length enforcement.
 - **Safe HTTP Methods Only:** All state-mutating actions (`POST /listings/update/host`, `POST /authenticate/logout`, approve/reject/delete/cancel) require `POST` / `PUT` / `PATCH` / `DELETE` — zero state changes on `GET`.
 
 ### 2. Authentication, OTP & Session Security (`routes/authentication.js`, `config/passport.js`)
-- **OTP Brute-Force Lockout & Cleanup:** IP + email rate limiting on `/signup/verify-otp` and `/signup/resend-otp`; **5 failed guesses** immediately invalidate and delete the OTP in Redis; timing-safe SHA-256 hash comparison; all pending Redis keys are consumed and deleted upon successful registration.
+- **Isolated Per-Signup OTP Sessions, Lockout & Alias Protection:** Each signup attempt creates an isolated UUID `signupId` with a short request reference code (`refCode`) shown in both the OTP email and verification screen so concurrent signups never overwrite each other. Protected by IP + email rate limiting using **Gmail dot &amp; `+alias` normalization** (`normalizeEmailForRateLimit`) to block alias spam bypasses; **5 failed guesses** immediately invalidate and delete the OTP in Redis; timing-safe SHA-256 hash comparison; all pending Redis keys are consumed and deleted upon successful registration.
 - **Instant Cross-Device Session Revocation:** `users.session_version` is embedded in Passport serialization and verified on every request in `deserializeUser`. Password resets atomically increment `session_version`, immediately invalidating all previously logged-in sessions.
-- **Hardened Local & Google OAuth 2.0:** 12-round `bcrypt` hashing with strict 72-byte password cap (preventing bcrypt silent truncation and CPU DoS), `IS_VERIFIED` check, uniform login error messaging, verified Google email enforcement (`email_verified === true`), blocking silent OAuth auto-linking for `admin` accounts, and optional `FOUNDER_EMAIL` Jarvis-style admin welcome toast.
+- **Hardened Local & State-Verified Google OAuth 2.0:** 12-round `bcrypt` hashing with strict 72-byte password cap (preventing bcrypt silent truncation and CPU DoS), `IS_VERIFIED` check, uniform login error messaging, `state: true` OAuth CSRF protection on `passport-google-oauth20`, verified Google email enforcement (`email_verified === true`), blocking silent OAuth auto-linking for `admin` accounts, and optional `FOUNDER_EMAIL` Jarvis-style admin welcome toast.
 - **Timing-Safe Password Recovery:** 32-byte SHA-256 hashed Redis reset tokens (10-min TTL) with asynchronous email dispatch to eliminate SMTP response-time user enumeration.
 - **Atomic Redis Lua Rate Limiters (`utils/redisHelpers.js`):** All auth, OTP, booking, review, and host upload rate limiters execute an atomic Lua `INCR` + `EXPIRE` script so crashes can never leave permanent lockout keys; login counters are keyed per `(IP + email)` and cleared on successful login to prevent remote account-lockout DoS.
 
@@ -77,7 +77,7 @@ Stayora implements **Defense in Depth** across every layer of the request pipeli
 | `property_images` | High-resolution property showcase galleries and exterior photographs. |
 | `rooms` | Room categories, guest capacities, total room inventory counts (`TOTAL_ROOMS`), and nightly pricing tiers. |
 | `room_images` | Interior room photographs and gallery thumbnails. |
-| `bookings` | Reservation lifecycles tracking check-in, check-out, guest count, total amount, snapshotted `cancellation_policy`, and status (`pending`, `confirmed`, `cancelled`, `completed`). |
+| `bookings` | Reservation lifecycles tracking check-in, check-out, guest count, `rooms_count` (multi-room bookings), total amount, snapshotted `cancellation_policy`, and status (`pending`, `confirmed`, `cancelled`, `completed`). |
 | `review` | Verified guest ratings, stay feedback, and property reviews linked to completed bookings. |
 | `amenities` | Master catalogue of property-level (`property`) and room-level (`room`) amenities. |
 | `property_amenities` | Junction table mapping property-wide amenities (`property_id` → `properties.ID`). |
@@ -89,9 +89,9 @@ Stayora implements **Defense in Depth** across every layer of the request pipeli
 ## 🛠️ Technology Stack
 
 ### Frontend & Client Experience
-- **Templating:** EJS (Embedded JavaScript) with `express-ejs-layouts`
-- **Design System:** Clean Apple-inspired mobile-first UI with **Inter** / SF Pro typography, frosted-glass modals, segmented filter controls, and responsive sticky navigation across homepage, auth flows, discovery, checkout, My Bookings dashboard, host dashboard, admin portal, and branded error pages
-- **Client Scripts:** CSP-compliant external Vanilla JavaScript (`navbar.js`, `signupValidate.js`, `resetPassValidate.js`, `resendOTP.js`, `bookingPrice.js`, `guestBookings.js`, `hostBookings.js`, `hostNewListing.js`, `hostProperty.js`, `hostRoomForm.js`, `adminReview.js`)
+- **Templating:** EJS (Embedded JavaScript) with `express-ejs-layouts` and a shared inline SVG brand mark (`views/partials/brand-mark.ejs`)
+- **Design System:** Clean Apple-inspired mobile-first UI with **Inter** / SF Pro typography, sticky translucent Liquid Glass navigation on the homepage (with SVG optical refraction) &amp; clean static dark glass on inner pages, Apple Spotlight destination popover, custom frosted-glass segmented filter dropdowns with spring animations, frosted-glass modals, and branded error pages
+- **Client Scripts:** CSP-compliant external Vanilla JavaScript (`navbar.js`, `listingsFilter.js`, `signupValidate.js`, `resetPassValidate.js`, `resendOTP.js`, `bookingPrice.js`, `guestBookings.js`, `hostBookings.js`, `hostNewListing.js`, `hostProperty.js`, `hostRoomForm.js`, `adminReview.js`)
 
 ### Backend Engineering
 - **Runtime:** Node.js (v20+, ES Modules)
@@ -118,44 +118,44 @@ Stayora/
 │   ├── cloudinary.js          # Cloudinary SDK configuration
 │   ├── db.js                  # MySQL connection pool configuration
 │   ├── multer.js              # Multer memory storage with MIME filter & 5 MB limit
-│   ├── passport.js            # Local & verified Google OAuth strategies + session_version check
-│   ├── redis.js               # Redis client & cache settings
+│   ├── passport.js            # Local & state-verified Google OAuth strategies + session_version check
+│   ├── redis.js               # Redis client (maxRetriesPerRequest: 3) & cache settings
 │   └── session.js             # Express-session (stayora.sid, SameSite=Lax, HttpOnly) & RedisStore
 ├── middlewares/               # Shared Express middlewares
 │   ├── auth.js                # Auth, RBAC guards (isLoggedIn, isHost, isGuest, isAdmin) & UUID helper
-│   └── csrf.js                # Synchronizer-token CSRF, Origin/Referer check & multipart allowlist
+│   └── csrf.js                # Synchronizer-token CSRF, fail-closed Origin/Referer check & multipart allowlist
 ├── routes/                    # Modular Express route handlers
-│   ├── authentication.js      # Auth (Signup, OTP lockout, Login, OAuth, Password Recovery, POST Logout)
-│   ├── listings.js            # Unified hang-proof stays discovery, O(1) cache & POST host upgrade
-│   ├── booking.js             # Room checkout, ACID peak-occupancy engine & policy snapshotting
+│   ├── authentication.js      # Auth (Signup, isolated signupId OTP + lockout, Login, OAuth, Password Recovery, POST Logout)
+│   ├── listings.js            # Unified hang-proof stays discovery, O(1) cache with MySQL fallback & POST host upgrade
+│   ├── booking.js             # Multi-room checkout, ACID peak-occupancy engine & policy snapshotting
 │   ├── host.js                # Protected Host Dashboard, Guest Bookings (/host/bookings), Property/Room CRUD & re-moderation
 │   ├── admin.js               # Protected Admin Dashboard, Approve/Reject moderation & atomic host verify
 │   ├── guest.js               # Protected My Bookings dashboard, auto check-out sync, transactional cancel & verified reviews
 │   └── pages.js               # Popular Destinations (/destinations), Categories (/categories) & Company/Support/Legal pages
 ├── scripts/                   # Utility & database scripts
-│   ├── migrate-security.js    # Idempotent migration adding bookings.cancellation_policy & users.session_version
+│   ├── migrate-security.js    # Idempotent migration adding bookings.cancellation_policy, users.session_version & bookings.rooms_count
 │   └── seed.js                # Seeds 2,000 properties, rooms, users & 3,000 reviews (blocked in production)
 ├── utils/                     # Reusable utilities and validators
 │   ├── cancellationPolicy.js  # Safe date/timestamp helpers & multi-tier refund eligibility engine
 │   ├── cloudinaryUpload.js    # Streams Multer buffers to Cloudinary CDN + rollback cleanup helper
 │   ├── imageValidation.js     # Binary magic-byte validator for JPEG, PNG, WEBP & AVIF buffers
-│   ├── mailer.js              # HTML-escaped transactional emails (OTP, booking, cancellation, moderation, alerts)
+│   ├── mailer.js              # HTML-escaped transactional emails (OTP w/ refCode, multi-room booking, cancellation, moderation, alerts)
 │   ├── redisHelpers.js        # Atomic Lua INCR+EXPIRE rate limiter & O(1) listings/categories/destinations cache invalidation
-│   └── validator.js           # Zod & regex schemas for auth, bookings, reviews, properties, rooms & admin
+│   └── validator.js           # Zod & regex schemas for auth, signupId OTP, multi-room bookings, reviews, properties, rooms & admin
 ├── public/                    # Static assets
 │   ├── css/                   # Apple-like stylesheets (navbar, home, listings, show, booking, guest, host, admin, pages, auth, footer)
-│   ├── images/                # Editorial homepage imagery (hero & spotlight assets)
-│   └── js/                    # External CSP-safe scripts (navbar, signupValidate, resetPassValidate, resendOTP, bookingPrice, guestBookings, hostBookings, host*, adminReview)
+│   ├── images/                # Brand SVG marks (favicon.svg, logo-mark.svg) & editorial homepage imagery (hero & spotlight assets)
+│   └── js/                    # External CSP-safe scripts (navbar, listingsFilter, signupValidate, resetPassValidate, resendOTP, bookingPrice, guestBookings, hostBookings, host*, adminReview)
 ├── views/                     # EJS template views (all state-changing forms include hidden _csrf tokens)
 │   ├── admin/                 # Admin Portal views (dashboard.ejs, show.ejs)
 │   ├── auth/                  # Auth views (login, signup, enter-otp, forgot-password, reset-password)
 │   ├── bookings/              # Room checkout view (new.ejs)
 │   ├── guest/                 # My Bookings view (dashboard.ejs) with Cancel & Verified Review Modals
 │   ├── host/                  # Host Portal views (dashboard, bookings, new, show, edit, rooms/new, rooms/edit)
-│   ├── layouts/               # Master layout (boilerplate.ejs)
+│   ├── layouts/               # Master layout (boilerplate.ejs) with shared SVG Liquid Glass lens defs
 │   ├── listings/              # Stays catalog & property detail views (listings.ejs, show.ejs)
 │   ├── pages/                 # Editorial info, discovery, legal & error views (about, categories, contact, destinations, error, help, privacy, terms)
-│   ├── partials/              # Reusable components (navbar.ejs, footer.ejs)
+│   ├── partials/              # Reusable components (brand-mark.ejs, navbar.ejs, footer.ejs)
 │   └── index.ejs              # Editorial landing page
 ├── .env.example               # Example environment configuration
 ├── .gitignore                 # Git ignore patterns (node_modules, .env)
@@ -227,8 +227,8 @@ CLOUDINARY_API_KEY=your_api_key
 CLOUDINARY_API_SECRET=your_api_secret
 ```
 
-### 4. Run Security Schema Migration
-Ensure the `bookings.cancellation_policy` and `users.session_version` columns exist (safe &amp; idempotent):
+### 4. Run Schema Migration
+Ensure the `bookings.cancellation_policy`, `users.session_version`, and `bookings.rooms_count` columns exist (safe &amp; idempotent):
 ```bash
 node scripts/migrate-security.js
 ```
@@ -310,8 +310,8 @@ All `/bookings/*` routes are protected by `isLoggedIn` + `isGuest` (accessible t
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/bookings/new/:roomId` | Validates room &amp; property status, prevents host self-booking, and renders the booking checkout page (`views/bookings/new.ejs`) with live price calculation &amp; double-submit lock. |
-| `POST` | `/bookings/new/:roomId` | Rate-limited, CSRF-verified, Zod-validated (`bookingSchema`, max 60 nights, max 365 days advance, max 15 active bookings/user, 2-min duplicate-submit guard). Executes MySQL transaction with `SELECT ... FOR UPDATE`, computes **peak nightly occupancy**, snapshots `cancellation_policy`, commits booking, sends confirmation email, and redirects to `/guest/dashboard`. |
+| `GET` | `/bookings/new/:roomId` | Validates room &amp; property status, prevents host self-booking, and renders the multi-room booking checkout page (`views/bookings/new.ejs`) with live price calculation (`nights × price × roomsCount`) &amp; double-submit lock. |
+| `POST` | `/bookings/new/:roomId` | Rate-limited, CSRF-verified, Zod-validated (`bookingSchema`, `roomsCount`, scaled max guests `CAPACITY × roomsCount`, max 60 nights, max 365 days advance, max 15 active bookings/user, 2-min duplicate-submit guard). Executes MySQL transaction with `SELECT ... FOR UPDATE`, computes **peak nightly occupancy** across `rooms_count`, snapshots `cancellation_policy`, commits booking, sends confirmation email, and redirects to `/guest/dashboard`. |
 
 ### My Bookings & Cancellations (`/guest`)
 All `/guest/*` routes are protected by `isLoggedIn` + `isGuest` (guests &amp; hosts only; admin accounts blocked) and enforce `USER_ID = req.user.ID` ownership checks.
@@ -328,34 +328,34 @@ All `/guest/*` routes are protected by `isLoggedIn` + `isGuest` (guests &amp; ho
 | `GET` | `/authenticate/login` | Renders user sign-in portal (zero session/CSRF token created on `GET`). |
 | `POST` | `/authenticate/login/verify` | Origin/Referer verified; authenticates via local strategy with atomic Redis IP &amp; `(IP + email)` rate limiting (cleared on success), generates `req.session.csrfToken` once on login, and triggers optional Jarvis founder toast (`FOUNDER_EMAIL`). |
 | `GET` | `/authenticate/signup` | Renders guest registration form with scoped client-side validation (`signupValidate.js`). |
-| `POST` | `/authenticate/signup/add` | Rate-limited &amp; Origin/Referer verified; validates via `signupSchema` (max 72-byte password), sends 6-digit OTP (10-min TTL), and caches pending signup in Redis. |
-| `POST` | `/authenticate/signup/verify-otp` | IP rate-limited &amp; Origin/Referer verified; timing-safe SHA-256 OTP check with **5-attempt lockout** (invalidates OTP in Redis), consumes/deletes all OTP Redis keys, creates verified user, establishes session, and generates `req.session.csrfToken`. |
-| `POST` | `/authenticate/signup/resend-otp` | IP + email rate-limited (max 3/15 min), Zod-validated &amp; Origin/Referer verified; generates fresh OTP and resets failed-attempt counter. |
-| `GET` | `/authenticate/google` | Triggers Google OAuth 2.0 consent flow. |
-| `GET` | `/authenticate/google/callback` | Verifies Google email (`email_verified === true`), blocks silent admin auto-linking, establishes session, and generates `req.session.csrfToken`. |
+| `POST` | `/authenticate/signup/add` | Rate-limited (with Gmail dot/`+alias` normalization) &amp; Origin/Referer verified; validates via `signupSchema` (max 72-byte password), creates an isolated UUID `signupId` + short `refCode`, sends 6-digit OTP (10-min TTL), and caches pending signup in Redis. |
+| `POST` | `/authenticate/signup/verify-otp` | IP rate-limited &amp; Origin/Referer verified; validates `signupId` + 6-digit `otp`, performs timing-safe SHA-256 check with **5-attempt lockout** (invalidates OTP in Redis), consumes/deletes all OTP Redis keys, creates verified user, establishes session, and generates `req.session.csrfToken`. |
+| `POST` | `/authenticate/signup/resend-otp` | IP + normalized-email rate-limited (max 3/15 min), Zod-validated (`signupIdValidator`) &amp; Origin/Referer verified; issues a fresh OTP for the same `signupId` &amp; `refCode` and resets failed-attempt counter. |
+| `GET` | `/authenticate/google` | Triggers Google OAuth 2.0 consent flow with Passport `state: true` CSRF protection. |
+| `GET` | `/authenticate/google/callback` | Validates OAuth `state`, verifies Google email (`email_verified === true`), blocks silent admin auto-linking, establishes session, and generates `req.session.csrfToken`. |
 | `GET` | `/authenticate/forgot-password` | Renders password recovery request form. |
-| `POST` | `/authenticate/forgot-password/submit` | Atomic IP + email rate-limited &amp; Origin/Referer verified; generates SHA-256 hashed 32-byte Redis token (10-min TTL) and dispatches email asynchronously (preventing timing enumeration). |
+| `POST` | `/authenticate/forgot-password/submit` | Atomic IP + normalized-email rate-limited &amp; Origin/Referer verified; generates SHA-256 hashed 32-byte Redis token (10-min TTL) and dispatches email asynchronously (preventing timing enumeration). |
 | `GET` | `/authenticate/forgot-password/:token` | Rate-limited; validates 64-hex token format &amp; Redis TTL and renders reset-password form (or redirects cleanly to `/authenticate/forgot-password`). |
 | `POST` | `/authenticate/reset-password/:token` | Rate-limited &amp; Origin/Referer verified; updates `bcrypt` hash, **increments `users.session_version`** to revoke all active sessions, deletes reset token, and emails a security alert. |
-| `POST` | `/authenticate/logout` | Origin/Referer + CSRF-token verified; logs out via Passport 0.7 (regenerating &amp; clearing the old Redis session) and flashes confirmation. |
+| `POST` | `/authenticate/logout` | Protected (`isLoggedIn` + Origin/Referer + CSRF-token verified); logs out via Passport 0.7 (regenerating &amp; clearing the old Redis session) and flashes confirmation. |
 
 ---
 
 ## 📈 Hospitality Engineering Roadmap
 
-- [x] Comprehensive 11-table relational database architecture with foreign key integrity, booking policy snapshots, and `session_version` tracking
-- [x] Redis-backed session store (`connect-redis` + `ioredis`) with `stayora.sid`, `HttpOnly`, and `SameSite: "lax"` cookies
-- [x] Synchronizer-token CSRF protection (`middlewares/csrf.js`) with zero `GET` session/token generation, login-time token issuance, `Origin`/`Referer` + proxy `X-Forwarded-Host` verification, `Referrer-Policy: strict-origin-when-cross-origin`, and strict multipart route allowlist
+- [x] Comprehensive 11-table relational database architecture with foreign key integrity, `rooms_count`, booking policy snapshots, and `session_version` tracking
+- [x] Redis-backed session store (`connect-redis` + `ioredis`) with `stayora.sid`, `HttpOnly`, `SameSite: "lax"` cookies, and graceful MySQL fallback on cache outages
+- [x] Synchronizer-token CSRF protection (`middlewares/csrf.js`) with zero `GET` session/token generation, login-time token issuance, fail-closed `Origin`/`Referer` + proxy `X-Forwarded-Host` verification, `Referrer-Policy: strict-origin-when-cross-origin`, and strict multipart route allowlist
 - [x] Crash-proof `400` / `403` / `404` / `413` / `429` / `500` error handling with early template-local initialization, `100 KB` payload limits, and stress-tested concurrency &amp; race-condition resilience
-- [x] Local authentication with 12-round `bcrypt` (72-byte cap), timing-safe OTP verification with 5-attempt lockout, and Redis cleanup
-- [x] Verified Google OAuth 2.0 integration with admin auto-link protection
+- [x] Local authentication with 12-round `bcrypt` (72-byte cap), isolated per-signup UUID `signupId` + `refCode` OTP sessions with 5-attempt lockout, Gmail dot/`+alias` rate-limit normalization, and Redis cleanup
+- [x] State-verified Google OAuth 2.0 (`state: true`) integration with admin auto-link protection
 - [x] End-to-end password recovery with SHA-256 hashed Redis tokens, async email dispatch, cross-device session invalidation, and security alert emails
 - [x] Atomic Redis Lua rate limiters &amp; O(1) versioned listings cache invalidation (zero blocking `KEYS *`)
 - [x] Zod + Regex validation schemas across auth, bookings, properties, rooms, and admin moderation
 - [x] Binary magic-byte image validation (`utils/imageValidation.js`), Cloudinary CDN pipeline, total photo caps, and rollback asset cleanup
-- [x] HTML-escaped transactional emails (`utils/mailer.js`) with subject header sanitization
-- [x] Unified, hang-proof, HPP-safe stays discovery (`/listings`) with persistent filters &amp; URL-encoded pagination
-- [x] Real-time peak-nightly-occupancy booking engine (`/bookings/new/:roomId`) with MySQL ACID transactions, `FOR UPDATE` locking, stay-length bounds, and double-submit protection
+- [x] HTML-escaped transactional emails (`utils/mailer.js`) with subject header sanitization via Resend API
+- [x] Unified, hang-proof, HPP-safe stays discovery (`/listings`) with Apple Spotlight navbar search, custom frosted-glass filter dropdowns (`listingsFilter.js`), and URL-encoded pagination
+- [x] Real-time peak-nightly-occupancy **multi-room** booking engine (`/bookings/new/:roomId`) with MySQL ACID transactions, `FOR UPDATE` locking, stay-length bounds, and double-submit protection
 - [x] CSRF-protected Guest-to-Host role upgrade flow (`POST /listings/update/host`) with admin downgrade guard
 - [x] Host dashboard (`/host/dashboard`) &amp; Property/Room CRUD with post-approval re-moderation and active-booking protection
 - [x] Admin moderation portal (`/admin/dashboard`) with 0-room approval guard, Zod-validated rejection reasons, atomic Verified Host badge toggling, and strict admin separation of duties
@@ -363,7 +363,8 @@ All `/guest/*` routes are protected by `isLoggedIn` + `isGuest` (guests &amp; ho
 - [x] Host bookings management (`/host/bookings`) with KPI revenue tracking, auto check-out sync, status tabs, IDOR-safe property filter, guest contacts, and deterministic pagination
 - [x] Verified guest review and rating submission system (`POST /guest/bookings/:bookingId/review`) with completed-stay enforcement, 1-review-per-booking guarantee, Apple-style star modal, and instant cache refresh
 - [x] Popular Destinations showcase (`/destinations`) with 10-minute Redis caching (`destinations:popular`) and automatic invalidation across all property, room, moderation &amp; review updates
-- [x] Production-guarded seeding script (`scripts/seed.js`) &amp; idempotent security migration script (`scripts/migrate-security.js`)
+- [x] Custom Stayora SVG brand identity (`brand-mark.ejs`, `favicon.svg`, `logo-mark.svg`) &amp; Apple Liquid Glass / frosted UI polish across navbar, filters, and auth flows
+- [x] Production-guarded seeding script (`scripts/seed.js`) &amp; idempotent schema migration script (`scripts/migrate-security.js`)
 - [ ] Payment gateway integration (Razorpay / Stripe with signed webhook verification &amp; pending hold TTL)
 - [ ] Soft-deletes (`deleted_at`) &amp; immutable `admin_audit_logs` table
 
