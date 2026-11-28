@@ -1,39 +1,58 @@
 /* ==========================================================================
-   Stayora My Bookings / Guest Dashboard (guest.css) — Unified Apple Store UI
+   Stayora My Bookings & Host Bookings (guest.css) — Apple Wallet x Store UI
    ========================================================================== */
 
 body:has(.guest-page) {
-    background-color: #f5f5f7;
+    background:
+        radial-gradient(ellipse 75% 340px at 50% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 72%),
+        #f5f5f7;
+}
+
+@keyframes appleBookingRise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 .guest-page {
     width: 100%;
-    max-width: 1140px;
+    max-width: 1160px;
     margin: 0 auto;
-    padding: 32px 16px 88px;
+    padding: 32px 20px 92px;
     font-family: var(--apple-font-text);
     color: var(--apple-on-surface);
     -webkit-font-smoothing: antialiased;
 }
 
-/* 1. Page Header */
+/* ==========================================================================
+   1. Page Header
+   ========================================================================== */
+
 .guest-header {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 26px;
+    gap: 18px;
+    margin-bottom: 28px;
+    animation: appleBookingRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .guest-eyebrow {
-    display: inline-block;
-    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.085em;
     color: #0071e3;
-    background-color: rgba(0, 113, 227, 0.1);
+    background-color: rgba(0, 113, 227, 0.095);
+    border: 1px solid rgba(0, 113, 227, 0.14);
     padding: 5px 13px;
     border-radius: 9999px;
     margin-bottom: 10px;
@@ -41,18 +60,20 @@ body:has(.guest-page) {
 
 .guest-title {
     font-family: var(--apple-font-display);
-    font-size: clamp(28px, 3.8vw, 42px);
-    font-weight: 700;
-    letter-spacing: -0.032em;
-    line-height: 1.08;
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.07;
+    text-wrap: balance;
     margin: 0 0 8px;
     color: #1d1d1f;
 }
 
 .guest-subtitle {
     margin: 0;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.48;
+    letter-spacing: -0.01em;
     color: #6e6e73;
 }
 
@@ -61,26 +82,46 @@ body:has(.guest-page) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-family: var(--apple-font-text);
+    font-size: 14.5px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.012em;
     color: #ffffff;
-    background: linear-gradient(180deg, #1a86ff 0%, #0071e3 100%);
+    background-color: #0071e3;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%);
     text-decoration: none;
+    white-space: nowrap;
     padding: 11px 24px;
     border-radius: 9999px;
-    box-shadow: 0 6px 18px rgba(0, 113, 227, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    transition: background 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+    box-shadow:
+        0 8px 20px -4px rgba(0, 113, 227, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-explore-btn:hover,
 .guest-primary-btn:hover {
-    background: linear-gradient(180deg, #2b92ff 0%, #0077ed 100%);
-    box-shadow: 0 10px 24px rgba(0, 113, 227, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    transform: translateY(-1px);
+    background-color: #1482f0;
+    box-shadow:
+        0 12px 26px -4px rgba(0, 113, 227, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    transform: translateY(-1.5px);
 }
 
-/* 2. KPI Summary Cards */
+.guest-explore-btn:active,
+.guest-primary-btn:active {
+    background-color: #0066cc;
+    transform: scale(0.968);
+    transition-duration: 0.12s;
+}
+
+/* ==========================================================================
+   2. Apple Wallet KPI Summary Cards
+   ========================================================================== */
+
 .guest-kpi-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -89,43 +130,59 @@ body:has(.guest-page) {
 }
 
 .guest-kpi-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.055);
-    border-radius: 22px;
-    padding: 20px 22px;
+    border: 1px solid rgba(0, 0, 0, 0.048);
+    border-radius: 24px;
+    padding: 22px 24px;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.015);
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.02),
+        0 12px 28px -12px rgba(15, 23, 42, 0.06);
+    animation: appleBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     transition:
-        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.2s ease;
+        transform 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
+.guest-kpi-card:nth-child(2) { animation-delay: 0.04s; }
+.guest-kpi-card:nth-child(3) { animation-delay: 0.08s; }
+.guest-kpi-card:nth-child(4) { animation-delay: 0.12s; }
+
 .guest-kpi-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 113, 227, 0.22);
-    box-shadow: 0 16px 34px rgba(0, 113, 227, 0.075), 0 2px 6px rgba(0, 0, 0, 0.03);
+    transform: translateY(-4px);
+    border-color: rgba(0, 113, 227, 0.18);
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.035),
+        0 20px 42px -12px rgba(0, 113, 227, 0.11);
+}
+
+.guest-kpi-card:active {
+    transform: scale(0.985);
+    transition-duration: 0.12s;
 }
 
 .guest-kpi-label {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #6e6e73;
+    text-transform: uppercase;
+    letter-spacing: 0.065em;
+    color: #86868b;
 }
 
 .guest-kpi-value {
     font-family: var(--apple-font-display);
-    font-size: clamp(26px, 3vw, 34px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-size: clamp(28px, 3.2vw, 36px);
+    font-weight: 600;
+    letter-spacing: -0.026em;
     font-variant-numeric: tabular-nums;
-    color: var(--apple-on-surface);
-    line-height: 1.1;
+    color: #1d1d1f;
+    line-height: 1.08;
 }
 
 .guest-kpi-upcoming .guest-kpi-value {
@@ -133,17 +190,25 @@ body:has(.guest-page) {
 }
 
 .guest-kpi-completed .guest-kpi-value {
-    color: #047857;
+    color: #059669;
 }
 
 .guest-kpi-cancelled .guest-kpi-value {
     color: var(--apple-error);
 }
 
-/* 3. Apple Segmented Control Tabs */
+/* ==========================================================================
+   3. iOS Segmented Control Tabs
+   ========================================================================== */
+
 .guest-tabs-wrap {
     margin-bottom: 26px;
     overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.guest-tabs-wrap::-webkit-scrollbar {
+    display: none;
 }
 
 .guest-tabs {
@@ -151,7 +216,7 @@ body:has(.guest-page) {
     align-items: center;
     gap: 4px;
     padding: 5px;
-    background-color: rgba(0, 0, 0, 0.045);
+    background-color: rgba(0, 0, 0, 0.048);
     border: 1px solid rgba(0, 0, 0, 0.04);
     border-radius: 9999px;
 }
@@ -159,19 +224,29 @@ body:has(.guest-page) {
 .guest-tab {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     color: #6e6e73;
     text-decoration: none;
-    padding: 9px 17px;
+    padding: 9px 18px;
     border-radius: 9999px;
     white-space: nowrap;
-    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .guest-tab:hover {
     color: #1d1d1f;
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.guest-tab:active {
+    transform: scale(0.97);
 }
 
 .guest-tab span {
@@ -182,12 +257,16 @@ body:has(.guest-page) {
     background-color: rgba(0, 0, 0, 0.055);
     padding: 2px 8px;
     border-radius: 9999px;
+    transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 .guest-tab.is-active {
     background-color: #ffffff;
     color: #1d1d1f;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    font-weight: 600;
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.08),
+        0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .guest-tab.is-active span {
@@ -195,62 +274,93 @@ body:has(.guest-page) {
     background-color: rgba(0, 113, 227, 0.11);
 }
 
-/* 4. Empty State */
+/* ==========================================================================
+   4. Empty State
+   ========================================================================== */
+
 .guest-empty {
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.055);
-    border-radius: 26px;
-    padding: 60px 24px;
+    background:
+        radial-gradient(ellipse 65% 50% at 50% 0%, rgba(0, 113, 227, 0.05) 0%, transparent 70%),
+        #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.048);
+    border-radius: 30px;
+    padding: 68px 28px;
     text-align: center;
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.035);
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.025),
+        0 20px 44px -16px rgba(15, 23, 42, 0.07);
 }
 
 .guest-empty h2 {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     font-family: var(--apple-font-display);
-    font-size: 22px;
-    font-weight: 650;
-    letter-spacing: -0.02em;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    color: #1d1d1f;
 }
 
 .guest-empty p {
-    margin: 0 0 22px;
-    font-size: 14.5px;
+    margin: 0 0 26px;
+    font-size: 15px;
+    line-height: 1.52;
     color: #6e6e73;
 }
 
-/* 5. Booking Cards */
+/* ==========================================================================
+   5. Apple Wallet Booking Cards
+   ========================================================================== */
+
 .guest-bookings-list {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
 }
 
 .guest-booking-card {
     display: grid;
     grid-template-columns: 1fr;
     background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.055);
-    border-radius: 24px;
+    border: 1px solid rgba(0, 0, 0, 0.048);
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.02),
+        0 14px 34px -14px rgba(15, 23, 42, 0.07);
+    animation: appleBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     transition:
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.22s ease;
+        transform 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
+.guest-bookings-list .guest-booking-card:nth-child(2) { animation-delay: 0.05s; }
+.guest-bookings-list .guest-booking-card:nth-child(3) { animation-delay: 0.1s; }
+.guest-bookings-list .guest-booking-card:nth-child(4) { animation-delay: 0.14s; }
+.guest-bookings-list .guest-booking-card:nth-child(5) { animation-delay: 0.18s; }
+.guest-bookings-list .guest-booking-card:nth-child(n+6) { animation-delay: 0.21s; }
+
 .guest-booking-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(0, 113, 227, 0.18);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.075), 0 4px 12px rgba(0, 113, 227, 0.04);
+    transform: translateY(-4px);
+    border-color: rgba(0, 113, 227, 0.16);
+    box-shadow:
+        0 6px 16px -4px rgba(15, 23, 42, 0.045),
+        0 26px 54px -14px rgba(15, 23, 42, 0.12);
 }
 
 .guest-booking-media {
     position: relative;
-    min-height: 205px;
+    min-height: 215px;
     background-color: #ececef;
     overflow: hidden;
+}
+
+.guest-booking-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.16) 0%, transparent 40%, rgba(0, 0, 0, 0.18) 100%);
+    pointer-events: none;
 }
 
 .guest-booking-img {
@@ -258,53 +368,67 @@ body:has(.guest-page) {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.72s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-booking-card:hover .guest-booking-img {
-    transform: scale(1.045);
+    transform: scale(1.05);
 }
 
 .guest-status-badge {
     position: absolute;
     top: 14px;
     left: 14px;
-    font-size: 11px;
-    font-weight: 700;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    padding: 5px 12px;
+    letter-spacing: 0.07em;
+    padding: 5.5px 12px;
     border-radius: 9999px;
-    backdrop-filter: saturate(160%) blur(10px);
-    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    backdrop-filter: saturate(190%) blur(16px);
+    -webkit-backdrop-filter: saturate(190%) blur(16px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.guest-status-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: currentColor;
 }
 
 .guest-status-confirmed,
 .guest-status-pending {
-    background-color: rgba(239, 246, 255, 0.94);
+    background-color: rgba(255, 255, 255, 0.9);
     color: var(--apple-primary);
 }
 
 .guest-status-ongoing {
-    background-color: rgba(0, 113, 227, 0.94);
+    background-color: rgba(0, 113, 227, 0.92);
     color: #ffffff;
 }
 
 .guest-status-completed {
-    background-color: rgba(236, 253, 245, 0.94);
-    color: #047857;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #059669;
 }
 
 .guest-status-cancelled {
-    background-color: rgba(254, 242, 242, 0.94);
+    background-color: rgba(255, 255, 255, 0.9);
     color: var(--apple-error);
 }
 
 .guest-booking-body {
-    padding: 20px;
+    padding: 22px;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
 }
 
 .guest-booking-top {
@@ -312,96 +436,117 @@ body:has(.guest-page) {
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 12px;
+    gap: 14px;
 }
 
 .guest-booking-location {
     margin: 0 0 4px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 600;
-    color: #6e6e73;
+    letter-spacing: 0.01em;
+    color: #0071e3;
 }
 
 .guest-booking-title {
-    margin: 0 0 4px;
+    margin: 0 0 5px;
     font-family: var(--apple-font-display);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--apple-on-surface);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.22;
+    color: #1d1d1f;
 }
 
 .guest-booking-room {
     margin: 0;
     font-size: 13.5px;
-    color: #515154;
+    color: #6e6e73;
+    letter-spacing: -0.008em;
 }
 
 .guest-booking-price-box {
     text-align: left;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+    padding: 9px 15px;
 }
 
 .guest-booking-price-label {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.065em;
     color: #86868b;
+    margin-bottom: 2px;
 }
 
 .guest-booking-price {
     font-family: var(--apple-font-display);
     font-size: 22px;
-    font-weight: 700;
-    color: var(--apple-on-surface);
+    font-weight: 600;
+    letter-spacing: -0.024em;
+    color: #1d1d1f;
     font-variant-numeric: tabular-nums;
+    line-height: 1.15;
 }
 
+/* Boarding-Pass Style Meta Strip */
 .guest-booking-meta-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    padding: 14px 16px;
-    background-color: var(--apple-surface);
-    border-radius: 14px;
+    gap: 14px;
+    padding: 15px 18px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.035);
+    border-radius: 16px;
 }
 
 .guest-meta-label {
     display: block;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
     color: #86868b;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
 }
 
 .guest-meta-value {
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--apple-on-surface);
+    letter-spacing: -0.01em;
+    color: #1d1d1f;
 }
 
 .guest-host-link {
     color: var(--apple-primary);
     text-decoration: none;
+    transition: color 0.18s ease;
 }
 
 .guest-host-link:hover {
+    color: #005bb5;
     text-decoration: underline;
 }
 
 .guest-ref {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12.5px;
+    letter-spacing: 0.02em;
 }
 
 .guest-policy-line {
     margin: 0;
     font-size: 13px;
-    line-height: 1.5;
+    line-height: 1.52;
     color: #6e6e73;
+}
+
+.guest-policy-line strong {
+    color: #424245;
+    font-weight: 600;
 }
 
 .guest-booking-actions {
@@ -409,7 +554,8 @@ body:has(.guest-page) {
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    padding-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .guest-btn-secondary {
@@ -417,30 +563,46 @@ body:has(.guest-page) {
     align-items: center;
     justify-content: center;
     font-size: 13.5px;
-    font-weight: 600;
-    color: var(--apple-on-surface);
-    background-color: var(--apple-surface);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #1d1d1f;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.05);
     text-decoration: none;
     padding: 9px 18px;
     border-radius: 9999px;
-    transition: background-color 0.16s ease;
+    transition:
+        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .guest-btn-secondary:hover {
     background-color: #e8e8ed;
+    border-color: rgba(0, 0, 0, 0.09);
+}
+
+.guest-btn-secondary:active {
+    transform: scale(0.965);
+    transition-duration: 0.12s;
 }
 
 .guest-btn-danger {
     font-family: var(--apple-font-text);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     color: var(--apple-error);
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
+    background-color: rgba(215, 0, 21, 0.075);
+    border: 1px solid rgba(215, 0, 21, 0.16);
     padding: 9px 18px;
     border-radius: 9999px;
     cursor: pointer;
-    transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    transition:
+        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .guest-btn-danger:hover {
@@ -449,51 +611,59 @@ body:has(.guest-page) {
     color: #ffffff;
 }
 
+.guest-btn-danger:active {
+    transform: scale(0.965);
+    transition-duration: 0.12s;
+}
+
 .guest-action-note {
     font-size: 12.5px;
     color: #86868b;
 }
 
 .guest-pagination {
-    margin-top: 28px;
+    margin-top: 32px;
 }
 
-/* 6. Cancel Confirmation Modal Policy Box */
+/* ==========================================================================
+   6. Cancel Confirmation Modal Policy Box
+   ========================================================================== */
+
 .guest-cancel-modal {
     max-width: 448px;
     padding: 30px 26px 26px;
-    border-radius: 26px;
+    border-radius: 28px;
 }
 
 .guest-modal-policy-box {
-    background-color: var(--apple-surface);
-    border: 1px solid rgba(0, 0, 0, 0.07);
-    border-radius: 16px;
-    padding: 15px 16px;
+    background-color: #f5f5f7;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    padding: 16px 18px;
     margin-bottom: 22px;
     text-align: left;
 }
 
 .guest-modal-policy-label {
-    margin: 0 0 5px;
+    margin: 0 0 6px;
     font-size: 10.5px;
-    font-weight: 700;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     color: #86868b;
 }
 
 .guest-modal-policy-text {
     margin: 0 0 12px;
     font-size: 13.5px;
-    line-height: 1.5;
+    line-height: 1.52;
     color: #424245;
 }
 
 .guest-modal-refund-text {
     margin: 0;
-    padding: 10px 12px;
-    border-radius: 11px;
+    padding: 10px 13px;
+    border-radius: 12px;
     font-size: 13.5px;
     font-weight: 600;
     line-height: 1.45;
@@ -501,42 +671,58 @@ body:has(.guest-page) {
 }
 
 .guest-modal-refund-text.is-full {
-    color: #065f46;
-    background-color: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    color: #057a55;
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.22);
 }
 
 .guest-modal-refund-text.is-partial {
     color: #92400e;
-    background-color: #fffbeb;
-    border: 1px solid #fde68a;
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.26);
 }
 
 .guest-modal-refund-text.is-none {
     color: #9f1239;
-    background-color: #fff1f2;
-    border: 1px solid #fecdd3;
+    background-color: rgba(215, 0, 21, 0.08);
+    border: 1px solid rgba(215, 0, 21, 0.2);
 }
 
-/* 7. Verified Guest Review Button, Badge & Modal */
+/* ==========================================================================
+   7. Verified Guest Review Button, Badge & Modal
+   ========================================================================== */
+
 .guest-btn-review {
     font-family: var(--apple-font-text);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
+    letter-spacing: -0.01em;
     color: #ffffff;
-    background-color: var(--apple-primary);
-    border: 1px solid var(--apple-primary);
+    background-color: #0071e3;
+    border: none;
     padding: 9px 18px;
     border-radius: 9999px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 113, 227, 0.2);
-    transition: background-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+    box-shadow:
+        0 6px 16px -3px rgba(0, 113, 227, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition:
+        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-btn-review:hover {
-    background-color: var(--apple-secondary);
-    border-color: var(--apple-secondary);
-    box-shadow: 0 6px 16px rgba(0, 113, 227, 0.28);
+    background-color: #1482f0;
+    transform: translateY(-1px);
+    box-shadow:
+        0 10px 22px -3px rgba(0, 113, 227, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.guest-btn-review:active {
+    transform: scale(0.965);
+    transition-duration: 0.12s;
 }
 
 .guest-reviewed-badge {
@@ -545,9 +731,9 @@ body:has(.guest-page) {
     gap: 5px;
     font-size: 13px;
     font-weight: 600;
-    color: #065f46;
-    background-color: #ecfdf5;
-    border: 1px solid #a7f3d0;
+    color: #057a55;
+    background-color: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
     padding: 8px 16px;
     border-radius: 9999px;
 }
@@ -555,7 +741,7 @@ body:has(.guest-page) {
 .guest-review-modal {
     max-width: 460px;
     padding: 30px 26px 26px;
-    border-radius: 26px;
+    border-radius: 28px;
 }
 
 .guest-review-icon {
@@ -563,7 +749,7 @@ body:has(.guest-page) {
     height: 54px;
     margin: 0 auto 14px;
     border-radius: 50%;
-    background-color: #fef3c7;
+    background-color: rgba(245, 158, 11, 0.14);
     color: #d97706;
     font-size: 26px;
     display: flex;
@@ -583,11 +769,13 @@ body:has(.guest-page) {
     background: none;
     border: none;
     padding: 4px;
-    font-size: 32px;
+    font-size: 34px;
     line-height: 1;
     color: #d1d1d6;
     cursor: pointer;
-    transition: color 0.15s ease, transform 0.12s ease;
+    transition:
+        color 0.2s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .review-star-btn.is-selected {
@@ -595,7 +783,11 @@ body:has(.guest-page) {
 }
 
 .review-star-btn:hover {
-    transform: scale(1.12);
+    transform: scale(1.16);
+}
+
+.review-star-btn:active {
+    transform: scale(0.92);
 }
 
 .review-rating-label {
@@ -612,11 +804,11 @@ body:has(.guest-page) {
 
 .review-comment-label {
     display: block;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #6e6e73;
+    letter-spacing: 0.065em;
+    color: #86868b;
     margin-bottom: 7px;
 }
 
@@ -625,22 +817,25 @@ body:has(.guest-page) {
     box-sizing: border-box;
     font-family: var(--apple-font-text);
     font-size: 14.5px;
-    line-height: 1.5;
-    color: var(--apple-on-surface);
-    background-color: var(--apple-surface);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 14px;
-    padding: 12px 14px;
+    line-height: 1.54;
+    color: #1d1d1f;
+    background-color: #f5f5f7;
+    border: 1.5px solid transparent;
+    border-radius: 16px;
+    padding: 13px 15px;
     resize: vertical;
-    min-height: 104px;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    min-height: 108px;
+    transition:
+        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .review-comment-textarea:focus {
     outline: none;
-    background-color: var(--apple-neutral);
+    background-color: #ffffff;
     border-color: var(--apple-primary);
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
 }
 
 .review-char-count {
@@ -655,45 +850,67 @@ body:has(.guest-page) {
 .guest-review-submit-btn {
     font-family: var(--apple-font-text);
     font-size: 14.5px;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.01em;
-    padding: 12px 16px;
+    padding: 12px 18px;
     border-radius: 9999px;
     border: none;
     cursor: pointer;
     color: #ffffff;
-    background-color: var(--apple-primary);
-    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.24);
-    transition: background-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
+    background-color: #0071e3;
+    box-shadow:
+        0 6px 18px -3px rgba(0, 113, 227, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition:
+        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-review-submit-btn:hover {
-    background-color: var(--apple-secondary);
-    box-shadow: 0 6px 18px rgba(0, 113, 227, 0.32);
+    background-color: #1482f0;
+    box-shadow: 0 10px 22px -3px rgba(0, 113, 227, 0.42);
+}
+
+.guest-review-submit-btn:active {
+    transform: scale(0.968);
 }
 
 .guest-review-submit-btn:disabled {
-    opacity: 0.65;
+    opacity: 0.6;
     cursor: not-allowed;
     box-shadow: none;
 }
 
-/* Tablet & Desktop Breakpoints */
+/* ==========================================================================
+   Tablet & Desktop Breakpoints
+   ========================================================================== */
+
 @media (min-width: 768px) {
     .guest-page {
-        padding: 36px 24px 96px;
+        padding: 40px 28px 100px;
     }
 
     .guest-kpi-grid {
         grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
     }
 
     .guest-booking-card {
-        grid-template-columns: 280px 1fr;
+        grid-template-columns: 290px 1fr;
+    }
+
+    .guest-booking-media {
+        min-height: 100%;
+    }
+
+    .guest-booking-img {
+        position: absolute;
+        inset: 0;
     }
 
     .guest-booking-body {
-        padding: 22px 24px;
+        padding: 24px 26px;
     }
 
     .guest-booking-price-box {

@@ -1,16 +1,29 @@
 /* ==========================================================================
-   Stayora Booking Checkout Page (booking.css) — Modern Apple Store Checkout UI
+   Stayora Booking Checkout Page (booking.css) — Apple Store Checkout UI
    ========================================================================== */
 
 body:has(.booking-page) {
-    background-color: #f5f5f7;
+    background:
+        radial-gradient(ellipse 75% 340px at 50% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 72%),
+        #f5f5f7;
+}
+
+@keyframes appleCheckoutRise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 .booking-page {
     width: 100%;
-    max-width: 1080px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 24px 16px 88px;
+    padding: 28px 20px 92px;
     font-family: var(--apple-font-text);
     color: var(--apple-on-surface);
     -webkit-font-smoothing: antialiased;
@@ -18,7 +31,7 @@ body:has(.booking-page) {
 
 /* Breadcrumb */
 .booking-breadcrumb {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .booking-back-link {
@@ -27,37 +40,50 @@ body:has(.booking-page) {
     gap: 6px;
     font-size: 13.5px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.012em;
     color: var(--apple-primary);
-    background-color: rgba(0, 113, 227, 0.08);
-    padding: 7px 15px;
+    background-color: rgba(0, 113, 227, 0.085);
+    border: 1px solid rgba(0, 113, 227, 0.12);
+    padding: 7px 16px;
     border-radius: 9999px;
     text-decoration: none;
-    transition: background-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .booking-back-link:hover {
     background-color: var(--apple-primary);
+    border-color: var(--apple-primary);
     color: #ffffff;
+    transform: translateX(-2px);
+    box-shadow: 0 6px 16px -3px rgba(0, 113, 227, 0.32);
 }
 
 .booking-back-link:active {
-    transform: scale(0.97);
+    transform: scale(0.965);
+    transition-duration: 0.12s;
 }
 
 /* Header */
 .booking-header {
-    margin-bottom: 28px;
+    margin-bottom: 30px;
+    animation: appleCheckoutRise 0.54s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .booking-eyebrow {
-    display: inline-block;
-    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.085em;
     color: #0071e3;
-    background-color: rgba(0, 113, 227, 0.1);
+    background-color: rgba(0, 113, 227, 0.095);
+    border: 1px solid rgba(0, 113, 227, 0.14);
     padding: 5px 13px;
     border-radius: 9999px;
     margin-bottom: 10px;
@@ -65,10 +91,11 @@ body:has(.booking-page) {
 
 .booking-title {
     font-family: var(--apple-font-display);
-    font-size: clamp(28px, 4vw, 42px);
-    font-weight: 700;
-    letter-spacing: -0.032em;
-    line-height: 1.08;
+    font-size: clamp(30px, 4.2vw, 44px);
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.07;
+    text-wrap: balance;
     color: #1d1d1f;
     margin: 0;
 }
@@ -89,30 +116,37 @@ body:has(.booking-page) {
 .booking-form-card {
     grid-area: details;
     background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 26px;
-    padding: 26px 22px;
-    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.048);
+    border-radius: 28px;
+    padding: 26px 24px;
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.02),
+        0 14px 36px -14px rgba(15, 23, 42, 0.07);
+    animation: appleCheckoutRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
 }
 
 .booking-summary-col {
     grid-area: summary;
+    animation: appleCheckoutRise 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.09s backwards;
 }
 
 .booking-confirm-box {
     grid-area: confirm;
     background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 24px;
-    padding: 22px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.048);
+    border-radius: 26px;
+    padding: 24px;
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.02),
+        0 12px 30px -14px rgba(15, 23, 42, 0.06);
+    animation: appleCheckoutRise 0.66s cubic-bezier(0.22, 1, 0.36, 1) 0.13s backwards;
 }
 
 .booking-card-heading {
     font-family: var(--apple-font-display);
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 600;
-    letter-spacing: -0.024em;
+    letter-spacing: -0.022em;
     margin: 0 0 22px;
     color: #1d1d1f;
 }
@@ -139,7 +173,7 @@ body:has(.booking-page) {
     font-size: 11px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.065em;
     color: #86868b;
     padding-left: 4px;
 }
@@ -147,27 +181,31 @@ body:has(.booking-page) {
 .booking-field input[type="date"],
 .booking-field select {
     width: 100%;
-    min-height: 48px;
+    min-height: 50px;
     font-family: var(--apple-font-text);
     font-size: 15px;
     font-weight: 500;
+    letter-spacing: -0.01em;
     color: #1d1d1f;
     background-color: #f5f5f7;
     border: 1.5px solid transparent;
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 12px 16px;
     box-sizing: border-box;
-    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .booking-field select {
     appearance: none;
     -webkit-appearance: none;
-    padding-right: 40px;
+    padding-right: 42px;
     cursor: pointer;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%230071e3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 14px center;
+    background-position: right 16px center;
 }
 
 .booking-field input[type="date"]:hover,
@@ -181,7 +219,7 @@ body:has(.booking-page) {
     outline: none;
     background-color: #ffffff;
     border-color: #0071e3;
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
 }
 
 .booking-field-hint {
@@ -193,7 +231,7 @@ body:has(.booking-page) {
 /* Policies Box */
 .booking-policies-box {
     background-color: #f5f5f7;
-    border: 1px solid rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.038);
     border-radius: 18px;
     padding: 18px 20px;
     margin-top: 4px;
@@ -244,12 +282,13 @@ body:has(.booking-page) {
 /* Price Summary Card (Scoped to .booking-page so show.css never conflicts) */
 .booking-page .booking-summary-card {
     background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
-    border: 1px solid rgba(0, 113, 227, 0.16);
-    border-radius: 26px;
-    padding: 24px 22px;
+    border: 1px solid rgba(0, 113, 227, 0.14);
+    border-radius: 28px;
+    padding: 26px 24px;
     box-shadow:
-        0 20px 50px rgba(0, 113, 227, 0.08),
-        0 4px 14px rgba(0, 0, 0, 0.035);
+        0 4px 14px rgba(15, 23, 42, 0.035),
+        0 22px 52px -14px rgba(0, 113, 227, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96);
 }
 
 .summary-room-header {
@@ -259,13 +298,13 @@ body:has(.booking-page) {
 }
 
 .summary-room-img {
-    width: 86px;
-    height: 86px;
-    border-radius: 16px;
+    width: 88px;
+    height: 88px;
+    border-radius: 18px;
     object-fit: cover;
     flex-shrink: 0;
     background-color: #ececef;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
 }
 
 .summary-room-info {
@@ -298,7 +337,7 @@ body:has(.booking-page) {
 
 .summary-divider {
     height: 1px;
-    background-color: rgba(0, 0, 0, 0.07);
+    background-color: rgba(0, 0, 0, 0.06);
     margin: 18px 0;
 }
 
@@ -336,9 +375,9 @@ body:has(.booking-page) {
     align-items: center;
     gap: 12px;
     font-family: var(--apple-font-display);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.022em;
     font-variant-numeric: tabular-nums;
     color: #1d1d1f;
 }
@@ -356,7 +395,7 @@ body:has(.booking-page) {
     background-color: rgba(0, 113, 227, 0.075);
     border: 1px solid rgba(0, 113, 227, 0.12);
     padding: 12px 14px;
-    border-radius: 14px;
+    border-radius: 15px;
 }
 
 /* Confirm Button Box */
@@ -364,27 +403,37 @@ body:has(.booking-page) {
     width: 100%;
     min-height: 52px;
     border: none;
-    background: linear-gradient(180deg, #1a86ff 0%, #0071e3 100%);
+    background-color: #0071e3;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 58%);
     color: #ffffff;
     font-family: var(--apple-font-text);
     font-size: 16px;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.012em;
     padding: 14px 24px;
     border-radius: 9999px;
-    box-shadow: 0 8px 24px rgba(0, 113, 227, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    box-shadow:
+        0 8px 24px -3px rgba(0, 113, 227, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
     cursor: pointer;
-    transition: background 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
+    transition:
+        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .booking-submit-btn:hover {
-    background: linear-gradient(180deg, #2b92ff 0%, #0077ed 100%);
-    box-shadow: 0 12px 30px rgba(0, 113, 227, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    transform: translateY(-1px);
+    background-color: #1482f0;
+    box-shadow:
+        0 12px 30px -4px rgba(0, 113, 227, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.44);
+    transform: translateY(-1.5px);
 }
 
 .booking-submit-btn:active {
-    transform: scale(0.985);
+    background-color: #0066cc;
+    transform: scale(0.97);
+    transition-duration: 0.12s;
 }
 
 .booking-terms-note {
@@ -416,17 +465,17 @@ body:has(.booking-page) {
 
     .booking-form-card,
     .booking-page .booking-summary-card {
-        padding: 30px;
+        padding: 32px;
     }
 
     .booking-confirm-box {
-        padding: 26px 30px;
+        padding: 28px 32px;
     }
 }
 
 @media (min-width: 900px) {
     .booking-page {
-        padding: 36px 28px 96px;
+        padding: 40px 28px 100px;
     }
 
     .booking-grid {
@@ -439,6 +488,6 @@ body:has(.booking-page) {
 
     .booking-summary-col {
         position: sticky;
-        top: 24px;
+        top: 28px;
     }
 }

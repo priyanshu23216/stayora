@@ -1,237 +1,24 @@
 /* ==========================================================================
-   Stayora Front Page (home.css) — Apple Cupertino Editorial & Pro UI
+   Stayora Front Page (home.css) — Pure Apple Black, White & Blue Flagship UI
    ========================================================================== */
 
 html {
     scroll-behavior: smooth;
 }
 
-/* Balanced Apple Container Rhythm */
-.home-container {
-    width: 100%;
-    max-width: 1240px;
-    margin: 0 auto;
-    padding: 0 20px;
+body:has(.hero) {
+    background-color: #ffffff;
 }
 
-/* Subtle Apple Load Entrance (Respects prefers-reduced-motion in navbar.css) */
-@keyframes appleHeroRise {
+@keyframes appleFlagshipRise {
     from {
         opacity: 0;
-        transform: translate3d(0, 16px, 0);
+        transform: translate3d(0, 14px, 0);
     }
     to {
         opacity: 1;
         transform: translate3d(0, 0, 0);
     }
-}
-
-/* ==========================================================================
-   1. Apple Pro "Obsidian Sapphire" Dark Hero
-   ========================================================================== */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 58% 52% at 76% 24%, rgba(41, 151, 255, 0.22) 0%, rgba(41, 151, 255, 0.04) 48%, transparent 70%),
-        radial-gradient(ellipse 46% 42% at 22% 82%, rgba(100, 210, 255, 0.08) 0%, transparent 62%),
-        linear-gradient(180deg, #000000 0%, #05060a 68%, #0a0c12 100%);
-    color: #f5f5f7;
-    padding: 104px 0 68px;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
-    pointer-events: none;
-}
-
-.hero-inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-items: center;
-}
-
-.hero-content {
-    animation: appleHeroRise 0.8s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
-}
-
-.hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 7px 15px;
-    border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.065);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    color: #e5e5ea;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.015em;
-    margin-bottom: 24px;
-}
-
-.hero-eyebrow .brand-mark-svg {
-    width: 17px;
-    height: 15px;
-    color: #ffffff;
-}
-
-.hero-eyebrow-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background-color: #2997ff;
-    box-shadow: 0 0 10px rgba(41, 151, 255, 0.85);
-}
-
-.hero-title {
-    font-family: var(--apple-font-display);
-    font-size: clamp(2.45rem, 8vw, 4.45rem);
-    font-weight: 700;
-    line-height: 1.03;
-    letter-spacing: -0.042em;
-    text-wrap: balance;
-    margin: 0 0 22px;
-    color: #f5f5f7;
-}
-
-.hero-title span {
-    background: linear-gradient(120deg, #3ea3ff 0%, #7ad9ff 52%, #c7eeff 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-.hero-subtitle {
-    font-size: 16.5px;
-    line-height: 1.62;
-    letter-spacing: -0.012em;
-    text-wrap: pretty;
-    color: #98989d;
-    max-width: 510px;
-    margin: 0 0 34px;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 14px;
-}
-
-/* Apple Signature Tactile Pill Buttons */
-.btn-primary-lg {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 30px;
-    border: none;
-    border-radius: 9999px;
-    background-color: #0071e3;
-    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%);
-    color: #ffffff;
-    font-family: var(--apple-font-text);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: -0.012em;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow:
-        0 8px 24px -4px rgba(0, 113, 227, 0.42),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
-    transition:
-        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.28s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.btn-primary-lg:hover {
-    background-color: #1482f0;
-    transform: translateY(-1.5px);
-    box-shadow:
-        0 14px 32px -4px rgba(41, 151, 255, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.42);
-}
-
-.btn-primary-lg:active {
-    background-color: #0066cc;
-    transform: scale(0.968);
-    transition-duration: 0.12s;
-}
-
-.btn-secondary-lg {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 14px 28px;
-    border-radius: 9999px;
-    background-color: rgba(255, 255, 255, 0.065);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    color: #f5f5f7;
-    font-family: var(--apple-font-text);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: -0.012em;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.28s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
-}
-
-.btn-secondary-lg:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.32);
-    transform: translateY(-1.5px);
-}
-
-.btn-secondary-lg:active {
-    transform: scale(0.968);
-    transition-duration: 0.12s;
-}
-
-/* Hero Pro Hardware Showcase Frame */
-.hero-showcase {
-    background: linear-gradient(160deg, rgba(36, 38, 48, 0.72) 0%, rgba(15, 16, 22, 0.92) 100%);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 30px;
-    padding: 12px;
-    box-shadow:
-        0 40px 84px -16px rgba(0, 0, 0, 0.72),
-        0 0 48px rgba(41, 151, 255, 0.09),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    animation: appleHeroRise 0.92s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) 0.1s backwards;
-    transition:
-        transform 0.5s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.35s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.5s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.hero-showcase:hover {
-    transform: translateY(-5px);
-    border-color: rgba(122, 217, 255, 0.28);
-    box-shadow:
-        0 48px 96px -16px rgba(0, 0, 0, 0.78),
-        0 0 64px rgba(41, 151, 255, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .media-cover {
@@ -241,893 +28,869 @@ html {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.8s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.hero-showcase:hover .media-cover,
-.spotlight-main-frame:hover .media-cover,
-.spotlight-sub-frame:hover .media-cover {
-    transform: scale(1.045);
-}
-
-.hero-showcase-media {
-    aspect-ratio: 16 / 10;
-    min-height: 224px;
-    border-radius: 20px;
-    background-color: #14151a;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    padding: 16px;
-}
-
-.hero-showcase-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, 0.58) 100%);
-    pointer-events: none;
-}
-
-.hero-showcase-badge {
-    position: relative;
-    z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background-color: rgba(16, 18, 24, 0.68);
-    backdrop-filter: saturate(190%) blur(16px);
-    -webkit-backdrop-filter: saturate(190%) blur(16px);
-    color: #f5f5f7;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-    padding: 6px 13px;
-    border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-.hero-showcase-badge .brand-mark-svg {
-    width: 15px;
-    height: 13.5px;
-    color: #ffffff;
-}
-
-.hero-showcase-body {
-    padding: 16px 10px 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-}
-
-.hero-showcase-location {
-    font-size: 11px;
-    font-weight: 600;
-    color: #86868b;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 4px;
-}
-
-.hero-showcase-title {
-    font-family: var(--apple-font-display);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.024em;
-    color: #f5f5f7;
-    margin: 0;
-}
-
-.hero-showcase-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    background-color: rgba(41, 151, 255, 0.14);
-    border: 1px solid rgba(100, 210, 255, 0.24);
-    font-size: 13.5px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: #7ad9ff;
-    text-decoration: none;
-    white-space: nowrap;
-    transition:
-        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
-}
-
-.hero-showcase-link:hover {
-    background-color: #0071e3;
-    border-color: #0071e3;
-    color: #ffffff;
-    transform: translateX(2px);
+    transition: transform 0.85s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 /* ==========================================================================
-   2. Luxury Property Spotlight (Apple Editorial Bento Gallery)
+   Shared Apple Pill Buttons
    ========================================================================== */
 
-.spotlight-section {
-    background-color: #ffffff;
-    padding: 72px 0;
-}
-
-.spotlight-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 40px;
-    align-items: center;
-}
-
-.spotlight-visuals {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.spotlight-main-frame {
-    height: 268px;
-    border-radius: 28px;
-    background-color: #1d1d1f;
-    position: relative;
-    overflow: hidden;
-    padding: 26px;
-    display: flex;
-    align-items: flex-end;
-    color: #ffffff;
-    box-shadow:
-        0 24px 56px -16px rgba(0, 0, 0, 0.16),
-        0 4px 12px rgba(0, 0, 0, 0.05);
-    transition:
-        transform 0.5s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.5s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.spotlight-main-frame:hover {
-    transform: translateY(-4px);
-    box-shadow:
-        0 32px 68px -16px rgba(0, 0, 0, 0.22),
-        0 6px 16px rgba(0, 0, 0, 0.06);
-}
-
-.spotlight-main-frame::after,
-.spotlight-sub-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0.68) 100%);
-    pointer-events: none;
-    transition: opacity 0.4s ease;
-}
-
-.spotlight-frame-caption {
-    position: relative;
-    z-index: 1;
-    transition: transform 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.spotlight-main-frame:hover .spotlight-frame-caption {
-    transform: translateY(-2px);
-}
-
-.spotlight-frame-caption span {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.095em;
-    color: rgba(255, 255, 255, 0.78);
-    margin-bottom: 6px;
-}
-
-.spotlight-frame-caption h3 {
-    font-family: var(--apple-font-display);
-    font-size: clamp(20px, 3vw, 25px);
-    font-weight: 600;
-    letter-spacing: -0.028em;
-    line-height: 1.18;
-    margin: 0;
-}
-
-.spotlight-sub-frames {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-}
-
-.spotlight-sub-frame {
-    height: 152px;
-    border-radius: 22px;
-    background-color: #1d1d1f;
-    position: relative;
-    overflow: hidden;
-    padding: 18px 20px;
-    display: flex;
-    align-items: flex-end;
-    color: #ffffff;
-    font-family: var(--apple-font-display);
-    font-size: 15.5px;
-    font-weight: 600;
-    letter-spacing: -0.018em;
-    box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.12);
-    transition:
-        transform 0.45s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.45s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.spotlight-sub-frame:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 22px 44px -12px rgba(0, 0, 0, 0.18);
-}
-
-.spotlight-sub-frame span {
-    position: relative;
-    z-index: 1;
-    transition: transform 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.spotlight-sub-frame:hover span {
-    transform: translateY(-2px);
-}
-
-.eyebrow-light {
+.apple-pill {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    justify-content: center;
+    padding: 11px 21px;
+    border-radius: 9999px;
+    font-family: var(--apple-font-text);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.17648;
+    letter-spacing: -0.022em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition:
+        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+}
+
+.apple-pill-sm {
+    padding: 8px 16px;
+    font-size: 14px;
+    line-height: 1.42859;
+    letter-spacing: -0.016em;
+}
+
+.apple-pill-primary {
+    background-color: #0071e3;
+    color: #ffffff;
+}
+
+.apple-pill-primary:hover {
+    background-color: #0077ed;
+}
+
+.apple-pill-primary:active {
+    background-color: #0066cc;
+    transform: scale(0.97);
+    transition-duration: 0.12s;
+}
+
+.apple-pill-ghost-dark {
+    background-color: transparent;
+    border-color: #2997ff;
+    color: #2997ff;
+}
+
+.apple-pill-ghost-dark:hover {
+    background-color: #0071e3;
+    border-color: #0071e3;
+    color: #ffffff;
+}
+
+.apple-pill-ghost-dark:active {
+    transform: scale(0.97);
+    transition-duration: 0.12s;
+}
+
+.apple-pill-outline-light {
+    background-color: transparent;
+    border-color: #0071e3;
+    color: #0071e3;
+}
+
+.apple-pill-outline-light:hover {
+    background-color: #0071e3;
+    color: #ffffff;
+}
+
+.apple-pill-outline-light:active {
+    transform: scale(0.97);
+    transition-duration: 0.12s;
+}
+
+/* ==========================================================================
+   1. Pure Apple Jet Black Hero (#000000 + Crisp #f5f5f7 Type)
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(540px, 84vh, 700px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000;
+    color: #f5f5f7;
+    padding: 118px 20px 76px;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 740px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-emblem {
+    animation: appleFlagshipRise 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.02s backwards;
+}
+
+.hero-title {
+    animation: appleFlagshipRise 0.76s cubic-bezier(0.22, 1, 0.36, 1) 0.1s backwards;
+}
+
+.hero-subtitle {
+    animation: appleFlagshipRise 0.78s cubic-bezier(0.22, 1, 0.36, 1) 0.18s backwards;
+}
+
+.hero-actions {
+    animation: appleFlagshipRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.26s backwards;
+}
+
+/* Clean Floating Stayora Vector Emblem (No foggy box — pure crisp Apple mark) */
+.hero-emblem {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.hero-emblem-glow {
+    display: none;
+}
+
+.hero-emblem .brand-mark-svg {
+    width: 96px;
+    height: 86px;
+    color: #f5f5f7;
+}
+
+/* Exact Apple.com Soft Translucent Kicker Tag ("Offer ends 11.30" style) */
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 13px;
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.13);
+    border: none;
+    color: #e8e8ed;
+    font-family: var(--apple-font-text);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    margin-bottom: 14px;
+}
+
+/* Authentic Apple.com Billboard Headline Spec (56px SemiBold, 1.07143 lh, crisp open tracking) */
+.hero-title {
+    font-family: var(--apple-font-display);
+    font-size: clamp(38px, 5.2vw, 56px);
+    font-weight: 600;
+    line-height: 1.07143;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    color: #f5f5f7;
+    margin: 0 0 6px;
+}
+
+.hero-title span {
+    color: #f5f5f7;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+/* Authentic Apple.com Subheadline Spec (28px Regular, 1.14286 lh, crisp high-contrast) */
+.hero-subtitle {
+    font-family: var(--apple-font-display);
+    font-size: clamp(20px, 2.6vw, 28px);
+    font-weight: 400;
+    line-height: 1.14286;
+    letter-spacing: 0.004em;
+    text-wrap: balance;
+    color: #f5f5f7;
+    max-width: 640px;
+    margin: 0 0 19px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+}
+
+/* ==========================================================================
+   2 & 3. Alternating Full-Bleed Apple Billboards (Light #f5f5f7 & Pure Black)
+   ========================================================================== */
+
+.apple-billboard {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(58px, 6.2vw, 90px) 20px 0;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.apple-billboard-light {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.apple-billboard-dark {
+    background-color: #061830;
+    color: #f5f5f7;
+}
+
+.billboard-copy {
+    max-width: 740px;
+    margin: 0 auto 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.billboard-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12px;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.085em;
     color: var(--apple-primary);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
-.eyebrow-light .brand-mark-svg {
+.billboard-eyebrow-dark {
+    color: #2997ff;
+}
+
+.billboard-eyebrow .brand-mark-svg {
     width: 16px;
     height: 14.5px;
     color: currentColor;
 }
 
-.spotlight-text {
-    font-size: 16px;
-    line-height: 1.65;
-    letter-spacing: -0.012em;
-    text-wrap: pretty;
-    color: #6e6e73;
-    margin: 0 0 16px;
-}
-
-.btn-dark-lg {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-top: 12px;
-    padding: 14px 30px;
-    border-radius: 9999px;
-    background-color: #1d1d1f;
-    color: #ffffff;
-    font-family: var(--apple-font-text);
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: -0.012em;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 8px 20px -6px rgba(29, 29, 31, 0.28);
-    transition:
-        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.28s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.btn-dark-lg:hover {
-    background-color: var(--apple-primary);
-    transform: translateY(-1.5px);
-    box-shadow: 0 12px 28px -4px rgba(0, 113, 227, 0.34);
-}
-
-.btn-dark-lg:active {
-    transform: scale(0.968);
-    transition-duration: 0.12s;
-}
-
-/* Shared Apple Editorial Section Typography */
-.section-header {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    margin-bottom: 36px;
-}
-
-.section-title {
+.billboard-title {
     font-family: var(--apple-font-display);
-    font-size: clamp(28px, 5.5vw, 44px);
-    font-weight: 700;
-    line-height: 1.09;
-    letter-spacing: -0.036em;
+    font-size: clamp(34px, 5vw, 56px);
+    font-weight: 600;
+    line-height: 1.07143;
+    letter-spacing: -0.012em;
     text-wrap: balance;
-    color: #1d1d1f;
-    margin: 0 0 12px;
-}
-
-.section-subtitle {
-    font-size: 16.5px;
-    line-height: 1.58;
-    letter-spacing: -0.012em;
-    text-wrap: pretty;
-    color: #6e6e73;
-    margin: 0;
-}
-
-/* ==========================================================================
-   3. What Problem Stayora Solves (Apple Surface Bento Cards)
-   ========================================================================== */
-
-.problem-section {
-    background-color: #f5f5f7;
-    padding: 72px 0;
-}
-
-.section-header-center {
-    text-align: center;
-    max-width: 700px;
-    margin: 0 auto 44px;
-}
-
-.section-header-center .section-subtitle {
-    margin-top: 10px;
-}
-
-.problem-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-
-.problem-card {
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.045);
-    border-radius: 26px;
-    padding: 30px 26px;
-    display: flex;
-    flex-direction: column;
-    box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.02),
-        0 12px 32px -12px rgba(0, 0, 0, 0.055);
-    transition:
-        transform 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.3s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.problem-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(0, 113, 227, 0.14);
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.03),
-        0 24px 48px -14px rgba(15, 23, 42, 0.1);
-}
-
-.problem-label {
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.085em;
-    color: #86868b;
-    margin-bottom: 10px;
-}
-
-.problem-card h3 {
-    font-family: var(--apple-font-display);
-    font-size: 20px;
-    font-weight: 600;
-    letter-spacing: -0.024em;
-    line-height: 1.24;
-    color: #1d1d1f;
-    margin: 0 0 10px;
-}
-
-.problem-card p {
-    font-size: 14.5px;
-    line-height: 1.62;
-    letter-spacing: -0.008em;
-    color: #6e6e73;
-    margin: 0;
-}
-
-.problem-divider {
-    height: 1px;
-    background: linear-gradient(90deg, rgba(0, 0, 0, 0.085) 0%, rgba(0, 0, 0, 0.035) 75%, transparent 100%);
-    margin: 22px 0;
-}
-
-.solution-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.085em;
-    color: var(--apple-primary);
-    margin-bottom: 8px;
-}
-
-.solution-label::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background-color: var(--apple-primary);
-    box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
-}
-
-.problem-card .solution-text {
-    color: #1d1d1f;
-    font-weight: 500;
-}
-
-/* ==========================================================================
-   4. Trust & Product Promises (Apple Sculpted Bento Tiles)
-   ========================================================================== */
-
-.features-section {
-    background-color: #f5f5f7;
-    padding: 72px 0;
-}
-
-.features-section.features-light {
-    background-color: #ffffff;
-}
-
-.features-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-}
-
-.feature-card {
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.045);
-    border-radius: 26px;
-    padding: 30px 26px;
-    transition:
-        background-color 0.36s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.3s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.features-section.features-light .feature-card {
-    background-color: #f5f5f7;
-    border-color: rgba(0, 0, 0, 0.035);
-}
-
-.feature-card:hover {
-    transform: translateY(-6px);
-    box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.03),
-        0 24px 48px -14px rgba(15, 23, 42, 0.09);
-}
-
-.features-section.features-light .feature-card:hover {
-    background-color: #ffffff;
-    border-color: rgba(0, 113, 227, 0.14);
-}
-
-.feature-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
-    background-color: #ffffff;
-    color: var(--apple-primary);
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.05),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 22px;
-    transition:
-        background-color 0.3s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.3s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.36s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.feature-card:hover .feature-icon {
-    background-color: var(--apple-primary);
-    color: #ffffff;
-    transform: scale(1.06);
-    box-shadow: 0 8px 20px -4px rgba(0, 113, 227, 0.38);
-}
-
-.feature-card h3 {
-    font-family: var(--apple-font-display);
-    font-size: 19px;
-    font-weight: 600;
-    letter-spacing: -0.024em;
-    color: #1d1d1f;
-    margin: 0 0 10px;
-}
-
-.feature-card p {
-    font-size: 14.5px;
-    line-height: 1.62;
-    letter-spacing: -0.008em;
-    color: #6e6e73;
-    margin: 0;
-}
-
-/* ==========================================================================
-   5. Company Vision (Apple Sticky Editorial Split)
-   ========================================================================== */
-
-.vision-section {
-    background-color: #f5f5f7;
-    padding: 72px 0;
-}
-
-.vision-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 36px;
-    align-items: start;
-}
-
-.vision-pillars {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.vision-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.045);
-    border-radius: 24px;
-    padding: 24px 22px;
-    box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.02),
-        0 10px 26px -12px rgba(0, 0, 0, 0.05);
-    transition:
-        transform 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
-}
-
-.vision-item:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 113, 227, 0.16);
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.03),
-        0 20px 42px -12px rgba(15, 23, 42, 0.09);
-}
-
-.vision-step {
-    font-family: var(--apple-font-display);
-    font-size: 12.5px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--apple-primary);
-    background-color: rgba(0, 113, 227, 0.095);
-    padding: 7px 12px;
-    border-radius: 12px;
-    flex-shrink: 0;
-    transition:
-        background-color 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.34s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
-}
-
-.vision-item:hover .vision-step {
-    background-color: var(--apple-primary);
-    color: #ffffff;
-    transform: scale(1.06);
-}
-
-.vision-item h3 {
-    font-family: var(--apple-font-display);
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.022em;
     color: #1d1d1f;
     margin: 0 0 6px;
 }
 
-.vision-item p {
+.billboard-title-dark {
+    color: #f5f5f7;
+}
+
+.billboard-subtitle {
+    font-family: var(--apple-font-display);
+    font-size: clamp(19px, 2.5vw, 28px);
+    font-weight: 400;
+    line-height: 1.14286;
+    letter-spacing: 0.004em;
+    text-wrap: balance;
+    color: #1d1d1f;
+    max-width: 640px;
+    margin: 0 0 19px;
+}
+
+.billboard-subtitle-dark {
+    color: #f5f5f7;
+}
+
+.billboard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+}
+
+.billboard-stage {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.billboard-media-frame {
+    position: relative;
+    width: 100%;
+    height: clamp(240px, 40vw, 460px);
+    border-radius: 26px 26px 0 0;
+    overflow: hidden;
+    background-color: #1d1d1f;
+    display: flex;
+    align-items: flex-end;
+    padding: 26px 28px;
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.1);
+}
+
+.billboard-media-dark {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: none;
+    box-shadow:
+        0 -10px 44px rgba(0, 113, 227, 0.08),
+        0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.billboard-media-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.66) 100%);
+    pointer-events: none;
+}
+
+.billboard-media-frame .media-cover {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(var(--img-scale, 1.07));
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.billboard-media-frame:hover .media-cover {
+    --img-scale: 1.1;
+}
+
+.billboard-media-caption {
+    position: relative;
+    z-index: 2;
+    color: #ffffff;
+}
+
+.billboard-media-caption span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 5px;
+}
+
+.billboard-media-caption h3 {
+    font-family: var(--apple-font-display);
+    font-size: clamp(20px, 2.8vw, 28px);
+    font-weight: 600;
+    letter-spacing: -0.028em;
+    margin: 0;
+}
+
+/* ==========================================================================
+   4. Apple Signature 2x2 Full-Width Promo Grid (12px White Gutters)
+   ========================================================================== */
+
+.apple-promo-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.promo-tile {
+    position: relative;
+    overflow: hidden;
+    min-height: 480px;
+    padding: 46px 28px 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.promo-tile-content {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.promo-eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.085em;
+    color: rgba(245, 245, 247, 0.78);
+    margin-bottom: 8px;
+}
+
+.promo-eyebrow-blue {
+    color: var(--apple-primary);
+}
+
+.promo-title {
+    font-family: var(--apple-font-display);
+    font-size: clamp(30px, 3.6vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 4px;
+}
+
+.promo-sub {
+    font-family: var(--apple-font-display);
+    font-size: clamp(17px, 2vw, 21px);
+    font-weight: 400;
+    line-height: 1.2381;
+    letter-spacing: 0.008em;
+    text-wrap: balance;
+    margin: 0 0 17px;
+}
+
+.promo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+}
+
+/* Photo-backed Promo Tiles */
+.promo-tile-photo {
+    background-color: #0b0c10;
+    color: #f5f5f7;
+    justify-content: flex-start;
+    min-height: 520px;
+}
+
+.promo-tile-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.34) 48%,
+        rgba(0, 0, 0, 0.14) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.promo-tile-photo .promo-sub {
+    color: rgba(245, 245, 247, 0.84);
+}
+
+.promo-tile-photo:hover .media-cover {
+    transform: scale(1.04);
+}
+
+/* Light Surface Trust Tile */
+.promo-tile-light {
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    justify-content: center;
+    gap: 28px;
+}
+
+.promo-tile-light .promo-sub {
+    color: #6e6e73;
+    margin-bottom: 0;
+}
+
+.promo-trust-list {
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.promo-trust-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 15px 18px;
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.045);
+    border-radius: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+    transition:
+        transform 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.promo-trust-row:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px -10px rgba(15, 23, 42, 0.09);
+}
+
+.promo-trust-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background-color: rgba(0, 113, 227, 0.095);
+    color: var(--apple-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.promo-trust-icon svg {
+    width: 18px;
+    height: 18px;
+}
+
+.promo-trust-row h3 {
+    font-family: var(--apple-font-display);
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.018em;
+    color: #1d1d1f;
+    margin: 0 0 3px;
+}
+
+.promo-trust-row p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #6e6e73;
+    margin: 0;
+}
+
+/* Pure Deep Ocean Blue Host Tile */
+.promo-tile-dark {
+    background-color: #061830;
+    color: #f5f5f7;
+    justify-content: center;
+    gap: 36px;
+}
+
+.promo-tile-dark .promo-sub {
+    color: #f5f5f7;
+}
+
+.promo-host-metrics {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 440px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.promo-metric {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.promo-metric-val {
+    font-family: var(--apple-font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+}
+
+.promo-metric-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #86868b;
+}
+
+/* ==========================================================================
+   4B. Apple-Style Edge-to-Edge Curated Spaces Photo Strip (12px White Gutters)
+   ========================================================================== */
+
+.apple-spaces-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.space-photo-card {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: 300px;
+    overflow: hidden;
+    background-color: #14151a;
+    padding: 24px 26px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.space-photo-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 44%, rgba(0, 0, 0, 0.72) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.space-photo-card:hover .media-cover {
+    transform: scale(1.045);
+}
+
+.space-photo-caption {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.36s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.space-photo-card:hover .space-photo-caption {
+    transform: translateY(-2px);
+}
+
+.space-photo-caption span {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: rgba(245, 245, 247, 0.8);
+    margin-bottom: 4px;
+}
+
+.space-photo-caption h3 {
+    font-family: var(--apple-font-display);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.024em;
+    line-height: 1.2;
+    color: #f5f5f7;
+    margin: 0;
+}
+
+/* ==========================================================================
+   5. Minimalist Apple Vision Band (#f5f5f7)
+   ========================================================================== */
+
+.apple-vision-band {
+    background-color: #f5f5f7;
+    padding: clamp(64px, 7vw, 100px) 20px;
+    margin-bottom: 12px;
+}
+
+.apple-band-inner {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.apple-vision-band .billboard-copy {
+    margin-bottom: 48px;
+}
+
+.apple-vision-band .billboard-subtitle {
+    margin-bottom: 0;
+}
+
+.vision-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+.vision-col {
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.045);
+    border-radius: 24px;
+    padding: 30px 26px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.025);
+    transition:
+        transform 0.36s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.36s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.vision-col:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -14px rgba(15, 23, 42, 0.09);
+}
+
+.vision-num {
+    display: inline-block;
+    font-family: var(--apple-font-display);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--apple-primary);
+    background-color: rgba(0, 113, 227, 0.095);
+    padding: 5px 11px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+.vision-col h3 {
+    font-family: var(--apple-font-display);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.024em;
+    color: #1d1d1f;
+    margin: 0 0 8px;
+}
+
+.vision-col p {
     font-size: 14.5px;
-    line-height: 1.6;
-    letter-spacing: -0.008em;
+    line-height: 1.62;
     color: #6e6e73;
     margin: 0;
 }
 
 /* ==========================================================================
-   6. Founder Note / Brand Story (Apple Keynote Editorial Quote)
+   6. Minimalist Keynote Founder Quote Band (Pure White)
    ========================================================================== */
 
-.owner-section {
+.apple-founder-band {
     background-color: #ffffff;
-    padding: 72px 0 12px;
+    padding: clamp(64px, 7vw, 108px) 20px;
 }
 
-.owner-card {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 65% 55% at 50% 0%, rgba(0, 113, 227, 0.055) 0%, transparent 65%),
-        linear-gradient(180deg, #f5f5f7 0%, #fbfbfd 100%);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    border-radius: 30px;
-    padding: 44px 24px;
-    text-align: center;
+.founder-inner {
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    text-align: center;
 }
 
-.owner-badge {
-    display: inline-block;
-    font-size: 11.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.095em;
-    color: var(--apple-primary);
-    margin-bottom: 18px;
-}
-
-.owner-quote {
+.founder-quote {
     font-family: var(--apple-font-display);
-    font-size: clamp(1.25rem, 4vw, 2.05rem);
+    font-size: clamp(1.35rem, 3.4vw, 2.2rem);
     font-weight: 600;
-    line-height: 1.32;
-    letter-spacing: -0.03em;
+    line-height: 1.3;
+    letter-spacing: -0.032em;
     text-wrap: balance;
     color: #1d1d1f;
-    margin: 0 0 30px;
-    max-width: 780px;
+    max-width: 820px;
+    margin: 8px 0 32px;
 }
 
-.owner-meta {
+.founder-meta {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 14px;
     text-align: left;
 }
 
-.owner-avatar {
+.founder-avatar {
     width: 46px;
     height: 46px;
     border-radius: 50%;
     background: linear-gradient(145deg, #2c2c2e 0%, #141416 100%);
     color: #ffffff;
     font-family: var(--apple-font-display);
-    font-weight: 600;
     font-size: 17px;
+    font-weight: 600;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow:
-        0 6px 16px rgba(0, 0, 0, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
 }
 
-.owner-name {
+.founder-name {
     font-size: 15.5px;
     font-weight: 600;
     letter-spacing: -0.015em;
     color: #1d1d1f;
 }
 
-.owner-role {
+.founder-role {
     font-size: 13.5px;
     color: #6e6e73;
 }
 
 /* ==========================================================================
-   7. Become a Host CTA Banner (Apple Pro Obsidian Finish)
+   Apple Scroll-Reveal Choreography (Compositor-Only transform + opacity)
    ========================================================================== */
 
-.host-cta-section {
-    background-color: #ffffff;
-    padding: 28px 0 72px;
+.apple-reveal {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+        opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.82s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
 
-.host-cta-box {
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse 52% 95% at 88% 50%, rgba(41, 151, 255, 0.24) 0%, rgba(41, 151, 255, 0.04) 55%, transparent 76%),
-        linear-gradient(135deg, #05060a 0%, #0d1018 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 30px;
-    padding: 36px 26px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 26px;
-    color: #ffffff;
-    box-shadow:
-        0 28px 64px -18px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+.billboard-stage.apple-reveal {
+    transform: translate3d(0, 24px, 0) scale(0.975);
 }
 
-.host-cta-box > * {
-    position: relative;
-    z-index: 1;
-}
-
-.host-cta-box h2 {
-    font-family: var(--apple-font-display);
-    font-size: clamp(24px, 4.8vw, 38px);
-    font-weight: 700;
-    line-height: 1.12;
-    letter-spacing: -0.034em;
-    text-wrap: balance;
-    color: #f5f5f7;
-    margin: 0 0 10px;
-}
-
-.host-cta-box p {
-    font-size: 15.5px;
-    line-height: 1.58;
-    letter-spacing: -0.01em;
-    color: #a1a1a6;
-    max-width: 540px;
-    margin: 0;
+.apple-reveal.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 /* ==========================================================================
-   Tablet (min-width: 640px)
+   Responsive Breakpoints
    ========================================================================== */
 
-@media (min-width: 640px) {
-    .home-container {
-        padding: 0 32px;
-    }
-
-    .spotlight-main-frame {
-        height: 324px;
-        padding: 30px;
-    }
-
-    .spotlight-sub-frames {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .problem-grid,
-    .features-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 22px;
-    }
-
-    .section-header {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-    }
-
-    .owner-card {
-        padding: 56px 44px;
-    }
-
-    .host-cta-box {
-        padding: 46px 40px;
+@media (max-width: 639px) {
+    .hero-emblem .brand-mark-svg {
+        width: 76px;
+        height: 68px;
     }
 }
 
-/* ==========================================================================
-   Desktop (min-width: 960px)
-   ========================================================================== */
-
-@media (min-width: 960px) {
-    .home-container {
-        padding: 0 clamp(36px, 4vw, 56px);
-    }
-
+@media (min-width: 768px) {
     .hero {
-        padding: clamp(124px, 10vw, 162px) 0 clamp(92px, 8.5vw, 128px);
+        min-height: clamp(580px, 84vh, 720px);
+        padding: 132px 32px 84px;
     }
 
-    .hero-inner {
-        grid-template-columns: 1.12fr 0.94fr;
-        gap: clamp(44px, 5vw, 76px);
+    .apple-promo-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .hero-subtitle {
-        font-size: 18px;
+    .apple-spaces-strip {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .hero-showcase {
-        padding: 13px;
-        border-radius: 30px;
+    .space-photo-card {
+        min-height: 340px;
     }
 
-    .hero-showcase-media {
-        min-height: 278px;
+    .promo-tile {
+        min-height: 540px;
+        padding: 54px 36px 40px;
     }
 
-    .spotlight-section,
-    .problem-section,
-    .features-section,
-    .vision-section {
-        padding: clamp(92px, 8vw, 128px) 0;
-    }
-
-    .spotlight-grid {
-        grid-template-columns: 1.14fr 0.86fr;
-        gap: clamp(48px, 5vw, 76px);
-    }
-
-    .spotlight-main-frame {
-        height: 372px;
-    }
-
-    .spotlight-sub-frame {
-        height: 164px;
-    }
-
-    .spotlight-text {
-        font-size: 16.5px;
-    }
-
-    .problem-grid,
-    .features-grid {
+    .vision-columns {
         grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
+        gap: 20px;
+    }
+}
+
+@media (min-width: 1080px) {
+    .promo-tile {
+        min-height: 580px;
+        padding: 60px 44px 44px;
     }
 
-    .problem-card,
-    .feature-card {
-        padding: 36px 32px;
-        border-radius: 28px;
+    .apple-spaces-strip {
+        grid-template-columns: repeat(4, 1fr);
     }
 
-    .vision-grid {
-        grid-template-columns: 0.84fr 1.16fr;
-        gap: clamp(48px, 5vw, 76px);
-    }
-
-    .vision-intro {
-        position: sticky;
-        top: 96px;
-    }
-
-    .vision-item {
-        padding: 28px 30px;
-        border-radius: 26px;
-    }
-
-    .owner-section {
-        padding: 96px 0 16px;
-    }
-
-    .owner-card {
-        padding: 76px 64px;
-        border-radius: 34px;
-    }
-
-    .host-cta-section {
-        padding: 36px 0 96px;
-    }
-
-    .host-cta-box {
-        flex-direction: row;
-        align-items: center;
-        padding: 58px 60px;
-        border-radius: 34px;
+    .space-photo-card {
+        min-height: 360px;
     }
 }

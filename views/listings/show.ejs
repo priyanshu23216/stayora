@@ -29,21 +29,40 @@
         </div>
     </header>
 
-    <!-- 3. Airbnb-Style Photo Gallery -->
-    <section class="show-gallery" aria-label="Property photos">
-        <div class="gallery-main">
+    <!-- 3. Adaptive Apple Bento Photo Gallery (Click any photo for Fullscreen Lightbox) -->
+    <%
+        const allGalleryPhotos = [
+            { src: property.image, alt: property.title },
+            ...propertyImages.map((img, idx) => ({
+                src: img.IMAGE_URL,
+                alt: `${property.title} photo ${idx + 1}`
+            }))
+        ];
+    %>
+    <section class="show-gallery" aria-label="Property photos" data-gallery="<%= JSON.stringify(allGalleryPhotos) %>">
+        <div class="gallery-main" data-gallery-index="0" tabindex="0" role="button" aria-label="View <%= property.title %> main photo in fullscreen">
             <img src="<%= property.image %>" alt="<%= property.title %>" class="gallery-img">
         </div>
 
         <% if (propertyImages.length > 0) { %>
             <div class="gallery-side">
                 <% for (let i = 0; i < propertyImages.length && i < 4; i++) { %>
-                    <div class="gallery-side-item">
+                    <div class="gallery-side-item" data-gallery-index="<%= i + 1 %>" tabindex="0" role="button" aria-label="View <%= property.title %> photo <%= i + 1 %> in fullscreen">
                         <img src="<%= propertyImages[i].IMAGE_URL %>" alt="<%= property.title %> photo <%= i + 1 %>" class="gallery-img">
                     </div>
                 <% } %>
             </div>
         <% } %>
+
+        <button type="button" class="gallery-view-all-btn" aria-label="View all <%= allGalleryPhotos.length %> photos in fullscreen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span><%= allGalleryPhotos.length > 1 ? `View all ${allGalleryPhotos.length} photos` : 'View fullscreen' %></span>
+        </button>
     </section>
 
     <!-- 4. Main Content (Left Details + Right Sticky Booking Summary) -->
@@ -321,3 +340,5 @@
     </section>
 
 </div>
+
+<script src="/js/showGallery.js" defer></script>
