@@ -178,7 +178,7 @@ app.use((err, req, res, next) => {
         message: message,
     });
 });
-// port is currently 3000
+
 const PORT = process.env.PORT;
 app.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
