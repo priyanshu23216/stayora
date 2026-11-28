@@ -143,4 +143,130 @@ document.addEventListener("DOMContentLoaded", () => {
             pill.style.opacity = "0";
         });
     }
+
+    // =========================================================================
+    // Apple Spotlight Destination Search Popover (Navbar)
+    // =========================================================================
+    const searchForm = document.getElementById("navSearchForm");
+    const searchInput = document.getElementById("navSearchInput");
+    const searchPopover = document.getElementById("navSearchPopover");
+
+    if (searchForm && searchInput && searchPopover) {
+        const items = Array.from(searchPopover.querySelectorAll(".nav-popover-item"));
+        const kickerEl = document.getElementById("navPopoverKicker");
+        const countEl = document.getElementById("navPopoverCount");
+        const emptyEl = document.getElementById("navPopoverEmpty");
+        const queryEl = document.getElementById("navPopoverQuery");
+        let activeIndex = -1;
+
+        const getVisibleItems = () => items.filter((item) => !item.hidden);
+
+        const setActiveIndex = (nextIndex) => {
+            const visible = getVisibleItems();
+            for (const item of items) {
+                item.classList.remove("is-active");
+                item.setAttribute("aria-selected", "false");
+            }
+            if (visible.length === 0 || nextIndex < 0) {
+                activeIndex = -1;
+                return;
+            }
+            activeIndex = (nextIndex + visible.length) % visible.length;
+            const current = visible[activeIndex];
+            current.classList.add("is-active");
+            current.setAttribute("aria-selected", "true");
+            current.scrollIntoView({ block: "nearest" });
+        };
+
+        const filterCities = () => {
+            const q = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            for (const item of items) {
+                const hay = item.dataset.search || "";
+                const matches = q === "" || hay.includes(q);
+                item.hidden = !matches;
+                if (matches) visibleCount += 1;
+            }
+
+            if (kickerEl) {
+                kickerEl.textContent = q ? "Matching Destinations" : "Popular Destinations";
+            }
+            if (countEl) {
+                countEl.textContent = `${visibleCount} ${visibleCount === 1 ? "city" : "cities"}`;
+            }
+            if (emptyEl && queryEl) {
+                emptyEl.hidden = visibleCount > 0;
+                queryEl.textContent = searchInput.value.trim();
+            }
+
+            setActiveIndex(-1);
+        };
+
+        const openPopover = () => {
+            filterCities();
+            searchForm.classList.add("is-open");
+            searchInput.setAttribute("aria-expanded", "true");
+        };
+
+        const closePopover = () => {
+            searchForm.classList.remove("is-open");
+            searchInput.setAttribute("aria-expanded", "false");
+            setActiveIndex(-1);
+        };
+
+        searchInput.addEventListener("focus", openPopover);
+        searchInput.addEventListener("click", openPopover);
+        searchInput.addEventListener("input", () => {
+            if (!searchForm.classList.contains("is-open")) {
+                searchForm.classList.add("is-open");
+                searchInput.setAttribute("aria-expanded", "true");
+            }
+            filterCities();
+        });
+
+        searchInput.addEventListener("keydown", (event) => {
+            if (!searchForm.classList.contains("is-open")) {
+                if (event.key === "ArrowDown") {
+                    openPopover();
+                    setActiveIndex(0);
+                    event.preventDefault();
+                }
+                return;
+            }
+
+            if (event.key === "ArrowDown") {
+                event.preventDefault();
+                setActiveIndex(activeIndex + 1);
+            } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                const visible = getVisibleItems();
+                setActiveIndex(activeIndex <= 0 ? visible.length - 1 : activeIndex - 1);
+            } else if (event.key === "Enter" && activeIndex >= 0) {
+                const visible = getVisibleItems();
+                if (visible[activeIndex]) {
+                    event.preventDefault();
+                    searchInput.value = visible[activeIndex].dataset.city || "";
+                    closePopover();
+                    searchForm.submit();
+                }
+            } else if (event.key === "Escape") {
+                closePopover();
+            }
+        });
+
+        for (const item of items) {
+            item.addEventListener("click", () => {
+                searchInput.value = item.dataset.city || "";
+                closePopover();
+                searchForm.submit();
+            });
+        }
+
+        document.addEventListener("click", (event) => {
+            if (!searchForm.contains(event.target)) {
+                closePopover();
+            }
+        });
+    }
 });

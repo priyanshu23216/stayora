@@ -2,51 +2,98 @@
     <nav class="navbar" aria-label="Main navigation">
         <a href="/" class="nav-logo"><%- include('./brand-mark.ejs') %>Stayora</a>
 
-        <form class="nav-search" action="/listings" method="GET" role="search">
+        <%
+            const navDestinations = [
+                { city: "Goa", region: "Beaches & Villas" },
+                { city: "Jaipur", region: "Royal Heritage" },
+                { city: "Manali", region: "Himalayan Escape" },
+                { city: "Udaipur", region: "City of Lakes" },
+                { city: "Mumbai", region: "City Luxury" },
+                { city: "New Delhi", region: "Capital Stays" },
+                { city: "Bengaluru", region: "Garden City" },
+                { city: "Coorg", region: "Coffee Estates" },
+                { city: "Munnar", region: "Tea Hills" },
+                { city: "Rishikesh", region: "River Retreat" },
+                { city: "Shimla", region: "Hill Station" },
+                { city: "Mussoorie", region: "Queen of Hills" },
+                { city: "Alibaug", region: "Coastal Villas" },
+                { city: "Lonavala", region: "Weekend Getaway" },
+                { city: "Leh", region: "Ladakh Mountains" },
+                { city: "Srinagar", region: "Kashmir Valley" },
+                { city: "Ooty", region: "Nilgiri Hills" },
+                { city: "Pondicherry", region: "French Quarter" },
+                { city: "Kochi", region: "Backwaters & Coast" },
+                { city: "Darjeeling", region: "Eastern Himalayas" },
+                { city: "Gangtok", region: "Sikkim Retreats" },
+                { city: "Agra", region: "Heritage Stays" },
+                { city: "Hyderabad", region: "Deccan Luxury" },
+                { city: "Varanasi", region: "Ghat Heritage" }
+            ];
+        %>
+        <form class="nav-search" id="navSearchForm" action="/listings" method="GET" role="search">
             <input
                 type="search"
                 name="city"
-                list="stayora-cities"
+                id="navSearchInput"
                 autocomplete="off"
                 class="nav-search-input"
                 placeholder="Search destinations, cities..."
                 aria-label="Search destinations or cities"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="navSearchPopover"
                 <% if ( typeof searchQuery !== 'undefined') { %>
                 value="<%= searchQuery %>"
-               <% } %> 
+               <% } %>
             >
-            <datalist id="stayora-cities">
-                <option value="Agra"></option>
-                <option value="Alibaug"></option>
-                <option value="Bengaluru"></option>
-                <option value="Coorg"></option>
-                <option value="Darjeeling"></option>
-                <option value="Gangtok"></option>
-                <option value="Goa"></option>
-                <option value="Hyderabad"></option>
-                <option value="Jaipur"></option>
-                <option value="Kochi"></option>
-                <option value="Leh"></option>
-                <option value="Lonavala"></option>
-                <option value="Manali"></option>
-                <option value="Mumbai"></option>
-                <option value="Munnar"></option>
-                <option value="Mussoorie"></option>
-                <option value="New Delhi"></option>
-                <option value="Ooty"></option>
-                <option value="Pondicherry"></option>
-                <option value="Rishikesh"></option>
-                <option value="Shimla"></option>
-                <option value="Srinagar"></option>
-                <option value="Udaipur"></option>
-                <option value="Varanasi"></option>
-            </datalist>
             <button type="submit" class="nav-search-btn" aria-label="Search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </button>
+
+            <!-- Custom Apple Spotlight Destination Popover -->
+            <div class="nav-search-popover" id="navSearchPopover" role="listbox" aria-label="Destination suggestions">
+                <div class="nav-popover-header">
+                    <span class="nav-popover-kicker" id="navPopoverKicker">Popular Destinations</span>
+                    <span class="nav-popover-count" id="navPopoverCount"><%= navDestinations.length %> cities</span>
+                </div>
+
+                <div class="nav-popover-list" id="navPopoverList">
+                    <% for (const dest of navDestinations) { %>
+                        <button
+                            type="button"
+                            class="nav-popover-item"
+                            role="option"
+                            aria-selected="false"
+                            data-city="<%= dest.city %>"
+                            data-search="<%= (dest.city + ' ' + dest.region).toLowerCase() %>"
+                        >
+                            <span class="nav-popover-pin" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </span>
+                            <span class="nav-popover-text">
+                                <span class="nav-popover-city"><%= dest.city %></span>
+                                <span class="nav-popover-region"><%= dest.region %></span>
+                            </span>
+                            <span class="nav-popover-arrow" aria-hidden="true">&rarr;</span>
+                        </button>
+                    <% } %>
+                </div>
+
+                <div class="nav-popover-empty" id="navPopoverEmpty" hidden>
+                    Press Enter to search stays in &ldquo;<span id="navPopoverQuery"></span>&rdquo;
+                </div>
+
+                <div class="nav-popover-footer">
+                    <a href="/listings" class="nav-popover-foot-link">All Stays</a>
+                    <a href="/destinations" class="nav-popover-foot-link nav-popover-foot-primary">Explore Destinations &rarr;</a>
+                </div>
+            </div>
         </form>
 
         <button

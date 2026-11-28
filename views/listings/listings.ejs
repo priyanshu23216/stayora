@@ -17,33 +17,62 @@
     </header>
 
     <%
+        const destinationOptions = [
+            { value: "", label: "All Destinations", sub: "Across India" },
+            { value: "Goa", label: "Goa", sub: "Beaches & Villas" },
+            { value: "Jaipur", label: "Jaipur", sub: "Royal Heritage" },
+            { value: "Manali", label: "Manali", sub: "Himalayan Escape" },
+            { value: "Udaipur", label: "Udaipur", sub: "City of Lakes" },
+            { value: "Mumbai", label: "Mumbai", sub: "City Luxury" },
+            { value: "New Delhi", label: "New Delhi", sub: "Capital Stays" },
+            { value: "Bengaluru", label: "Bengaluru", sub: "Garden City" },
+            { value: "Coorg", label: "Coorg", sub: "Coffee Estates" },
+            { value: "Munnar", label: "Munnar", sub: "Tea Hills" },
+            { value: "Rishikesh", label: "Rishikesh", sub: "River Retreat" },
+            { value: "Shimla", label: "Shimla", sub: "Hill Station" },
+            { value: "Mussoorie", label: "Mussoorie", sub: "Queen of Hills" },
+            { value: "Alibaug", label: "Alibaug", sub: "Coastal Villas" },
+            { value: "Lonavala", label: "Lonavala", sub: "Weekend Getaway" },
+            { value: "Leh", label: "Leh", sub: "Ladakh Mountains" },
+            { value: "Srinagar", label: "Srinagar", sub: "Kashmir Valley" },
+            { value: "Ooty", label: "Ooty", sub: "Nilgiri Hills" },
+            { value: "Pondicherry", label: "Pondicherry", sub: "French Quarter" },
+            { value: "Kochi", label: "Kochi", sub: "Backwaters & Coast" },
+            { value: "Darjeeling", label: "Darjeeling", sub: "Eastern Himalayas" },
+            { value: "Gangtok", label: "Gangtok", sub: "Sikkim Retreats" },
+            { value: "Agra", label: "Agra", sub: "Heritage Stays" },
+            { value: "Hyderabad", label: "Hyderabad", sub: "Deccan Luxury" },
+            { value: "Varanasi", label: "Varanasi", sub: "Ghat Heritage" },
+        ];
         const typeOptions = [
-            { value: "All Types", label: "All Types" },
-            { value: "hotel", label: "Hotel" },
-            { value: "resort", label: "Resort" },
-            { value: "villa", label: "Villa" },
-            { value: "apartment", label: "Apartment" },
-            { value: "guesthouse", label: "Guesthouse" },
-            { value: "hostel", label: "Hostel" },
+            { value: "All Types", label: "All Types", sub: "Every curated stay" },
+            { value: "hotel", label: "Hotel", sub: "Boutique & luxury hotels" },
+            { value: "resort", label: "Resort", sub: "Full-service retreats" },
+            { value: "villa", label: "Villa", sub: "Private spaces & pools" },
+            { value: "apartment", label: "Apartment", sub: "Modern city residences" },
+            { value: "guesthouse", label: "Guesthouse", sub: "Warm hosted stays" },
+            { value: "hostel", label: "Hostel", sub: "Social & budget friendly" },
         ];
         const priceOptions = [
-            { value: "Any Price", label: "Any Price" },
-            { value: "under_3000", label: "Under ₹3,000" },
-            { value: "3000_5000", label: "₹3,000 – ₹5,000" },
-            { value: "5000_10000", label: "₹5,000 – ₹10,000" },
-            { value: "10000_20000", label: "₹10,000 – ₹20,000" },
-            { value: "above_20000", label: "₹20,000+" },
+            { value: "Any Price", label: "Any Price", sub: "Show all nightly rates" },
+            { value: "under_3000", label: "Under ₹3,000", sub: "Value stays per night" },
+            { value: "3000_5000", label: "₹3,000 - ₹5,000", sub: "Comfort tier" },
+            { value: "5000_10000", label: "₹5,000 - ₹10,000", sub: "Boutique selection" },
+            { value: "10000_20000", label: "₹10,000 - ₹20,000", sub: "Signature luxury" },
+            { value: "above_20000", label: "₹20,000+", sub: "Ultra-luxury estates" },
         ];
         const sortOptions = [
-            { value: "Low to High", label: "Price: Low to High" },
-            { value: "High to Low", label: "Price: High to Low" },
-            { value: "Top Rated", label: "Top Rated" },
+            { value: "Low to High", label: "Price: Low to High", sub: "Most affordable first" },
+            { value: "High to Low", label: "Price: High to Low", sub: "Premium stays first" },
+            { value: "Top Rated", label: "Top Rated", sub: "Highest guest reviews" },
         ];
 
+        const activeCity = locals.searchQuery || "";
         const activeType = locals.type || "All Types";
         const activePrice = locals.price || "Any Price";
         const activeSort = locals.sort || "Low to High";
 
+        const activeCityLabel = activeCity || "All Destinations";
         const activeTypeLabel = (typeOptions.find((o) => o.value === activeType) || typeOptions[0]).label;
         const activePriceLabel = (priceOptions.find((o) => o.value === activePrice) || priceOptions[0]).label;
         const activeSortLabel = (sortOptions.find((o) => o.value === activeSort) || sortOptions[0]).label;
@@ -51,12 +80,60 @@
 
     <div class="listings-filters" aria-label="Filter stays">
         <form action="/listings" method="GET" class="filter-form">
-            <% if (locals.searchQuery) { %>
-                <input type="hidden" name="city" value="<%= locals.searchQuery %>">
-            <% } %>
 
-            <!-- 1. Property Type -->
-            <div class="filter-group" data-filter-select>
+            <!-- 1. Destination -->
+            <div class="filter-group <%= activeCity ? 'has-active-filter' : '' %>" data-filter-select data-searchable="true">
+                <input type="hidden" name="city" value="<%= activeCity %>">
+                <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                    <span class="filter-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                    </span>
+                    <span class="filter-control">
+                        <span class="filter-label">Destination</span>
+                        <span class="apple-select-value"><%= activeCityLabel %></span>
+                    </span>
+                    <svg class="apple-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="apple-select-menu apple-select-menu-wide" role="listbox" aria-label="Destination">
+                    <div class="apple-menu-search-wrap">
+                        <svg class="apple-menu-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" class="apple-menu-search-input" placeholder="Filter city..." autocomplete="off" aria-label="Filter destination cities">
+                    </div>
+                    <div class="apple-menu-scroll">
+                        <% for (const opt of destinationOptions) { %>
+                            <button
+                                type="button"
+                                class="apple-select-option <%= activeCity.toLowerCase() === opt.value.toLowerCase() ? 'is-selected' : '' %>"
+                                role="option"
+                                aria-selected="<%= activeCity.toLowerCase() === opt.value.toLowerCase() ? 'true' : 'false' %>"
+                                data-value="<%= opt.value %>"
+                                data-label="<%= opt.label %>"
+                                data-search="<%= (opt.label + ' ' + opt.sub).toLowerCase() %>"
+                            >
+                                <span class="apple-option-copy">
+                                    <span class="apple-option-title"><%= opt.label %></span>
+                                    <span class="apple-option-sub"><%= opt.sub %></span>
+                                </span>
+                                <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </button>
+                        <% } %>
+                        <div class="apple-menu-empty" hidden>No matching city</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Property Type -->
+            <div class="filter-group <%= activeType !== 'All Types' ? 'has-active-filter' : '' %>" data-filter-select>
                 <input type="hidden" name="type" value="<%= activeType %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
@@ -75,6 +152,7 @@
                     </svg>
                 </button>
                 <div class="apple-select-menu" role="listbox" aria-label="Property Type">
+                    <div class="apple-menu-kicker">Property Type</div>
                     <% for (const opt of typeOptions) { %>
                         <button
                             type="button"
@@ -84,7 +162,10 @@
                             data-value="<%= opt.value %>"
                             data-label="<%= opt.label %>"
                         >
-                            <span><%= opt.label %></span>
+                            <span class="apple-option-copy">
+                                <span class="apple-option-title"><%= opt.label %></span>
+                                <span class="apple-option-sub"><%= opt.sub %></span>
+                            </span>
                             <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
@@ -93,8 +174,8 @@
                 </div>
             </div>
 
-            <!-- 2. Price Range -->
-            <div class="filter-group" data-filter-select>
+            <!-- 3. Price Range -->
+            <div class="filter-group <%= activePrice !== 'Any Price' ? 'has-active-filter' : '' %>" data-filter-select>
                 <input type="hidden" name="price" value="<%= activePrice %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
@@ -114,6 +195,7 @@
                     </svg>
                 </button>
                 <div class="apple-select-menu" role="listbox" aria-label="Price Range">
+                    <div class="apple-menu-kicker">Nightly Budget</div>
                     <% for (const opt of priceOptions) { %>
                         <button
                             type="button"
@@ -123,7 +205,10 @@
                             data-value="<%= opt.value %>"
                             data-label="<%= opt.label %>"
                         >
-                            <span><%= opt.label %></span>
+                            <span class="apple-option-copy">
+                                <span class="apple-option-title"><%= opt.label %></span>
+                                <span class="apple-option-sub"><%= opt.sub %></span>
+                            </span>
                             <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
@@ -132,7 +217,7 @@
                 </div>
             </div>
 
-            <!-- 3. Sort By -->
+            <!-- 4. Sort By -->
             <div class="filter-group" data-filter-select>
                 <input type="hidden" name="sort" value="<%= activeSort %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -152,6 +237,7 @@
                     </svg>
                 </button>
                 <div class="apple-select-menu" role="listbox" aria-label="Sort By">
+                    <div class="apple-menu-kicker">Sort Order</div>
                     <% for (const opt of sortOptions) { %>
                         <button
                             type="button"
@@ -161,7 +247,10 @@
                             data-value="<%= opt.value %>"
                             data-label="<%= opt.label %>"
                         >
-                            <span><%= opt.label %></span>
+                            <span class="apple-option-copy">
+                                <span class="apple-option-title"><%= opt.label %></span>
+                                <span class="apple-option-sub"><%= opt.sub %></span>
+                            </span>
                             <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
