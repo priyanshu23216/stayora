@@ -1,6 +1,6 @@
 <div align="center">
 
-  <!-- Custom Self-Hosted Apple Keynote Animated Stayora Header (Official Stayora Logo Mark) -->
+  <!-- Custom Self-Hosted Animated Stayora Header (Official Stayora Logo Mark) -->
   <img width="100%" src="./public/images/readme-hero.svg" alt="Stayora — Curated Stays. Zero Guesswork." />
 
   <br/><br/>
@@ -16,7 +16,7 @@
   </p>
 
   <p>
-    <strong>Stayora</strong> is a full-stack, security-hardened hospitality marketplace engineered to connect travelers, property hosts, and platform administrators. Built with an 11-table MySQL relational schema, Redis session &amp; O(1) versioned query caching with live MySQL fallback, race-condition-safe transactional <strong>multi-room</strong> bookings with peak nightly occupancy checks, an Apple-inspired UI/UX system (Liquid Glass navbar, Spotlight destination popover, frosted-glass listings filters, adaptive Bento galleries &amp; Apple Photos fullscreen lightbox), a <strong>My Bookings</strong> dashboard with policy-snapshotted cancellations &amp; verified guest reviews, a complete <strong>Host Portal</strong>, an <strong>Admin Moderation Portal</strong> with strict separation of duties, Cloudinary multi-image uploads with binary magic-byte checks, synchronizer-token CSRF, isolated per-signup UUID OTP sessions, and state-verified Google OAuth 2.0.
+    <strong>Stayora</strong> is a full-stack, security-hardened hospitality marketplace engineered to connect travelers, property hosts, and platform administrators. Built with an 11-table MySQL relational schema, Redis session &amp; O(1) versioned query caching with live MySQL fallback, race-condition-safe transactional <strong>multi-room</strong> bookings with peak nightly occupancy checks, a clean minimalist UI/UX system (translucent glass navigation, Spotlight destination search, frosted-glass listings filters, adaptive Bento galleries &amp; fullscreen photo lightbox), a <strong>My Bookings</strong> dashboard with policy-snapshotted cancellations &amp; verified guest reviews, a complete <strong>Host Portal</strong>, an <strong>Admin Moderation Portal</strong> with strict separation of duties, Cloudinary multi-image uploads with binary magic-byte checks, synchronizer-token CSRF, isolated per-signup UUID OTP sessions, and state-verified Google OAuth 2.0.
   </p>
 
 </div>
@@ -26,7 +26,7 @@
 ## 📌 Architectural Highlights
 
 - **Clean Hospitality Relational Model:** 11-table MySQL schema with foreign keys and relational integrity across `users`, `properties`, `rooms`, photo galleries, `amenities`, `review` (with `UNIQUE KEY (BOOKING_ID)` &amp; `CHECK (RATING BETWEEN 1 AND 5)`), `bookings`, and `payments` — including `bookings.rooms_count` for multi-room reservations, `bookings.cancellation_policy` snapshots, and `users.session_version` for instant cross-device session revocation.
-- **Apple-Inspired Flagship UI/UX &amp; Custom Brand Identity:** Unified Apple design system featuring Stayora's custom inline SVG brand mark (`views/partials/brand-mark.ejs`, `favicon.svg`, `logo-mark.svg`), full-bleed Apple-style homepage with `56px / 28px / 17px` display lockups and 120fps scroll reveal &amp; parallax (`homeMotion.js`), dedicated backdrop-layer Liquid Glass sticky navbar + Apple Spotlight destination popover (`navbar.js`), non-sticky frosted-glass segmented listings filter bar (`listingsFilter.js`), adaptive 1–5+ photo Bento property galleries with an **Apple Photos / Quick Look fullscreen lightbox** (`showGallery.js`), Apple Wallet-style bookings dashboards, Apple Store checkout UI, and post-paint 120fps flash notifications with hover-to-pause timers.
+- **Modern Minimalist UI/UX &amp; Custom Brand Identity:** Cohesive mobile-first design system featuring Stayora's custom inline SVG brand mark (`views/partials/brand-mark.ejs`, `favicon.svg`, `logo-mark.svg`), full-bleed editorial homepage with crisp display typography and 120fps scroll reveal &amp; parallax (`homeMotion.js`), translucent glass sticky navigation + Spotlight destination popover (`navbar.js`), non-sticky frosted-glass segmented listings filter bar (`listingsFilter.js`), adaptive 1–5+ photo Bento property galleries with a **fullscreen photo lightbox** (`showGallery.js`), pass-style bookings dashboards, clean checkout UX, and post-paint 120fps flash notifications with hover-to-pause timers.
 - **Complete Host Portal — Property/Room CRUD &amp; Guest Bookings (`/host`):** Full property management (`/host/dashboard`, create, view more, edit, delete), nested room management (`/host/listings/:propertyId/rooms/*`), and a dedicated **Guest Bookings** management console (`/host/bookings`) featuring auto check-out completion sync, 4 KPI cards (All, Upcoming &amp; Ongoing, Completed, **Earned Revenue** excluding cancellations), segmented status tabs, IDOR-safe property filter dropdown, multi-room counts, guest contact details (name, email, phone), booking references, and deterministic 10-per-page pagination. All property/room writes use transactional MySQL queries, pessimistic `FOR UPDATE` locks, automatic property stat syncing, post-approval re-moderation, active-booking guards, and frosted-glass confirmation modals.
 - **Admin Moderation Portal &amp; Separation of Duties (`/admin`):** Role-protected moderation panel (`/admin/dashboard`) with KPI summary cards, segmented `All` / `Pending` / `Approved` / `Rejected` tabs, 12-per-page pagination, full property/room review pages (`/admin/listings/:propertyId`), **Approve** (blocked if 0 bookable rooms exist, with automated host notification email), frosted **Reject / Delist** modal with Zod-validated reasons &amp; active-booking warning alerts, and atomic **Verified Host** badge toggling (`users.is_host_verified`). Admin accounts follow strict separation of duties — blocked from bookings, reviews, host upgrades, and Google OAuth auto-linking.
 - **Race-Condition-Safe Multi-Room Booking Engine &amp; Confirmation Emails (`/bookings`):** End-to-end room reservation flow (`/bookings/new/:roomId`) supporting **multiple rooms of a room type in a single booking** (`bookings.rooms_count`, subject to live availability and scaled capacity `CAPACITY × roomsCount`). Powered by MySQL ACID transactions, pessimistic row-level locking (`SELECT ... FOR UPDATE`), **peak nightly occupancy** calculation across `[checkIn, checkOut)` summing `rooms_count` (avoiding false sold-out blocks on sequential stays), strict calendar-date &amp; stay-horizon bounds (max 60 nights, max 365 days advance, max 15 active bookings per user), same-day check-in cutoff enforcement, double-submit protection (client + server), `bookings.cancellation_policy` snapshotting, backend price calculation (`nights × price × roomsCount`), host self-booking prevention, and non-blocking confirmation emails (`utils/mailer.js`).
@@ -86,7 +86,7 @@ Stayora implements **Defense in Depth** across every layer of the request pipeli
 
 ### Frontend & Client Experience
 - **Templating:** EJS (Embedded JavaScript) with `express-ejs-layouts` and a shared inline SVG brand mark (`views/partials/brand-mark.ejs`)
-- **Design System:** Clean Apple-inspired mobile-first UI with **Inter** / SF Pro typography, pure Apple Black / Deep Ocean Blue / `#f5f5f7` full-bleed homepage, dedicated backdrop-layer Liquid Glass navbar on the homepage &amp; static dark glass on inner pages, Apple Spotlight destination popover, custom frosted-glass segmented filter dropdowns, adaptive Bento photo galleries + Apple Photos fullscreen lightbox, Apple Wallet bookings cards, and 120fps post-paint flash toasts
+- **Design System:** Clean, minimalist mobile-first UI with **Inter** typography, full-bleed editorial homepage, translucent glass sticky navigation on the homepage &amp; clean dark glass on inner pages, Spotlight destination popover, custom frosted-glass segmented filter dropdowns, adaptive Bento photo galleries + fullscreen lightbox, clean trip cards, and 120fps post-paint flash toasts
 - **Client Scripts:** CSP-compliant external Vanilla JavaScript (`navbar.js`, `homeMotion.js`, `listingsFilter.js`, `showGallery.js`, `signupValidate.js`, `resetPassValidate.js`, `resendOTP.js`, `bookingPrice.js`, `guestBookings.js`, `hostBookings.js`, `hostNewListing.js`, `hostProperty.js`, `hostRoomForm.js`, `adminReview.js`)
 
 ### Backend Engineering
@@ -139,7 +139,7 @@ Stayora/
 │   ├── redisHelpers.js        # Atomic Lua INCR+EXPIRE rate limiter & O(1) listings/categories/destinations cache invalidation
 │   └── validator.js           # Zod & regex schemas for auth, signupId OTP, multi-room bookings, reviews, properties, rooms & admin
 ├── public/                    # Static assets
-│   ├── css/                   # Apple-inspired stylesheets (navbar, home, listings, show, booking, guest, host, admin, pages, auth, footer)
+│   ├── css/                   # Modular mobile-first stylesheets (navbar, home, listings, show, booking, guest, host, admin, pages, auth, footer)
 │   ├── images/                # Official Stayora SVG marks (favicon, logo-mark, readme-hero, readme-footer) & 8 curated architectural photos
 │   └── js/                    # External CSP-safe scripts (navbar, homeMotion, listingsFilter, showGallery, signupValidate, resetPassValidate, resendOTP, bookingPrice, guestBookings, hostBookings, host*, adminReview)
 ├── views/                     # EJS template views (all state-changing forms include hidden _csrf tokens)
@@ -148,11 +148,11 @@ Stayora/
 │   ├── bookings/              # Room checkout view (new.ejs)
 │   ├── guest/                 # My Bookings view (dashboard.ejs) with Cancel & Verified Review Modals
 │   ├── host/                  # Host Portal views (dashboard, bookings, new, show, edit, rooms/new, rooms/edit)
-│   ├── layouts/               # Master layout (boilerplate.ejs) with shared SVG Liquid Glass lens defs
+│   ├── layouts/               # Master layout (boilerplate.ejs) with shared SVG glass refraction defs
 │   ├── listings/              # Stays catalog & property detail views (listings.ejs, show.ejs)
 │   ├── pages/                 # Editorial info, discovery, legal & error views (about, categories, contact, destinations, error, help, privacy, terms)
 │   ├── partials/              # Reusable components (brand-mark.ejs, navbar.ejs, footer.ejs)
-│   └── index.ejs              # Apple-inspired flagship editorial homepage
+│   └── index.ejs              # Flagship editorial homepage
 ├── .env.example               # Example environment configuration
 ├── .gitignore                 # Git ignore patterns (node_modules, .env)
 ├── server.js                  # Application entry point, security middleware pipeline & 404/500 handlers
@@ -254,7 +254,7 @@ Open **`http://localhost:8080`** (or your configured `PORT`) in your browser.
 ### Core, Categories, Company & Legal Pages (`/`)
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/` | Renders the Stayora flagship editorial landing page (`views/index.ejs`) with Apple-style typography, curated architectural showcases, and GPU scroll motion (`homeMotion.js`). |
+| `GET` | `/` | Renders the Stayora flagship editorial landing page (`views/index.ejs`) with clean display typography, curated architectural showcases, and GPU scroll motion (`homeMotion.js`). |
 | `GET` | `/destinations` | Renders Popular Destinations showcase (`views/pages/destinations.ejs`) backed by 10-minute Redis caching (`destinations:popular`), automatically invalidated on property/room CRUD, moderation, and review updates. |
 | `GET` | `/categories` | Renders property categories showcase backed by 10-minute Redis caching (`categories:all`). |
 | `GET` | `/about` | Renders About Stayora, vision, and Founder &amp; CEO profile. |
@@ -269,7 +269,7 @@ Open **`http://localhost:8080`** (or your configured `PORT`) in your browser.
 | `GET` | `/listings` | Displays paginated approved stays (12 per page) with any combination of `city`, `type`, `price`, `sort` (`Low to High`, `High to Low`, `Top Rated`), and `page` params. HPP-safe, bounds-clamped, backed by O(1) versioned Redis caching (`listings:v*`) with graceful MySQL fallback. |
 | `GET` | `/listings/update/host` | Read-only redirect route (`isLoggedIn`). Never mutates DB on `GET`; prompts logged-out visitors to log in or redirects existing hosts/admins safely. |
 | `POST` | `/listings/update/host` | Protected (`isLoggedIn` + CSRF). Upgrades a `guest` account's `ROLE` to `host` (blocks `admin` downgrade) and redirects to `/host/dashboard`. |
-| `GET` | `/listings/:id` | UUID-validated property detail page (`views/listings/show.ejs`) with adaptive Bento photo gallery, Apple Photos fullscreen lightbox (`showGallery.js`), host details, amenities, room tiers, star-rated reviews, and 10-minute Redis caching (`property:${id}`). |
+| `GET` | `/listings/:id` | UUID-validated property detail page (`views/listings/show.ejs`) with adaptive Bento photo gallery, fullscreen photo lightbox (`showGallery.js`), host details, amenities, room tiers, star-rated reviews, and 10-minute Redis caching (`property:${id}`). |
 
 ### Host Dashboard, Property & Room CRUD (`/host`)
 All `/host/*` routes are protected by `isLoggedIn` + `isHost` RBAC middleware, enforce `HOST_ID = req.user.ID` ownership checks (before Multer file buffering), and rate-limit uploads.
@@ -350,17 +350,17 @@ All `/guest/*` routes are protected by `isLoggedIn` + `isGuest` (guests &amp; ho
 - [x] Zod + Regex validation schemas across auth, bookings, properties, rooms, and admin moderation
 - [x] Binary magic-byte image validation (`utils/imageValidation.js`), Cloudinary CDN pipeline, total photo caps, and rollback asset cleanup
 - [x] HTML-escaped transactional emails (`utils/mailer.js`) with subject header sanitization via Resend API
-- [x] Unified, hang-proof, HPP-safe stays discovery (`/listings`) with Apple Spotlight navbar search, custom frosted-glass filter dropdowns (`listingsFilter.js`), and URL-encoded pagination
-- [x] Adaptive Bento photo gallery &amp; Apple Photos fullscreen lightbox (`showGallery.js`) across property and room images
+- [x] Unified, hang-proof, HPP-safe stays discovery (`/listings`) with Spotlight navbar search, custom frosted-glass filter dropdowns (`listingsFilter.js`), and URL-encoded pagination
+- [x] Adaptive Bento photo gallery &amp; fullscreen photo lightbox (`showGallery.js`) across property and room images
 - [x] Real-time peak-nightly-occupancy **multi-room** booking engine (`/bookings/new/:roomId`) with MySQL ACID transactions, `FOR UPDATE` locking, stay-length bounds, and double-submit protection
 - [x] CSRF-protected Guest-to-Host role upgrade flow (`POST /listings/update/host`) with admin downgrade guard
 - [x] Host dashboard (`/host/dashboard`) &amp; Property/Room CRUD with post-approval re-moderation and active-booking protection
 - [x] Admin moderation portal (`/admin/dashboard`) with 0-room approval guard, Zod-validated rejection reasons, atomic Verified Host badge toggling, and strict admin separation of duties
-- [x] My Bookings dashboard (`/guest/dashboard`) with Apple Wallet trip cards, policy-snapshotted cancellations, `FOR UPDATE` atomic cancel, and auto check-out sync
+- [x] My Bookings dashboard (`/guest/dashboard`) with clean trip cards, policy-snapshotted cancellations, `FOR UPDATE` atomic cancel, and auto check-out sync
 - [x] Host bookings management (`/host/bookings`) with KPI revenue tracking, auto check-out sync, status tabs, IDOR-safe property filter, guest contacts, and deterministic pagination
-- [x] Verified guest review and rating submission system (`POST /guest/bookings/:bookingId/review`) with completed-stay enforcement, 1-review-per-booking guarantee, Apple-style star modal, and instant cache refresh
+- [x] Verified guest review and rating submission system (`POST /guest/bookings/:bookingId/review`) with completed-stay enforcement, 1-review-per-booking guarantee, frosted star rating modal, and instant cache refresh
 - [x] Popular Destinations showcase (`/destinations`) with 10-minute Redis caching (`destinations:popular`) and automatic invalidation across all property, room, moderation &amp; review updates
-- [x] Custom Stayora SVG brand identity (`brand-mark.ejs`, `favicon.svg`, `logo-mark.svg`) &amp; Apple-grade UI polish across homepage (`homeMotion.js`), navbar, filters, listings, show, checkout, bookings, and flash notifications
+- [x] Custom Stayora SVG brand identity (`brand-mark.ejs`, `favicon.svg`, `logo-mark.svg`) &amp; modern minimalist UI polish across homepage (`homeMotion.js`), navbar, filters, listings, show, checkout, bookings, and flash notifications
 - [x] Production-guarded seeding script (`scripts/seed.js`) &amp; idempotent schema migration script (`scripts/migrate-security.js`)
 - [ ] Payment gateway integration (Razorpay / Stripe with signed webhook verification &amp; pending hold TTL)
 - [ ] Soft-deletes (`deleted_at`) &amp; immutable `admin_audit_logs` table
@@ -369,7 +369,7 @@ All `/guest/*` routes are protected by `isLoggedIn` + `isGuest` (guests &amp; ho
 
 <div align="center">
 
-  <!-- Custom Self-Hosted Apple Animated Stayora Footer (Official Stayora Logo Mark) -->
+  <!-- Custom Self-Hosted Animated Stayora Footer (Official Stayora Logo Mark) -->
   <img width="100%" src="./public/images/readme-footer.svg" alt="Stayora — Your Stay, Simplified." />
 
   <br/><br/>

@@ -14,7 +14,7 @@
       <rect x="0" y="0" width="1200" height="136" rx="24"/>
     </clipPath>
     <style>
-      .font-apple {
+      .font-stayora {
         font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
       }
       .fw-a { animation: fwSlideA 9s ease-in-out infinite; }
@@ -47,11 +47,11 @@
       <rect x="7.5" y="31.5" width="29" height="2.6" rx="1.3" fill="#f5f5f7"/>
     </g>
 
-    <text x="556" y="57" fill="#f5f5f7" font-size="22" font-weight="600" letter-spacing="-0.02em" class="font-apple">
+    <text x="556" y="57" fill="#f5f5f7" font-size="22" font-weight="600" letter-spacing="-0.02em" class="font-stayora">
       Stayora
     </text>
 
-    <text x="600" y="92" text-anchor="middle" fill="#a1a1a6" font-size="13.5" font-weight="400" class="font-apple">
+    <text x="600" y="92" text-anchor="middle" fill="#a1a1a6" font-size="13.5" font-weight="400" class="font-stayora">
       Your Stay, Simplified. · Engineered by Priyanshu Singh
     </text>
   </g>
