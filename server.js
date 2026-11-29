@@ -60,6 +60,9 @@ app.use(
 // Step 4: Serve static files (CSS, JS, images) before sessions run
 app.use(express.static(path.join(__dirname, "public")));
 
+// Lightweight health check endpoint for Azure / Docker probes (skips sessions & rate limiter)
+app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
+
 // Ignore browser background probes so they never hit session or route handlers
 app.get("/favicon.ico", (req, res) => res.status(204).end());
 app.use("/.well-known", (req, res) => res.status(204).end());
@@ -179,7 +182,33 @@ app.use((err, req, res, next) => {
     });
 });
 
-const PORT = process.env.PORT;
-app.listen(PORT, () => {
+const PORT = Number(process.env.PORT) || 8080;
+const server = app.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
 });
+
+// Graceful shutdown for Docker / Azure zero-downtime redeploys
+let isShuttingDown = false;
+async function shutdown(signal) {
+    if (isShuttingDown) return;
+    isShuttingDown = true;
+    console.log(`${signal} received. Closing Stayora gracefully...`);
+
+    const forceTimer = setTimeout(() => {
+        console.error("Forced shutdown after timeout.");
+        process.exit(1);
+    }, 10000);
+    forceTimer.unref();
+
+    server.close(async () => {
+        try {
+            await Promise.allSettled([db.end(), redis.quit()]);
+        } finally {
+            clearTimeout(forceTimer);
+            process.exit(0);
+        }
+    });
+}
+
+process.on("SIGTERM", () => shutdown("SIGTERM"));
+process.on("SIGINT", () => shutdown("SIGINT"));

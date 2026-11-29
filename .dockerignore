@@ -1,0 +1,28 @@
+# Never copy local Windows node_modules (Docker installs clean Linux packages inside the image)
+node_modules
+npm-debug.log*
+
+# Never bake secrets into a Docker image (always pass env vars at runtime)
+.env
+.env.*
+!.env.example
+
+# Git history & docs (not needed to run the server)
+.git
+.gitignore
+README.md
+
+# Local OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+
+# Dev-only database seeding & SQL init files (mounted into MySQL, not needed in Node app)
+scripts/seed.js
+database
+
+# Docker config files themselves
+Dockerfile
+docker-compose.yml
+.dockerignore
