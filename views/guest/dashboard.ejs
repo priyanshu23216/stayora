@@ -129,9 +129,13 @@
                                     class="guest-btn-danger open-cancel-modal-btn"
                                     data-booking-id="<%= booking.ID %>"
                                     data-property-title="<%= booking.property_title %>"
+                                    data-room-type="<%= booking.ROOM_TYPE %>"
+                                    data-check-in="<%= booking.checkInDisplay %>"
+                                    data-check-out="<%= booking.checkOutDisplay %>"
                                     data-policy-text="<%= booking.cancellation.policyText %>"
                                     data-refund-note="<%= booking.cancellation.refundNote %>"
                                     data-refund-percent="<%= booking.cancellation.refundPercent %>"
+                                    data-refund-amount="<%= booking.cancellation.refundAmount %>"
                                 >
                                     Cancel Booking
                                 </button>
@@ -183,35 +187,76 @@
 <!-- 6. Apple-Style Cancel Booking Confirmation Modal -->
 <div
     id="cancelBookingModal"
-    class="apple-modal-backdrop"
+    class="apple-modal-backdrop guest-cancel-backdrop"
     role="dialog"
     aria-modal="true"
     aria-labelledby="cancelModalTitle"
+    aria-describedby="cancelModalProperty"
     hidden
 >
     <div class="apple-modal guest-cancel-modal">
-        <div class="apple-modal-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="15" y1="9" x2="9" y2="15"></line>
-                <line x1="9" y1="9" x2="15" y2="15"></line>
+        <div class="guest-cancel-grabber" aria-hidden="true"></div>
+
+        <button
+            type="button"
+            id="cancelModalCloseBtn"
+            class="guest-modal-close-btn"
+            aria-label="Close cancellation dialog"
+        >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="guest-cancel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+                <line x1="16" y1="2.5" x2="16" y2="5.5"></line>
+                <line x1="8" y1="2.5" x2="8" y2="5.5"></line>
+                <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+                <line x1="9.75" y1="13.25" x2="14.25" y2="17.75"></line>
+                <line x1="14.25" y1="13.25" x2="9.75" y2="17.75"></line>
             </svg>
         </div>
 
-        <h2 id="cancelModalTitle" class="apple-modal-title">Cancel this booking?</h2>
-        <p id="cancelModalProperty" class="apple-modal-desc"></p>
+        <h2 id="cancelModalTitle" class="guest-cancel-title">Cancel this booking?</h2>
+        <p id="cancelModalProperty" class="guest-cancel-subtitle">
+            Once confirmed, your reservation will be cancelled and the room released immediately.
+        </p>
 
-        <div class="guest-modal-policy-box">
-            <p class="guest-modal-policy-label">Property Cancellation Policy</p>
-            <p id="cancelModalPolicy" class="guest-modal-policy-text"></p>
-            <p id="cancelModalRefund" class="guest-modal-refund-text"></p>
+        <div class="guest-cancel-summary-card">
+            <div class="guest-cancel-summary-row guest-cancel-stay-row">
+                <span class="guest-modal-policy-label">Reservation</span>
+                <p id="cancelModalStayName" class="guest-cancel-stay-name"></p>
+                <p id="cancelModalStayMeta" class="guest-cancel-stay-meta"></p>
+            </div>
+
+            <div class="guest-cancel-summary-row">
+                <span class="guest-modal-policy-label">Cancellation Policy</span>
+                <p id="cancelModalPolicy" class="guest-modal-policy-text"></p>
+            </div>
+
+            <div id="cancelModalRefundBox" class="guest-cancel-refund-panel">
+                <div class="guest-cancel-refund-head">
+                    <span class="guest-cancel-refund-status">
+                        <span class="guest-cancel-refund-dot" aria-hidden="true"></span>
+                        <span id="cancelModalRefundLabel">Estimated Refund</span>
+                    </span>
+                    <span id="cancelModalRefundAmount" class="guest-cancel-refund-amount"></span>
+                </div>
+                <p id="cancelModalRefund" class="guest-modal-refund-note"></p>
+            </div>
         </div>
 
         <form id="cancelBookingForm" method="POST" action="">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-            <div class="apple-modal-actions">
-                <button type="button" id="cancelModalBackBtn" class="apple-modal-cancel">Keep Booking</button>
-                <button type="submit" id="cancelModalConfirmBtn" class="apple-modal-confirm">Confirm Cancel</button>
+            <div class="guest-cancel-actions">
+                <button type="button" id="cancelModalBackBtn" class="guest-cancel-btn-keep">Keep Booking</button>
+                <button type="submit" id="cancelModalConfirmBtn" class="guest-cancel-btn-confirm">
+                    <span class="guest-btn-spinner" aria-hidden="true"></span>
+                    <span class="guest-btn-label">Cancel Booking</span>
+                </button>
             </div>
         </form>
     </div>
@@ -270,5 +315,84 @@
         </form>
     </div>
 </div>
+
+<!-- 8. Apple-Style Booking Confirmed Celebration Modal (shown once right after checkout) -->
+<% if (typeof bookingConfirmed !== "undefined" && bookingConfirmed) { %>
+<div
+    id="bookingConfirmedModal"
+    class="apple-modal-backdrop guest-cancel-backdrop guest-confirmed-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="confirmedModalTitle"
+    aria-describedby="confirmedModalSubtitle"
+    hidden
+>
+    <div class="apple-modal guest-cancel-modal guest-confirmed-modal">
+        <div class="guest-cancel-grabber" aria-hidden="true"></div>
+
+        <button
+            type="button"
+            id="confirmedModalCloseBtn"
+            class="guest-modal-close-btn"
+            aria-label="Close booking confirmation dialog"
+        >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="guest-confirmed-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline class="guest-confirmed-check" points="5 12.5 10 17.5 19 7.5"></polyline>
+            </svg>
+        </div>
+
+        <h2 id="confirmedModalTitle" class="guest-cancel-title">Booking confirmed.</h2>
+        <p id="confirmedModalSubtitle" class="guest-cancel-subtitle">
+            A confirmation email has been sent to <strong class="guest-confirmed-email"><%= bookingConfirmed.email %></strong>.
+        </p>
+
+        <div class="guest-cancel-summary-card guest-confirmed-card">
+            <div class="guest-cancel-summary-row">
+                <span class="guest-modal-policy-label">Your Stay</span>
+                <p class="guest-cancel-stay-name"><%= bookingConfirmed.hotelName %></p>
+                <p class="guest-cancel-stay-meta">
+                    <%= bookingConfirmed.roomType %> &middot;
+                    <%= bookingConfirmed.roomsCount %> <%= bookingConfirmed.roomsCount === 1 ? "Room" : "Rooms" %> &middot;
+                    <%= bookingConfirmed.nights %> <%= bookingConfirmed.nights === 1 ? "Night" : "Nights" %> &middot;
+                    <%= bookingConfirmed.guests %> <%= bookingConfirmed.guests === 1 ? "Guest" : "Guests" %>
+                </p>
+            </div>
+
+            <div class="guest-confirmed-dates-grid">
+                <div class="guest-confirmed-date-cell">
+                    <span class="guest-modal-policy-label">Check-In</span>
+                    <p class="guest-confirmed-date-val"><%= bookingConfirmed.checkIn %></p>
+                </div>
+                <div class="guest-confirmed-date-cell">
+                    <span class="guest-modal-policy-label">Check-Out</span>
+                    <p class="guest-confirmed-date-val"><%= bookingConfirmed.checkOut %></p>
+                </div>
+            </div>
+
+            <div class="guest-confirmed-total-row">
+                <div>
+                    <span class="guest-modal-policy-label">Booking Ref</span>
+                    <span class="guest-confirmed-ref">#<%= bookingConfirmed.bookingRef %></span>
+                </div>
+                <div class="guest-confirmed-total-right">
+                    <span class="guest-modal-policy-label">Total Paid</span>
+                    <span class="guest-confirmed-price">&#8377;<%= bookingConfirmed.totalAmount %></span>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" id="confirmedModalDoneBtn" class="guest-confirmed-btn-done">
+            Done
+        </button>
+    </div>
+</div>
+<% } %>
 
 <script src="/js/guestBookings.js" defer></script>

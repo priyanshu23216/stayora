@@ -5,6 +5,7 @@ import { isLoggedIn, isGuest, isValidUuid } from "../middlewares/auth.js";
 import { sendBookingConfirmation } from "../utils/mailer.js";
 import { bookingSchema } from "../utils/validator.js";
 import { atomicIncrWithExpiry } from "../utils/redisHelpers.js";
+import { formatDisplayDate } from "../utils/cancellationPolicy.js";
 
 const bookingRouter = express.Router();
 
@@ -348,10 +349,18 @@ bookingRouter.post("/new/:roomId", bookingRateLimiter, async (req, res, next) =>
                 console.error("Booking confirmation email error:", emailErr);
             });
 
-        req.flash(
-            "success",
-            `Booking confirmed for ${roomsCount} room(s), ${nights} night(s)! Total amount: ₹${totalAmount}. A confirmation email has been sent to ${req.user.EMAIL}.`
-        );
+        req.session.bookingConfirmed = {
+            bookingRef: bookingId.slice(0, 8).toUpperCase(),
+            hotelName: room.property_title,
+            roomType: room.ROOM_TYPE,
+            roomsCount,
+            nights,
+            guests,
+            checkIn: formatDisplayDate(checkIn),
+            checkOut: formatDisplayDate(checkOut),
+            totalAmount: totalAmount.toLocaleString("en-IN"),
+            email: req.user.EMAIL,
+        };
         return res.redirect("/guest/dashboard");
     } catch (err) {
         if (connection) {

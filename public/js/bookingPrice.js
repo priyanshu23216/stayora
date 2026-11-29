@@ -64,7 +64,7 @@ if (checkInInput && checkOutInput && priceSummary) {
 
         if (nights > 60) {
             nightsCountEl.textContent = String(nights);
-            subtotalTextEl.textContent = "—";
+            subtotalTextEl.textContent = "-";
             totalPriceTextEl.textContent = "Max 60 nights per booking";
         } else if (nights > 0) {
             const total = nights * pricePerNight * roomsCount;
@@ -94,7 +94,13 @@ if (bookingForm) {
         const submitBtn = bookingForm.querySelector(".booking-submit-btn");
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent = "Confirming Booking...";
+            submitBtn.classList.add("is-loading");
+            const labelEl = submitBtn.querySelector(".booking-btn-label");
+            if (labelEl) {
+                labelEl.textContent = "Confirming...";
+            } else {
+                submitBtn.textContent = "Confirming...";
+            }
         }
     });
 }

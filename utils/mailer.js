@@ -474,7 +474,7 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
             headerAlign: "left",
             badgeHtml: renderBadge("Confirmed", "green"),
             bodyHtml,
-            footerNoteHtml: `Need to make changes or have questions? Please do not reply to this email. Contact our support team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+            footerNoteHtml: `Need to make changes or have questions? Simply reply to this email or contact our support team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
         }),
     });
 };
@@ -500,8 +500,8 @@ export const sendBookingCancellation = async (toEmail, booking) => {
     const safeSupportEmail = escapeHtml(supportEmail);
 
     const refundCopy = safe.refundNote
-        ? `${safe.refundNote}${safe.refundAmount > 0 ? ' Eligible refunds are processed back to your original payment method within <strong style="font-weight: 600; color: #7c3a00;">5&ndash;7 business days</strong>.' : ""}`
-        : 'If you are eligible for a refund, it will be processed back to your original payment method within <strong style="font-weight: 600; color: #7c3a00;">5&ndash;7 business days</strong>.';
+        ? `${safe.refundNote}${safe.refundAmount > 0 ? ' Eligible refunds are processed back to your original payment method within <strong style="font-weight: 600; color: #7c3a00;">5-7 business days</strong>.' : ""}`
+        : 'If you are eligible for a refund, it will be processed back to your original payment method within <strong style="font-weight: 600; color: #7c3a00;">5-7 business days</strong>.';
 
     const bodyHtml = `
         <h1 class="email-title" style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
@@ -559,7 +559,7 @@ export const sendBookingCancellation = async (toEmail, booking) => {
             headerAlign: "left",
             badgeHtml: renderBadge("Cancelled", "red"),
             bodyHtml,
-            footerNoteHtml: `If you didn&rsquo;t request this cancellation or have questions, please do not reply to this email. Contact us at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+            footerNoteHtml: `If you didn&rsquo;t request this cancellation or have questions, simply reply to this email or contact us at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
         }),
     });
 };
@@ -611,7 +611,7 @@ export const resetPassEmail = async (toEmail, message) => {
                 </div>
 
                 <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #86868b;">
-                    If you didn&rsquo;t request this, you can safely ignore this email &mdash; your account remains secure.
+                    If you didn&rsquo;t request this, you can safely ignore this email - your account remains secure.
                 </p>
             </div>
         `
@@ -630,7 +630,7 @@ export const resetPassEmail = async (toEmail, message) => {
                 </div>
 
                 <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #86868b;">
-                    If you didn&rsquo;t request this, you can safely ignore this email &mdash; your account remains secure.
+                    If you didn&rsquo;t request this, you can safely ignore this email - your account remains secure.
                 </p>
             </div>
         `;
@@ -714,7 +714,7 @@ export const sendPropertyApprovedEmail = async (toEmail, property) => {
             Your listing is now live.
         </h1>
         <p style="margin: 0 0 26px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
-            Hi <strong style="font-weight: 600; color: #1d1d1f;">${safe.hostName}</strong>, great news &mdash; your property <strong style="font-weight: 600; color: #1d1d1f;">${safe.title}</strong> has passed our verification review and is now live for guests to book on Stayora.
+            Hi <strong style="font-weight: 600; color: #1d1d1f;">${safe.hostName}</strong>, great news - your property <strong style="font-weight: 600; color: #1d1d1f;">${safe.title}</strong> has passed our verification review and is now live for guests to book on Stayora.
         </p>
 
         <div style="margin-bottom: 28px;">
@@ -749,7 +749,7 @@ export const sendPropertyApprovedEmail = async (toEmail, property) => {
             headerAlign: "left",
             badgeHtml: renderBadge("Approved", "green"),
             bodyHtml,
-            footerNoteHtml: `Have questions about hosting? Please do not reply to this email. Contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+            footerNoteHtml: `Have questions about hosting? Simply reply to this email or contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
         }),
     });
 };
@@ -820,7 +820,107 @@ export const sendPropertyRejectedEmail = async (toEmail, property) => {
             headerAlign: "left",
             badgeHtml: renderBadge("Not Approved", "red"),
             bodyHtml,
-            footerNoteHtml: `Need help resolving this or have questions? Please do not reply to this email. Contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+            footerNoteHtml: `Need help resolving this or have questions? Simply reply to this email or contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+        }),
+    });
+};
+
+// ============================================================================
+// 9. Host Welcome Email (sent once when a guest upgrades to host)
+// ============================================================================
+
+export const sendHostWelcomeEmail = async (toEmail, hostName = "") => {
+    const appUrl = (process.env.APP_URL || "https://bookstayora.in").replace(/\/+$/, "");
+    const firstName = String(hostName ?? "").trim().split(/\s+/)[0] || "";
+    const safe = {
+        firstName: escapeHtml(firstName),
+        newListingUrl: escapeHtml(`${appUrl}/host/listings/new`),
+        dashboardUrl: escapeHtml(`${appUrl}/host/dashboard`),
+    };
+    const supportEmail = getSupportEmail();
+    const safeSupportEmail = escapeHtml(supportEmail);
+
+    const greeting = safe.firstName
+        ? `Hi <strong style="font-weight: 600; color: #1d1d1f;">${safe.firstName}</strong>, your host account is now active.`
+        : "Your host account is now active.";
+
+    const bodyHtml = `
+        <h1 class="email-title" style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+            Welcome to Stayora Hosting.
+        </h1>
+        <p style="margin: 0 0 26px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+            ${greeting} You&rsquo;re all set to list properties and welcome guests on Stayora - while keeping full access to your personal trips.
+        </p>
+
+        <!-- Getting Started 3-Step Card -->
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 28px; background-color: #f5f5f7; border: 1px solid #e8e8ed; border-radius: 14px; border-collapse: separate; overflow: hidden;">
+            <tr>
+                <td colspan="2" style="padding: 13px 20px 10px; border-bottom: 1px solid #e5e5ea; font-family: ${FONT_STACK}; font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #86868b;">
+                    Getting Started
+                </td>
+            </tr>
+            <tr>
+                <td width="44" valign="top" style="padding: 15px 0 15px 20px; border-bottom: 1px solid #e5e5ea; font-family: ${MONO_STACK}; font-size: 12px; font-weight: 600; line-height: 20px; color: #0071e3;">
+                    01
+                </td>
+                <td valign="top" style="padding: 14px 20px 14px 8px; border-bottom: 1px solid #e5e5ea;">
+                    <p style="margin: 0 0 2px; font-family: ${FONT_STACK}; font-size: 14px; font-weight: 600; line-height: 20px; color: #1d1d1f;">
+                        List your stay
+                    </p>
+                    <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 19px; color: #6e6e73;">
+                        Add photos, room categories, nightly rates, and your cancellation policy.
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td width="44" valign="top" style="padding: 15px 0 15px 20px; border-bottom: 1px solid #e5e5ea; font-family: ${MONO_STACK}; font-size: 12px; font-weight: 600; line-height: 20px; color: #1d8348;">
+                    02
+                </td>
+                <td valign="top" style="padding: 14px 20px 14px 8px; border-bottom: 1px solid #e5e5ea;">
+                    <p style="margin: 0 0 2px; font-family: ${FONT_STACK}; font-size: 14px; font-weight: 600; line-height: 20px; color: #1d1d1f;">
+                        Quick verification
+                    </p>
+                    <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 19px; color: #6e6e73;">
+                        Our team reviews every listing so guests can book with complete confidence.
+                    </p>
+                </td>
+            </tr>
+            <tr>
+                <td width="44" valign="top" style="padding: 15px 0 15px 20px; font-family: ${MONO_STACK}; font-size: 12px; font-weight: 600; line-height: 20px; color: #5856d6;">
+                    03
+                </td>
+                <td valign="top" style="padding: 14px 20px 14px 8px;">
+                    <p style="margin: 0 0 2px; font-family: ${FONT_STACK}; font-size: 14px; font-weight: 600; line-height: 20px; color: #1d1d1f;">
+                        Go live &amp; host
+                    </p>
+                    <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 19px; color: #6e6e73;">
+                        Receive bookings and manage upcoming stays from your Host Dashboard.
+                    </p>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Primary Action -->
+        <div style="text-align: center;">
+            ${renderButton(safe.newListingUrl, "List Your First Stay", "primary")}
+            <p style="margin: 14px 0 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 19px; color: #6e6e73;">
+                Or go straight to your <a href="${safe.dashboardUrl}" target="_blank" rel="noopener noreferrer" style="color: #0071e3; text-decoration: none; font-weight: 500;">Host Dashboard</a>.
+            </p>
+        </div>
+    `;
+
+    return await sendEmail({
+        to: toEmail,
+        replyTo: supportEmail,
+        subject: "Welcome to Stayora Hosting",
+        html: renderEmailLayout({
+            title: "Welcome to Stayora Hosting",
+            preheader: "Your host account is active. List your first stay and start welcoming guests on Stayora.",
+            maxWidth: 580,
+            headerAlign: "left",
+            badgeHtml: renderBadge("Host Active", "blue"),
+            bodyHtml,
+            footerNoteHtml: `Have questions about getting started? Simply reply to this email or contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
         }),
     });
 };

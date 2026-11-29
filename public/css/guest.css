@@ -626,66 +626,576 @@ body:has(.guest-page) {
 }
 
 /* ==========================================================================
-   6. Cancel Confirmation Modal Policy Box
+   6. Apple-Style Cancel Confirmation Sheet & Modal
    ========================================================================== */
 
-.guest-cancel-modal {
-    max-width: 448px;
-    padding: 30px 26px 26px;
-    border-radius: 28px;
+.guest-cancel-backdrop {
+    background-color: rgba(15, 15, 20, 0.36);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1);
+    will-change: opacity;
 }
 
-.guest-modal-policy-box {
+.guest-cancel-backdrop.is-open {
+    opacity: 1;
+    transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.guest-cancel-modal {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 32px 26px 24px;
+    border-radius: 26px;
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    box-shadow:
+        0 32px 72px -12px rgba(0, 0, 0, 0.22),
+        0 10px 26px -6px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    text-align: center;
+    transform: translateY(12px) scale(0.955);
+    opacity: 0;
+    transition:
+        transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+        opacity 0.18s ease;
+    will-change: transform, opacity;
+}
+
+.guest-cancel-backdrop.is-open .guest-cancel-modal {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.guest-cancel-grabber {
+    display: none;
+    width: 38px;
+    height: 4.5px;
+    border-radius: 9999px;
+    background-color: rgba(0, 0, 0, 0.14);
+    margin: -6px auto 18px;
+}
+
+.guest-modal-close-btn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background-color: #f2f2f7;
+    color: #6e6e73;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    transition:
+        background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        color 0.2s ease,
+        transform 0.18s cubic-bezier(0.32, 1.24, 0.52, 1);
+}
+
+.guest-modal-close-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+.guest-modal-close-btn:hover {
+    background-color: #e5e5ea;
+    color: #1d1d1f;
+}
+
+.guest-modal-close-btn:active {
+    transform: scale(0.92);
+}
+
+.guest-modal-close-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.25);
+}
+
+.guest-cancel-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 16px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #fff5f5 0%, #ffebeb 100%);
+    border: 1px solid rgba(255, 59, 48, 0.14);
+    color: #d70015;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 6px 16px -4px rgba(215, 0, 21, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.guest-cancel-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.guest-cancel-title {
+    margin: 0 0 6px;
+    font-family: var(--apple-font-display);
+    font-size: 21px;
+    font-weight: 650;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    color: #1d1d1f;
+}
+
+.guest-cancel-subtitle {
+    margin: 0 auto 22px;
+    max-width: 340px;
+    font-family: var(--apple-font-text);
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #6e6e73;
+}
+
+/* Grouped Apple Card inside Modal */
+.guest-cancel-summary-card {
     background-color: #f5f5f7;
-    border: 1px solid rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.055);
     border-radius: 18px;
-    padding: 16px 18px;
     margin-bottom: 22px;
     text-align: left;
+    overflow: hidden;
+}
+
+.guest-cancel-summary-row {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 
 .guest-modal-policy-label {
-    margin: 0 0 6px;
+    display: block;
+    margin: 0 0 5px;
+    font-family: var(--apple-font-text);
     font-size: 10.5px;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.075em;
     color: #86868b;
 }
 
+.guest-cancel-stay-name {
+    margin: 0 0 2px;
+    font-family: var(--apple-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: #1d1d1f;
+}
+
+.guest-cancel-stay-meta {
+    margin: 0;
+    font-family: var(--apple-font-text);
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #6e6e73;
+    font-variant-numeric: tabular-nums;
+}
+
 .guest-modal-policy-text {
-    margin: 0 0 12px;
-    font-size: 13.5px;
-    line-height: 1.52;
+    margin: 0;
+    font-family: var(--apple-font-text);
+    font-size: 13px;
+    line-height: 1.5;
     color: #424245;
 }
 
-.guest-modal-refund-text {
+/* Integrated Semantic Refund Footer Panel */
+.guest-cancel-refund-panel {
+    padding: 14px 18px 15px;
+    background-color: #ffffff;
+    transition: background-color 0.2s ease;
+}
+
+.guest-cancel-refund-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.guest-cancel-refund-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--apple-font-text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #1d1d1f;
+}
+
+.guest-cancel-refund-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: #86868b;
+}
+
+.guest-cancel-refund-amount {
+    font-family: var(--apple-font-display);
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    color: #1d1d1f;
+}
+
+.guest-modal-refund-note {
     margin: 0;
-    padding: 10px 13px;
-    border-radius: 12px;
+    font-family: var(--apple-font-text);
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: #6e6e73;
+}
+
+.guest-cancel-refund-panel.is-full {
+    background-color: #f2fbf5;
+}
+
+.guest-cancel-refund-panel.is-full .guest-cancel-refund-dot {
+    background-color: #28cd41;
+    box-shadow: 0 0 0 3px rgba(40, 205, 65, 0.18);
+}
+
+.guest-cancel-refund-panel.is-full .guest-cancel-refund-status,
+.guest-cancel-refund-panel.is-full .guest-cancel-refund-amount {
+    color: #156e3a;
+}
+
+.guest-cancel-refund-panel.is-partial {
+    background-color: #fff9f0;
+}
+
+.guest-cancel-refund-panel.is-partial .guest-cancel-refund-dot {
+    background-color: #ff9500;
+    box-shadow: 0 0 0 3px rgba(255, 149, 0, 0.2);
+}
+
+.guest-cancel-refund-panel.is-partial .guest-cancel-refund-status,
+.guest-cancel-refund-panel.is-partial .guest-cancel-refund-amount {
+    color: #9a4a00;
+}
+
+.guest-cancel-refund-panel.is-none {
+    background-color: #fff5f5;
+}
+
+.guest-cancel-refund-panel.is-none .guest-cancel-refund-dot {
+    background-color: #ff3b30;
+    box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.16);
+}
+
+.guest-cancel-refund-panel.is-none .guest-cancel-refund-status,
+.guest-cancel-refund-panel.is-none .guest-cancel-refund-amount {
+    color: #c9342b;
+}
+
+/* Action Pill Buttons */
+.guest-cancel-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.guest-cancel-btn-keep,
+.guest-cancel-btn-confirm {
+    font-family: var(--apple-font-text);
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition:
+        background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.22s cubic-bezier(0.32, 1.24, 0.52, 1),
+        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.2s ease;
+}
+
+.guest-cancel-btn-keep {
+    color: #1d1d1f;
+    background-color: #f2f2f7;
+}
+
+.guest-cancel-btn-keep:hover {
+    background-color: #e5e5ea;
+}
+
+.guest-cancel-btn-keep:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.22);
+}
+
+.guest-cancel-btn-confirm {
+    color: #ffffff;
+    background-color: #d70015;
+    font-weight: 600;
+    box-shadow:
+        0 6px 18px -4px rgba(215, 0, 21, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.guest-cancel-btn-confirm:hover {
+    background-color: #bf0013;
+    box-shadow:
+        0 10px 22px -4px rgba(215, 0, 21, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.guest-cancel-btn-confirm:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(215, 0, 21, 0.26);
+}
+
+.guest-cancel-btn-keep:active,
+.guest-cancel-btn-confirm:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+}
+
+.guest-cancel-btn-confirm:disabled,
+.guest-cancel-btn-keep:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Inline Apple-Style Spinner on Submit */
+.guest-btn-spinner {
+    display: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    animation: guestCancelSpin 0.65s linear infinite;
+}
+
+.guest-cancel-btn-confirm.is-loading .guest-btn-spinner {
+    display: inline-block;
+}
+
+@keyframes guestCancelSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Native iOS Bottom-Sheet Behavior on Mobile */
+@media (max-width: 520px) {
+    .guest-cancel-backdrop {
+        align-items: flex-end;
+        padding: 12px;
+    }
+
+    .guest-cancel-modal {
+        max-width: 100%;
+        padding: 20px 20px 22px;
+        border-radius: 26px;
+        transform: translateY(28px) scale(0.98);
+    }
+
+    .guest-cancel-grabber {
+        display: block;
+    }
+
+    .guest-modal-close-btn {
+        top: 14px;
+        right: 14px;
+    }
+
+    .guest-cancel-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .guest-cancel-btn-confirm {
+        order: -1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .guest-cancel-backdrop,
+    .guest-cancel-modal,
+    .guest-cancel-btn-keep,
+    .guest-cancel-btn-confirm,
+    .guest-modal-close-btn,
+    .guest-confirmed-btn-done,
+    .guest-confirmed-icon,
+    .guest-confirmed-check {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+/* ==========================================================================
+   6b. Apple-Style Booking Confirmed Celebration Modal
+   ========================================================================== */
+
+.guest-confirmed-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #34d369 0%, #24b44f 100%);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 10px 26px -4px rgba(36, 180, 79, 0.42),
+        0 0 0 6px rgba(40, 205, 65, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: scale(0.76);
+    opacity: 0;
+    transition:
+        transform 0.48s cubic-bezier(0.22, 1.28, 0.36, 1) 0.08s,
+        opacity 0.28s ease 0.06s;
+}
+
+.guest-confirmed-backdrop.is-open .guest-confirmed-icon {
+    transform: scale(1);
+    opacity: 1;
+}
+
+.guest-confirmed-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+.guest-confirmed-check {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    transition: stroke-dashoffset 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+
+.guest-confirmed-backdrop.is-open .guest-confirmed-check {
+    stroke-dashoffset: 0;
+}
+
+.guest-confirmed-email {
+    font-weight: 600;
+    color: #1d1d1f;
+    word-break: break-word;
+}
+
+.guest-confirmed-dates-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.guest-confirmed-date-cell {
+    padding: 13px 18px;
+}
+
+.guest-confirmed-date-cell + .guest-confirmed-date-cell {
+    border-left: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.guest-confirmed-date-val {
+    margin: 0;
+    font-family: var(--apple-font-text);
     font-size: 13.5px;
     font-weight: 600;
-    line-height: 1.45;
+    line-height: 1.35;
+    color: #1d1d1f;
+    font-variant-numeric: tabular-nums;
+}
+
+.guest-confirmed-total-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background-color: #ffffff;
+}
+
+.guest-confirmed-total-right {
+    text-align: right;
+}
+
+.guest-confirmed-ref {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: #424245;
+}
+
+.guest-confirmed-price {
+    font-family: var(--apple-font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #1d1d1f;
+    font-variant-numeric: tabular-nums;
+}
+
+.guest-confirmed-btn-done {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 9999px;
+    background-color: #0071e3;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%);
+    color: #ffffff;
+    font-family: var(--apple-font-text);
+    font-size: 15px;
+    font-weight: 500;
     letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow:
+        0 8px 20px -4px rgba(0, 113, 227, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition:
+        background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.22s cubic-bezier(0.32, 1.24, 0.52, 1),
+        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.guest-modal-refund-text.is-full {
-    color: #057a55;
-    background-color: rgba(16, 185, 129, 0.1);
-    border: 1px solid rgba(16, 185, 129, 0.22);
+.guest-confirmed-btn-done:hover {
+    background-color: #1482f0;
+    box-shadow:
+        0 12px 24px -4px rgba(0, 113, 227, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
-.guest-modal-refund-text.is-partial {
-    color: #92400e;
-    background-color: rgba(245, 158, 11, 0.12);
-    border: 1px solid rgba(245, 158, 11, 0.26);
+.guest-confirmed-btn-done:active {
+    transform: scale(0.975);
+    transition-duration: 0.1s;
 }
 
-.guest-modal-refund-text.is-none {
-    color: #9f1239;
-    background-color: rgba(215, 0, 21, 0.08);
-    border: 1px solid rgba(215, 0, 21, 0.2);
+.guest-confirmed-btn-done:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.25);
 }
 
 /* ==========================================================================

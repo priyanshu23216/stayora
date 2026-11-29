@@ -148,6 +148,11 @@ guestRouter.get("/dashboard", async (req, res, next) => {
             };
         });
 
+        const bookingConfirmed = req.session.bookingConfirmed || null;
+        if (req.session.bookingConfirmed) {
+            delete req.session.bookingConfirmed;
+        }
+
         return res.render("guest/dashboard", {
             title: "My Bookings",
             stats,
@@ -155,6 +160,7 @@ guestRouter.get("/dashboard", async (req, res, next) => {
             bookings,
             currentPage: page,
             totalPages,
+            bookingConfirmed,
         });
     } catch (err) {
         return next(err);

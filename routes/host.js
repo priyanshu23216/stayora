@@ -193,10 +193,16 @@ hostRouter.get("/dashboard", async (req, res, next) => {
         );
         const upcomingBookingsCount = Number(activeBookingRows[0]?.total || 0);
 
+        const hostWelcome = req.session.hostWelcome || null;
+        if (req.session.hostWelcome) {
+            delete req.session.hostWelcome;
+        }
+
         return res.render("host/dashboard", {
             title: "Host Dashboard",
             listings,
             upcomingBookingsCount,
+            hostWelcome,
         });
     } catch (err) {
         return next(err);

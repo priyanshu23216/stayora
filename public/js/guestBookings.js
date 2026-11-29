@@ -2,58 +2,134 @@ document.addEventListener("DOMContentLoaded", () => {
     const cancelButtons = document.querySelectorAll(".open-cancel-modal-btn");
     const modal = document.getElementById("cancelBookingModal");
     const backBtn = document.getElementById("cancelModalBackBtn");
+    const closeBtn = document.getElementById("cancelModalCloseBtn");
     const confirmBtn = document.getElementById("cancelModalConfirmBtn");
+    const confirmBtnLabel = confirmBtn ? confirmBtn.querySelector(".guest-btn-label") : null;
     const form = document.getElementById("cancelBookingForm");
-    const propertyText = document.getElementById("cancelModalProperty");
+    const stayNameText = document.getElementById("cancelModalStayName");
+    const stayMetaText = document.getElementById("cancelModalStayMeta");
     const policyText = document.getElementById("cancelModalPolicy");
+    const refundBox = document.getElementById("cancelModalRefundBox");
+    const refundLabel = document.getElementById("cancelModalRefundLabel");
+    const refundAmountText = document.getElementById("cancelModalRefundAmount");
     const refundText = document.getElementById("cancelModalRefund");
 
     if (!modal || !backBtn || !confirmBtn || !form) {
         return;
     }
 
+    let closeTimerId = null;
+    let lastTriggerButton = null;
+    let isSubmitting = false;
+
+    function lockBodyScroll() {
+        const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+        if (scrollbarWidth > 0) {
+            document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+        document.body.classList.add("apple-modal-open");
+    }
+
+    function unlockBodyScroll() {
+        document.body.classList.remove("apple-modal-open");
+        document.body.style.paddingRight = "";
+    }
+
     function openModal(button) {
+        if (closeTimerId) {
+            window.clearTimeout(closeTimerId);
+            closeTimerId = null;
+        }
+
+        lastTriggerButton = button;
+        isSubmitting = false;
+
         const bookingId = button.dataset.bookingId;
-        const propertyTitle = button.dataset.propertyTitle;
-        const policy = button.dataset.policyText;
-        const refundNote = button.dataset.refundNote;
+        const propertyTitle = button.dataset.propertyTitle || "";
+        const roomType = button.dataset.roomType || "";
+        const checkIn = button.dataset.checkIn || "";
+        const checkOut = button.dataset.checkOut || "";
+        const policy = button.dataset.policyText || "";
+        const refundNote = button.dataset.refundNote || "";
         const refundPercent = Number(button.dataset.refundPercent || 0);
+        const refundAmount = Number(button.dataset.refundAmount || 0);
+        const formattedRefund = refundAmount.toLocaleString("en-IN");
 
         form.action = `/guest/bookings/${bookingId}/cancel?_method=PATCH`;
-        propertyText.textContent = `Cancel your stay at "${propertyTitle}"? Once confirmed, your room will be released immediately.`;
-        policyText.textContent = policy;
-        refundText.textContent = refundNote;
 
-        refundText.classList.remove("is-full", "is-partial", "is-none");
-        if (refundPercent === 100) {
-            refundText.classList.add("is-full");
-        } else if (refundPercent > 0) {
-            refundText.classList.add("is-partial");
-        } else {
-            refundText.classList.add("is-none");
+        if (stayNameText) {
+            stayNameText.textContent = propertyTitle;
+        }
+        if (stayMetaText) {
+            const metaParts = [];
+            if (roomType) metaParts.push(roomType);
+            if (checkIn && checkOut) metaParts.push(`${checkIn} - ${checkOut}`);
+            stayMetaText.textContent = metaParts.join(" · ");
+        }
+
+        if (policyText) {
+            policyText.textContent = policy;
+        }
+        if (refundText) {
+            refundText.textContent = refundNote;
+        }
+
+        if (refundBox) {
+            refundBox.classList.remove("is-full", "is-partial", "is-none");
+            if (refundPercent === 100) {
+                refundBox.classList.add("is-full");
+                if (refundLabel) refundLabel.textContent = "Full Refund";
+                if (refundAmountText) refundAmountText.textContent = `₹${formattedRefund} (100%)`;
+            } else if (refundPercent > 0) {
+                refundBox.classList.add("is-partial");
+                if (refundLabel) refundLabel.textContent = "Partial Refund";
+                if (refundAmountText) refundAmountText.textContent = `₹${formattedRefund} (${refundPercent}%)`;
+            } else {
+                refundBox.classList.add("is-none");
+                if (refundLabel) refundLabel.textContent = "No Refund";
+                if (refundAmountText) refundAmountText.textContent = "₹0";
+            }
         }
 
         confirmBtn.disabled = false;
-        confirmBtn.textContent = "Confirm Cancel";
+        backBtn.disabled = false;
+        if (closeBtn) closeBtn.disabled = false;
+        confirmBtn.classList.remove("is-loading");
+        if (confirmBtnLabel) {
+            confirmBtnLabel.textContent = "Cancel Booking";
+        } else {
+            confirmBtn.textContent = "Cancel Booking";
+        }
 
         modal.hidden = false;
-        document.body.classList.add("apple-modal-open");
+        lockBodyScroll();
+
+        // Force layout reflow so the spring entrance animation plays smoothly every time
+        void modal.offsetWidth;
 
         window.requestAnimationFrame(() => {
             modal.classList.add("is-open");
-            backBtn.focus();
+            backBtn.focus({ preventScroll: true });
         });
     }
 
     function closeModal() {
-        modal.classList.remove("is-open");
-        document.body.classList.remove("apple-modal-open");
+        if (isSubmitting || modal.hidden) {
+            return;
+        }
 
-        window.setTimeout(() => {
+        modal.classList.remove("is-open");
+
+        closeTimerId = window.setTimeout(() => {
+            closeTimerId = null;
             if (!modal.classList.contains("is-open")) {
                 modal.hidden = true;
+                unlockBodyScroll();
+                if (lastTriggerButton && typeof lastTriggerButton.focus === "function") {
+                    lastTriggerButton.focus({ preventScroll: true });
+                }
             }
-        }, 200);
+        }, 230);
     }
 
     for (let btn of cancelButtons) {
@@ -63,25 +139,58 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     backBtn.addEventListener("click", closeModal);
+    if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+    }
 
-    // Close modal when clicking outside the white dialog card
+    // Close modal when clicking outside the frosted sheet
     modal.addEventListener("click", (event) => {
         if (event.target === modal) {
             closeModal();
         }
     });
 
-    // Close modal when pressing Escape key
+    // Keyboard support: Escape to close + Tab focus trap inside modal
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !modal.hidden) {
+        if (modal.hidden) {
+            return;
+        }
+
+        if (event.key === "Escape") {
             closeModal();
+            return;
+        }
+
+        if (event.key === "Tab") {
+            const focusables = modal.querySelectorAll(
+                'button:not([disabled]), [href], input:not([type="hidden"]):not([disabled]), [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusables.length) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
         }
     });
 
-    // Prevent double-clicks while cancelling
+    // Prevent double-clicks and show crisp Apple loading spinner while cancelling
     form.addEventListener("submit", () => {
+        isSubmitting = true;
         confirmBtn.disabled = true;
-        confirmBtn.textContent = "Cancelling...";
+        backBtn.disabled = true;
+        if (closeBtn) closeBtn.disabled = true;
+        confirmBtn.classList.add("is-loading");
+        if (confirmBtnLabel) {
+            confirmBtnLabel.textContent = "Cancelling...";
+        } else {
+            confirmBtn.textContent = "Cancelling...";
+        }
     });
 
     // =========================================================================
@@ -194,6 +303,84 @@ document.addEventListener("DOMContentLoaded", () => {
         reviewForm.addEventListener("submit", () => {
             reviewSubmitBtn.disabled = true;
             reviewSubmitBtn.textContent = "Submitting...";
+        });
+    }
+
+    // =========================================================================
+    // Booking Confirmed Celebration Modal (auto-opens once right after checkout)
+    // =========================================================================
+    const confirmedModal = document.getElementById("bookingConfirmedModal");
+    const confirmedDoneBtn = document.getElementById("confirmedModalDoneBtn");
+    const confirmedCloseBtn = document.getElementById("confirmedModalCloseBtn");
+
+    if (confirmedModal) {
+        let confirmedCloseTimer = null;
+
+        function closeConfirmedModal() {
+            if (confirmedModal.hidden) return;
+            confirmedModal.classList.remove("is-open");
+
+            confirmedCloseTimer = window.setTimeout(() => {
+                confirmedCloseTimer = null;
+                if (!confirmedModal.classList.contains("is-open")) {
+                    confirmedModal.hidden = true;
+                    unlockBodyScroll();
+                }
+            }, 230);
+        }
+
+        // Open smoothly on load so the spring glide and checkmark draw play cleanly
+        if (confirmedCloseTimer) {
+            window.clearTimeout(confirmedCloseTimer);
+        }
+        confirmedModal.hidden = false;
+        lockBodyScroll();
+        void confirmedModal.offsetWidth;
+
+        window.requestAnimationFrame(() => {
+            confirmedModal.classList.add("is-open");
+            if (confirmedDoneBtn) {
+                confirmedDoneBtn.focus({ preventScroll: true });
+            }
+        });
+
+        if (confirmedDoneBtn) {
+            confirmedDoneBtn.addEventListener("click", closeConfirmedModal);
+        }
+        if (confirmedCloseBtn) {
+            confirmedCloseBtn.addEventListener("click", closeConfirmedModal);
+        }
+
+        confirmedModal.addEventListener("click", (event) => {
+            if (event.target === confirmedModal) {
+                closeConfirmedModal();
+            }
+        });
+
+        document.addEventListener("keydown", (event) => {
+            if (confirmedModal.hidden) return;
+
+            if (event.key === "Escape") {
+                closeConfirmedModal();
+                return;
+            }
+
+            if (event.key === "Tab") {
+                const focusables = confirmedModal.querySelectorAll(
+                    'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+                );
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
         });
     }
 });

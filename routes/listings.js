@@ -3,6 +3,7 @@ import db from "../config/db.js";
 import redis from "../config/redis.js";
 import { isLoggedIn, isValidUuid } from "../middlewares/auth.js";
 import { getListingsCacheVersion } from "../utils/redisHelpers.js";
+import { sendHostWelcomeEmail } from "../utils/mailer.js";
 
 const lists = express.Router();
 
@@ -207,7 +208,17 @@ lists.post("/update/host", isLoggedIn, async (req, res, next) => {
         if (req.user.ROLE !== "host") {
             await db.execute("UPDATE users SET ROLE = ? WHERE ID = ?", ["host", req.user.ID]);
             req.user.ROLE = "host";
-            req.flash("success", "Welcome to Stayora Hosting! You're ready to list your first stay.");
+            req.session.hostWelcome = {
+                hostName: req.user.NAME || "",
+            };
+
+            // Send Welcome to Hosting email in the background (skip fake @stayora.dev seed addresses)
+            const userEmail = String(req.user.EMAIL || "").trim();
+            if (userEmail && !userEmail.toLowerCase().endsWith("@stayora.dev")) {
+                sendHostWelcomeEmail(userEmail, req.user.NAME).catch((emailErr) => {
+                    console.error("Host welcome email error:", emailErr);
+                });
+            }
         }
 
         return res.redirect("/host/dashboard");

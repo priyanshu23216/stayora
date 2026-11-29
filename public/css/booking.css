@@ -412,6 +412,10 @@ body:has(.booking-page) {
     letter-spacing: -0.012em;
     padding: 14px 24px;
     border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
     box-shadow:
         0 8px 24px -3px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.34);
@@ -419,7 +423,8 @@ body:has(.booking-page) {
     transition:
         background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
         transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        opacity 0.2s ease;
 }
 
 .booking-submit-btn:hover {
@@ -434,6 +439,32 @@ body:has(.booking-page) {
     background-color: #0066cc;
     transform: scale(0.97);
     transition-duration: 0.12s;
+}
+
+.booking-submit-btn:disabled {
+    opacity: 0.78;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.booking-btn-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-top-color: #ffffff;
+    animation: bookingBtnSpin 0.65s linear infinite;
+}
+
+.booking-submit-btn.is-loading .booking-btn-spinner {
+    display: inline-block;
+}
+
+@keyframes bookingBtnSpin {
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .booking-terms-note {
