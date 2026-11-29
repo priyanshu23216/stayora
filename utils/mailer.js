@@ -4,6 +4,11 @@ const RESEND_API_URL = "https://api.resend.com/emails";
 const DEFAULT_FROM = "Stayora <noreply@bookstayora.in>";
 const DEFAULT_SUPPORT_EMAIL = "support@bookstayora.in";
 
+const FONT_STACK =
+    "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const MONO_STACK =
+    "'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace";
+
 function escapeHtml(value) {
     return String(value ?? "")
         .replace(/&/g, "&amp;")
@@ -21,7 +26,264 @@ function getSupportEmail() {
     return process.env.SUPPORT_EMAIL || DEFAULT_SUPPORT_EMAIL;
 }
 
-// 1. Resend HTTPS API sender
+// ============================================================================
+// Apple-Inspired Email UI Primitives
+// ============================================================================
+
+const BADGE_STYLES = {
+    green: { bg: "#eafaf1", color: "#1d8348", dot: "#28cd41" },
+    red: { bg: "#fff2f2", color: "#c9342b", dot: "#ff3b30" },
+    blue: { bg: "#eef6ff", color: "#0071e3", dot: "#0071e3" },
+    amber: { bg: "#fff6ec", color: "#b25000", dot: "#ff9500" },
+};
+
+function renderBadge(label, tone = "blue") {
+    const palette = BADGE_STYLES[tone] || BADGE_STYLES.blue;
+    return `
+        <span style="display: inline-block; background-color: ${palette.bg}; color: ${palette.color}; font-family: ${FONT_STACK}; font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; padding: 7px 12px; border-radius: 980px; white-space: nowrap;">
+            <span style="display: inline-block; width: 6px; height: 6px; border-radius: 50%; background-color: ${palette.dot}; vertical-align: middle; margin-right: 6px;"></span><span style="vertical-align: middle;">${escapeHtml(label)}</span>
+        </span>
+    `;
+}
+
+function renderEyebrow(text, color = "#0071e3") {
+    return `
+        <p style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: ${color};">
+            ${escapeHtml(text)}
+        </p>
+    `;
+}
+
+function renderButton(href, label, variant = "primary") {
+    const bg = variant === "dark" ? "#1d1d1f" : "#0071e3";
+    return `
+        <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="margin: 0 auto;">
+            <tr>
+                <td align="center" style="border-radius: 980px; background-color: ${bg};">
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" style="display: inline-block; font-family: ${FONT_STACK}; font-size: 15px; font-weight: 500; line-height: 20px; letter-spacing: -0.01em; color: #ffffff; text-decoration: none; padding: 13px 28px; border-radius: 980px;">
+                        ${escapeHtml(label)}
+                    </a>
+                </td>
+            </tr>
+        </table>
+    `;
+}
+
+function renderDetailCard({ sectionTitle = "", rows = [], surface = "#f5f5f7" }) {
+    const visibleRows = rows.filter(Boolean);
+    const renderedRows = visibleRows
+        .map((row, idx) => {
+            const isLast = idx === visibleRows.length - 1;
+            const isEmphasis = Boolean(row.emphasis);
+            const borderTop = row.dividerTop ? "border-top: 1px solid #d2d2d7;" : "";
+            const borderBottom = !isLast && !visibleRows[idx + 1]?.dividerTop
+                ? "border-bottom: 1px solid #e5e5ea;"
+                : "";
+            const padding = isEmphasis ? "16px 20px" : "13px 20px";
+            const labelColor = isEmphasis ? "#1d1d1f" : "#6e6e73";
+            const labelWeight = isEmphasis ? "600" : "400";
+            const labelSize = isEmphasis ? "15px" : "14px";
+            const valueColor = row.valueColor || "#1d1d1f";
+            const valueWeight = isEmphasis ? "700" : row.valueWeight || "500";
+            const valueSize = isEmphasis ? "18px" : "14px";
+            const valueFont = row.mono ? MONO_STACK : FONT_STACK;
+
+            return `
+                <tr>
+                    <td style="padding: ${padding}; ${borderTop} ${borderBottom} font-family: ${FONT_STACK}; font-size: ${labelSize}; font-weight: ${labelWeight}; line-height: 20px; color: ${labelColor}; vertical-align: top;">
+                        ${row.label}
+                    </td>
+                    <td align="right" style="padding: ${padding}; ${borderTop} ${borderBottom} font-family: ${valueFont}; font-size: ${valueSize}; font-weight: ${valueWeight}; line-height: 20px; color: ${valueColor}; font-variant-numeric: tabular-nums; vertical-align: top;">
+                        ${row.value}
+                    </td>
+                </tr>
+            `;
+        })
+        .join("");
+
+    return `
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${surface}; border: 1px solid #e8e8ed; border-radius: 14px; border-collapse: separate; overflow: hidden;">
+            ${sectionTitle ? `
+            <tr>
+                <td colspan="2" style="padding: 13px 20px 10px; border-bottom: 1px solid #e5e5ea; font-family: ${FONT_STACK}; font-size: 11px; font-weight: 600; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #86868b;">
+                    ${escapeHtml(sectionTitle)}
+                </td>
+            </tr>
+            ` : ""}
+            ${renderedRows}
+        </table>
+    `;
+}
+
+function renderCallout({ title = "", bodyHtml, tone = "neutral" }) {
+    const palettes = {
+        neutral: { bg: "#f5f5f7", border: "#e5e5ea", title: "#1d1d1f", text: "#424245" },
+        amber: { bg: "#fff8f0", border: "#fce2c4", title: "#9a4a00", text: "#6e3800" },
+        red: { bg: "#fff5f5", border: "#ffd9d9", title: "#c9342b", text: "#424245" },
+        blue: { bg: "#f2f8ff", border: "#d6e8ff", title: "#0071e3", text: "#424245" },
+    };
+    const palette = palettes[tone] || palettes.neutral;
+
+    return `
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${palette.bg}; border: 1px solid ${palette.border}; border-radius: 14px; border-collapse: separate;">
+            <tr>
+                <td style="padding: 16px 20px; text-align: left;">
+                    ${title ? `
+                    <p style="margin: 0 0 6px; font-family: ${FONT_STACK}; font-size: 12px; font-weight: 600; line-height: 18px; letter-spacing: 0.04em; text-transform: uppercase; color: ${palette.title};">
+                        ${escapeHtml(title)}
+                    </p>
+                    ` : ""}
+                    <div style="margin: 0; font-family: ${FONT_STACK}; font-size: 14px; line-height: 22px; color: ${palette.text};">
+                        ${bodyHtml}
+                    </div>
+                </td>
+            </tr>
+        </table>
+    `;
+}
+
+function renderEmailLayout({
+    title,
+    preheader = "",
+    maxWidth = 580,
+    headerAlign = "left",
+    badgeHtml = "",
+    bodyHtml,
+    footerNoteHtml = "",
+}) {
+    const safeTitle = escapeHtml(title);
+    const safePreheader = escapeHtml(preheader);
+    const supportEmail = getSupportEmail();
+    const safeSupportEmail = escapeHtml(supportEmail);
+    const year = new Date().getFullYear();
+
+    const defaultFooterNote = `This is an automated message, please do not reply directly. Need assistance? Contact <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`;
+
+    const headerInner =
+        headerAlign === "center"
+            ? `
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td align="center">
+                            <span style="font-family: ${FONT_STACK}; font-size: 22px; font-weight: 700; line-height: 26px; letter-spacing: -0.03em; color: #1d1d1f;">Stayora<span style="color: #0071e3;">.</span></span>
+                        </td>
+                    </tr>
+                </table>
+            `
+            : `
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tr>
+                        <td align="left" valign="middle">
+                            <span style="font-family: ${FONT_STACK}; font-size: 22px; font-weight: 700; line-height: 26px; letter-spacing: -0.03em; color: #1d1d1f;">Stayora<span style="color: #0071e3;">.</span></span>
+                        </td>
+                        ${badgeHtml ? `<td align="right" valign="middle">${badgeHtml}</td>` : ""}
+                    </tr>
+                </table>
+            `;
+
+    return `<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
+    <meta name="color-scheme" content="light">
+    <meta name="supported-color-schemes" content="light">
+    <title>${safeTitle}</title>
+    <style>
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            background-color: #f5f5f7 !important;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+        @media only screen and (max-width: 600px) {
+            .email-outer {
+                padding: 20px 12px !important;
+            }
+            .email-card {
+                border-radius: 16px !important;
+            }
+            .email-header {
+                padding: 22px 24px 18px !important;
+            }
+            .email-body {
+                padding: 28px 24px 30px !important;
+            }
+            .email-title {
+                font-size: 23px !important;
+                line-height: 29px !important;
+            }
+            .otp-code {
+                font-size: 32px !important;
+                letter-spacing: 8px !important;
+                padding-left: 8px !important;
+            }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f5f5f7; font-family: ${FONT_STACK}; color: #1d1d1f; -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%;">
+    ${safePreheader ? `
+    <div style="display: none; max-height: 0; max-width: 0; opacity: 0; overflow: hidden; mso-hide: all; font-size: 1px; line-height: 1px; color: #f5f5f7;">
+        ${safePreheader}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+    </div>
+    ` : ""}
+
+    <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f5f5f7;">
+        <tr>
+            <td align="center" class="email-outer" style="padding: 44px 16px 40px;">
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" class="email-card" style="max-width: ${maxWidth}px; background-color: #ffffff; border: 1px solid #e8e8ed; border-radius: 20px; border-collapse: separate; overflow: hidden; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);">
+                    <!-- Header -->
+                    <tr>
+                        <td class="email-header" style="padding: 26px 36px 22px; border-bottom: 1px solid #f0f0f3;">
+                            ${headerInner}
+                        </td>
+                    </tr>
+
+                    <!-- Body -->
+                    <tr>
+                        <td class="email-body" style="padding: 36px 36px 38px;">
+                            ${bodyHtml}
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Quiet Apple-Style Footer -->
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: ${maxWidth}px;">
+                    <tr>
+                        <td align="center" style="padding: 24px 20px 0;">
+                            <p style="margin: 0 0 8px; font-family: ${FONT_STACK}; font-size: 12px; line-height: 18px; color: #86868b;">
+                                ${footerNoteHtml || defaultFooterNote}
+                            </p>
+                            <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 12px; line-height: 18px; color: #a1a1a6;">
+                                &copy; ${year} Stayora Inc. All rights reserved.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>`;
+}
+
+// ============================================================================
+// 1. Resend HTTPS API Sender
+// ============================================================================
+
 async function sendEmail({ to, subject, html, replyTo }) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
@@ -60,86 +322,67 @@ async function sendEmail({ to, subject, html, replyTo }) {
     return data;
 }
 
+// ============================================================================
 // 2. OTP Verification Email
+// ============================================================================
+
 export const sendOtpEmail = async (toEmail, otp, refCode = "") => {
     const safeOtp = escapeHtml(otp);
     const safeRef = escapeHtml(refCode);
     const subjectRef = refCode ? ` (Ref: ${sanitizeHeaderText(refCode)})` : "";
 
-    return await sendEmail({
-        to: toEmail,
-        subject: `Stayora - Your Verification Code${subjectRef}`,
-        html: `
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f7f9fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 40px 15px;">
+    const bodyHtml = `
+        <div style="text-align: center;">
+            ${renderEyebrow("Account Verification", "#0071e3")}
+            <h1 class="email-title" style="margin: 0 0 12px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+                Verify your account
+            </h1>
+            <p style="margin: 0 auto 28px; max-width: 400px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+                Enter the 6-digit verification code below to complete your verification on Stayora.
+            </p>
+
+            <!-- OTP Surface -->
+            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 340px; margin: 0 auto 22px; background-color: #f5f5f7; border: 1px solid #e5e5ea; border-radius: 16px; border-collapse: separate;">
                 <tr>
-                    <td align="center">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 520px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2;">
-                            <!-- Header / Logo -->
-                            <tr>
-                                <td align="center" style="padding: 30px 20px 20px; border-bottom: 1px solid #f0f2f5;">
-                                    <h1 style="margin: 0; font-size: 28px; font-weight: 800; color: #111827; letter-spacing: -0.5px;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                </td>
-                            </tr>
-                            
-                            <!-- Body Content -->
-                            <tr>
-                                <td style="padding: 35px 35px 25px; text-align: center;">
-                                    <h2 style="margin: 0 0 12px; font-size: 22px; font-weight: 700; color: #1f2937;">Verify Your Account</h2>
-                                    <p style="margin: 0 0 28px; font-size: 15px; line-height: 24px; color: #4b5563;">
-                                        Thank you for choosing Stayora. Please use the following 6-digit code to complete your verification:
-                                    </p>
-
-                                    <!-- OTP Box -->
-                                    <div style="background: #f0f7ff; border: 1.5px dashed #0071e3; border-radius: 10px; padding: 18px 10px; margin: 0 auto 16px; max-width: 300px;">
-                                        <span style="font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: 800; letter-spacing: 8px; color: #0071e3; display: inline-block;">
-                                            ${safeOtp}
-                                        </span>
-                                    </div>
-
-                                    ${safeRef ? `
-                                    <p style="margin: 0 0 22px; font-size: 13px; color: #374151;">
-                                        Request Ref: <strong style="font-family: 'Courier New', Courier, monospace; letter-spacing: 1px;">${safeRef}</strong>
-                                    </p>
-                                    ` : ""}
-
-                                    <p style="margin: 0 0 10px; font-size: 13px; color: #6b7280;">
-                                        ⏳ This code is valid for <strong>10 minutes</strong>.
-                                    </p>
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        If you did not request this verification, please safely ignore this email.
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Footer -->
-                            <tr>
-                                <td style="background-color: #fafbfc; padding: 20px; text-align: center; border-top: 1px solid #f0f2f5;">
-                                    <p style="margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #6b7280;">
-                                        This is an automated email, please do not reply. For any queries or questions, contact us at <a href="mailto:${escapeHtml(getSupportEmail())}" style="color: #0071e3; text-decoration: none;">${escapeHtml(getSupportEmail())}</a>.
-                                    </p>
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        © ${new Date().getFullYear()} Stayora Inc. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
+                    <td align="center" style="padding: 24px 16px;">
+                        <span class="otp-code" style="display: inline-block; font-family: ${MONO_STACK}; font-size: 36px; font-weight: 700; line-height: 42px; letter-spacing: 10px; padding-left: 10px; color: #1d1d1f; font-variant-numeric: tabular-nums;">
+                            ${safeOtp}
+                        </span>
+                        ${safeRef ? `
+                        <p style="margin: 12px 0 0; font-family: ${FONT_STACK}; font-size: 12px; line-height: 16px; color: #86868b;">
+                            Request Ref: <span style="font-family: ${MONO_STACK}; font-weight: 600; letter-spacing: 0.04em; color: #424245;">${safeRef}</span>
+                        </p>
+                        ` : ""}
                     </td>
                 </tr>
             </table>
-        </body>
-        </html>
-        `,
+
+            <p style="margin: 0 0 8px; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #424245;">
+                This code expires in <strong style="font-weight: 600; color: #1d1d1f;">10 minutes</strong>.
+            </p>
+            <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #86868b;">
+                If you didn&rsquo;t request this code, you can safely ignore this email.
+            </p>
+        </div>
+    `;
+
+    return await sendEmail({
+        to: toEmail,
+        subject: `Stayora - Your Verification Code${subjectRef}`,
+        html: renderEmailLayout({
+            title: "Stayora Verification Code",
+            preheader: `Your Stayora verification code is ${otp}. Valid for 10 minutes.`,
+            maxWidth: 540,
+            headerAlign: "center",
+            bodyHtml,
+        }),
     });
 };
 
+// ============================================================================
 // 3. Booking Confirmation Email
+// ============================================================================
+
 export const sendBookingConfirmation = async (toEmail, booking) => {
     const safe = {
         bookingId: escapeHtml(booking.bookingId),
@@ -155,138 +398,90 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
     };
     const supportEmail = getSupportEmail();
     const safeSupportEmail = escapeHtml(supportEmail);
+
+    const bodyHtml = `
+        <h1 class="email-title" style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+            Your stay is confirmed.
+        </h1>
+        <p style="margin: 0 0 26px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+            We&rsquo;re all set for your upcoming stay at <strong style="font-weight: 600; color: #1d1d1f;">${safe.hotelName}</strong>. Here is a summary of your reservation.
+        </p>
+
+        <!-- Check-In / Check-Out Strip -->
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 16px; background-color: #f5f5f7; border: 1px solid #e8e8ed; border-radius: 14px; border-collapse: separate;">
+            <tr>
+                <td width="50%" style="padding: 16px 20px; border-right: 1px solid #e5e5ea; vertical-align: top;">
+                    <p style="margin: 0 0 4px; font-family: ${FONT_STACK}; font-size: 11px; font-weight: 600; line-height: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #86868b;">
+                        Check-In
+                    </p>
+                    <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 15px; font-weight: 600; line-height: 21px; color: #1d1d1f; font-variant-numeric: tabular-nums;">
+                        ${safe.checkIn}
+                    </p>
+                </td>
+                <td width="50%" style="padding: 16px 20px; vertical-align: top;">
+                    <p style="margin: 0 0 4px; font-family: ${FONT_STACK}; font-size: 11px; font-weight: 600; line-height: 15px; letter-spacing: 0.08em; text-transform: uppercase; color: #86868b;">
+                        Check-Out
+                    </p>
+                    <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 15px; font-weight: 600; line-height: 21px; color: #1d1d1f; font-variant-numeric: tabular-nums;">
+                        ${safe.checkOut}
+                    </p>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Reservation Details -->
+        <div style="margin-bottom: 16px;">
+            ${renderDetailCard({
+                sectionTitle: "Reservation Details",
+                rows: [
+                    { label: "Booking Reference", value: `#${safe.bookingId}`, mono: true, valueWeight: "600" },
+                    { label: "Property", value: safe.hotelName },
+                    { label: "Room Category", value: safe.roomType },
+                    { label: "Rooms", value: safe.roomsCount },
+                    { label: "Guests", value: safe.guests },
+                    {
+                        label: "Total Paid",
+                        value: `&#8377;${safe.totalPrice}`,
+                        emphasis: true,
+                        dividerTop: true,
+                    },
+                ],
+            })}
+        </div>
+
+        <!-- Host Contact -->
+        ${renderDetailCard({
+            sectionTitle: "Host Contact",
+            surface: "#ffffff",
+            rows: [
+                { label: "Host Name", value: safe.hostName },
+                {
+                    label: "Host Email",
+                    value: `<a href="mailto:${safe.hostEmail}" style="color: #0071e3; text-decoration: none; font-weight: 500;">${safe.hostEmail}</a>`,
+                },
+            ],
+        })}
+    `;
+
     return await sendEmail({
         to: toEmail,
         replyTo: supportEmail,
         subject: `Booking Confirmed: ${sanitizeHeaderText(booking.hotelName)} (${sanitizeHeaderText(booking.bookingId)})`,
-        html: `
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f7f9fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 40px 15px;">
-                <tr>
-                    <td align="center">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2;">
-                            
-                            <!-- Header / Logo -->
-                            <tr>
-                                <td style="padding: 28px 35px 20px; border-bottom: 1px solid #f0f2f5;">
-                                    <table width="100%">
-                                        <tr>
-                                            <td>
-                                                <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #111827;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                            </td>
-                                            <td align="right">
-                                                <span style="background: #e6f9ed; color: #16a34a; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase;">Confirmed</span>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Hero message -->
-                            <tr>
-                                <td style="padding: 30px 35px 15px;">
-                                    <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; color: #1f2937;">You're all set! Pack your bags 🧳</h2>
-                                    <p style="margin: 0; font-size: 15px; color: #6b7280; line-height: 22px;">
-                                        Your reservation at <strong>${safe.hotelName}</strong> is confirmed. Below are your booking details:
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Booking Details Card -->
-                            <tr>
-                                <td style="padding: 10px 35px 25px;">
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #f9fafb; border-radius: 10px; border: 1px solid #e5e7eb; overflow: hidden;">
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Booking Reference</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 700; color: #111827;" align="right">#${safe.bookingId}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Hotel</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.hotelName}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Room Category</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.roomType}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Rooms</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.roomsCount}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Check-In</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.checkIn}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Check-Out</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.checkOut}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Guests</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.guests}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 16px 18px; font-size: 15px; font-weight: 700; color: #111827;">Total Paid</td>
-                                            <td style="padding: 16px 18px; font-size: 18px; font-weight: 800; color: #111827;" align="right">₹${safe.totalPrice}</td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Host Contact Details (Email for now; phone can be added later) -->
-                            <tr>
-                                <td style="padding: 0 35px 25px;">
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #f5f5f7; border-radius: 10px; border: 1px solid #e5e7eb; overflow: hidden;">
-                                        <tr>
-                                            <td colspan="2" style="padding: 12px 18px; border-bottom: 1px solid #e5e7eb; font-size: 13px; font-weight: 700; color: #111827; text-transform: uppercase; letter-spacing: 0.04em;">
-                                                Host Contact Details
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 12px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Host Name</td>
-                                            <td style="padding: 12px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.hostName}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 12px 18px; font-size: 14px; color: #6b7280;">Host Email</td>
-                                            <td style="padding: 12px 18px; font-size: 14px; font-weight: 600;" align="right">
-                                                <a href="mailto:${safe.hostEmail}" style="color: #0071e3; text-decoration: none;">${safe.hostEmail}</a>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Contact Support Note -->
-                            <tr>
-                                <td style="padding: 0 35px 30px;">
-                                    <p style="margin: 0; font-size: 13px; color: #9ca3af; text-align: center;">
-                                        Need to make changes or have questions? Please do not reply to this email. Reach out to our support team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Footer -->
-                            <tr>
-                                <td style="background-color: #fafbfc; padding: 20px; text-align: center; border-top: 1px solid #f0f2f5;">
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        © ${new Date().getFullYear()} Stayora Inc. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>
-        `,
+        html: renderEmailLayout({
+            title: "Booking Confirmed",
+            preheader: `Your reservation at ${booking.hotelName} (${booking.checkIn} to ${booking.checkOut}) is confirmed.`,
+            maxWidth: 580,
+            headerAlign: "left",
+            badgeHtml: renderBadge("Confirmed", "green"),
+            bodyHtml,
+            footerNoteHtml: `Need to make changes or have questions? Please do not reply to this email. Contact our support team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+        }),
     });
 };
+
+// ============================================================================
+// 4. Booking Cancellation Email
+// ============================================================================
 
 export const sendBookingCancellation = async (toEmail, booking) => {
     const safe = {
@@ -303,130 +498,75 @@ export const sendBookingCancellation = async (toEmail, booking) => {
     };
     const supportEmail = getSupportEmail();
     const safeSupportEmail = escapeHtml(supportEmail);
+
+    const refundCopy = safe.refundNote
+        ? `${safe.refundNote}${safe.refundAmount > 0 ? ' Eligible refunds are processed back to your original payment method within <strong style="font-weight: 600; color: #7c3a00;">5&ndash;7 business days</strong>.' : ""}`
+        : 'If you are eligible for a refund, it will be processed back to your original payment method within <strong style="font-weight: 600; color: #7c3a00;">5&ndash;7 business days</strong>.';
+
+    const bodyHtml = `
+        <h1 class="email-title" style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+            Your booking has been cancelled.
+        </h1>
+        <p style="margin: 0 0 24px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+            Your reservation at <strong style="font-weight: 600; color: #1d1d1f;">${safe.hotelName}</strong> has been cancelled as requested.
+        </p>
+
+        <!-- Refund Callout -->
+        <div style="margin-bottom: 18px;">
+            ${renderCallout({
+                title: "Refund Information",
+                tone: "amber",
+                bodyHtml: refundCopy,
+            })}
+        </div>
+
+        <!-- Cancellation Summary -->
+        ${renderDetailCard({
+            sectionTitle: "Cancellation Summary",
+            rows: [
+                { label: "Booking Reference", value: `#${safe.bookingId}`, mono: true, valueWeight: "600" },
+                { label: "Property", value: safe.hotelName },
+                safe.roomType ? { label: "Room Category", value: safe.roomType } : null,
+                safe.roomType ? { label: "Rooms", value: safe.roomsCount } : null,
+                { label: "Check-In", value: safe.checkIn },
+                { label: "Check-Out", value: safe.checkOut },
+                {
+                    label: "Total Amount",
+                    value: `&#8377;${safe.totalPrice}`,
+                    emphasis: true,
+                    dividerTop: true,
+                },
+                safe.refundAmount !== null
+                    ? {
+                          label: "Eligible Refund",
+                          value: `&#8377;${escapeHtml(safe.refundAmount)}${safe.refundPercent > 0 ? ` (${escapeHtml(safe.refundPercent)}%)` : " (Non-refundable)"}`,
+                          emphasis: true,
+                          valueColor: safe.refundAmount > 0 ? "#1d8348" : "#6e6e73",
+                      }
+                    : null,
+            ],
+        })}
+    `;
+
     return await sendEmail({
         to: toEmail,
         replyTo: supportEmail,
         subject: `Booking Cancelled: ${sanitizeHeaderText(booking.hotelName)} (${sanitizeHeaderText(booking.bookingId)})`,
-        html: 
-
-        `<!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Booking Cancelled</title>
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f7f9fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 40px 15px;">
-                <tr>
-                    <td align="center">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2;">
-                            
-                            <!-- Header / Logo -->
-                            <tr>
-                                <td style="padding: 28px 35px 20px; border-bottom: 1px solid #f0f2f5;">
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
-                                        <tr>
-                                            <td>
-                                                <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #111827;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                            </td>
-                                            <td align="right">
-                                                <span style="background: #fee2e2; color: #dc2626; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase;">Cancelled</span>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                            <!-- Hero message -->
-                            <tr>
-                                <td style="padding: 30px 35px 15px;">
-                                    <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; color: #1f2937;">Booking Cancellation Notice</h2>
-                                    <p style="margin: 0; font-size: 15px; color: #6b7280; line-height: 22px;">
-                                        Your reservation at <strong>${safe.hotelName}</strong> has been successfully cancelled as requested.
-                                    </p>
-                                </td>
-                            </tr>
-                            <!-- Refund Info Box -->
-                            <tr>
-                                <td style="padding: 0 35px 15px;">
-                                    <div style="background-color: #fff7ed; border-left: 4px solid #f97316; padding: 14px 16px; border-radius: 6px;">
-                                        <p style="margin: 0; font-size: 13px; line-height: 20px; color: #9a3412;">
-                                            💳 <strong>Refund Information:</strong>
-                                            ${safe.refundNote
-                                                ? `${safe.refundNote}${safe.refundAmount > 0 ? " Eligible refunds are processed back to your original payment method within <strong>5–7 business days</strong>." : ""}`
-                                                : "If you are eligible for a refund, it will be processed back to your original payment method within <strong>5–7 business days</strong>."}
-                                        </p>
-                                    </div>
-                                </td>
-                            </tr>
-                            <!-- Cancelled Booking Details Card -->
-                            <tr>
-                                <td style="padding: 10px 35px 25px;">
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #f9fafb; border-radius: 10px; border: 1px solid #e5e7eb; overflow: hidden;">
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Booking Reference</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 700; color: #111827;" align="right">#${safe.bookingId}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Hotel</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.hotelName}</td>
-                                        </tr>
-                                        ${safe.roomType ? `
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Room Category</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.roomType}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Rooms</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.roomsCount}</td>
-                                        </tr>` : ''}
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Check-In</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.checkIn}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Check-Out</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.checkOut}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 16px 18px; ${safe.refundAmount !== null ? 'border-bottom: 1px solid #e5e7eb;' : ''} font-size: 15px; font-weight: 700; color: #111827;">Total Amount</td>
-                                            <td style="padding: 16px 18px; ${safe.refundAmount !== null ? 'border-bottom: 1px solid #e5e7eb;' : ''} font-size: 18px; font-weight: 800; color: #111827;" align="right">₹${safe.totalPrice}</td>
-                                        </tr>
-                                        ${safe.refundAmount !== null ? `
-                                        <tr>
-                                            <td style="padding: 16px 18px; font-size: 15px; font-weight: 700; color: #111827;">Eligible Refund</td>
-                                            <td style="padding: 16px 18px; font-size: 17px; font-weight: 800; color: ${safe.refundAmount > 0 ? '#16a34a' : '#6b7280'};" align="right">
-                                                ₹${escapeHtml(safe.refundAmount)}${safe.refundPercent > 0 ? ` (${escapeHtml(safe.refundPercent)}%)` : ' (Non-refundable)'}
-                                            </td>
-                                        </tr>` : ''}
-                                    </table>
-                                </td>
-                            </tr>
-                            <!-- Contact Support Note -->
-                            <tr>
-                                <td style="padding: 0 35px 30px;">
-                                    <p style="margin: 0; font-size: 13px; color: #9ca3af; text-align: center;">
-                                        If this cancellation was not made by you or if you have any questions, please do not reply to this email. Contact us at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.
-                                    </p>
-                                </td>
-                            </tr>
-                            <!-- Footer -->
-                            <tr>
-                                <td style="background-color: #fafbfc; padding: 20px; text-align: center; border-top: 1px solid #f0f2f5;">
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        © ${new Date().getFullYear()} Stayora Inc. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>`,
+        html: renderEmailLayout({
+            title: "Booking Cancelled",
+            preheader: `Your reservation #${booking.bookingId} at ${booking.hotelName} has been cancelled.`,
+            maxWidth: 580,
+            headerAlign: "left",
+            badgeHtml: renderBadge("Cancelled", "red"),
+            bodyHtml,
+            footerNoteHtml: `If you didn&rsquo;t request this cancellation or have questions, please do not reply to this email. Contact us at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+        }),
     });
 };
 
+// ============================================================================
+// 5. Password Reset Email
+// ============================================================================
 
 export const resetPassEmail = async (toEmail, message) => {
     const trimmed = String(message ?? "").trim();
@@ -437,162 +577,126 @@ export const resetPassEmail = async (toEmail, message) => {
         ? "Stayora - Reset Your Password"
         : "Stayora - Regarding Password Reset";
 
-    const bodyContent = isResetLink
+    const bodyHtml = isResetLink
         ? `
-            <h2 style="margin: 0 0 12px; font-size: 22px; font-weight: 700; color: #1f2937; text-align: center;">Reset Your Password</h2>
-            <p style="margin: 0 0 26px; font-size: 15px; line-height: 24px; color: #4b5563; text-align: center;">
-                We received a request to reset your Stayora password. Click the button below to set a new password:
-            </p>
-
-            <div style="text-align: center; margin: 0 0 26px;">
-                <a href="${safeMessage}" style="display: inline-block; background-color: #0071e3; color: #ffffff; font-size: 15px; font-weight: 600; text-decoration: none; padding: 13px 28px; border-radius: 999px;">
-                    Reset Password
-                </a>
-            </div>
-
-            <p style="margin: 0 0 14px; font-size: 13px; color: #6b7280; text-align: center;">
-                ⏳ This link is valid for <strong>10 minutes</strong>.
-            </p>
-
-            <div style="background-color: #f9fafb; border-left: 4px solid #0071e3; border-radius: 6px; padding: 14px 16px; margin-bottom: 22px;">
-                <p style="margin: 0 0 6px; font-size: 12px; color: #6b7280;">
-                    If the button doesn't work, copy and paste this link into your browser:
+            <div style="text-align: center;">
+                ${renderEyebrow("Password Reset", "#0071e3")}
+                <h1 class="email-title" style="margin: 0 0 12px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+                    Reset your password
+                </h1>
+                <p style="margin: 0 auto 28px; max-width: 410px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+                    We received a request to reset the password for your Stayora account. Select the button below to choose a new password.
                 </p>
-                <p style="margin: 0; font-size: 13px; line-height: 20px; word-break: break-all;">
-                    <a href="${safeMessage}" style="color: #0071e3; text-decoration: none;">${safeMessage}</a>
+
+                <div style="margin-bottom: 22px;">
+                    ${renderButton(safeMessage, "Reset Password", "primary")}
+                </div>
+
+                <p style="margin: 0 0 26px; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #424245;">
+                    This link expires in <strong style="font-weight: 600; color: #1d1d1f;">10 minutes</strong>.
+                </p>
+
+                <div style="margin-bottom: 22px;">
+                    ${renderCallout({
+                        tone: "neutral",
+                        bodyHtml: `
+                            <p style="margin: 0 0 6px; font-size: 12px; line-height: 18px; color: #6e6e73;">
+                                If the button doesn&rsquo;t work, copy and paste this link into your browser:
+                            </p>
+                            <p style="margin: 0; font-family: ${MONO_STACK}; font-size: 12px; line-height: 19px; word-break: break-all;">
+                                <a href="${safeMessage}" style="color: #0071e3; text-decoration: none;">${safeMessage}</a>
+                            </p>
+                        `,
+                    })}
+                </div>
+
+                <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #86868b;">
+                    If you didn&rsquo;t request this, you can safely ignore this email &mdash; your account remains secure.
                 </p>
             </div>
         `
         : `
-            <h2 style="margin: 0 0 14px; font-size: 20px; font-weight: 700; color: #1f2937; text-align: center;">Account Sign-In Notice</h2>
+            <div style="text-align: center;">
+                ${renderEyebrow("Account Notice", "#0071e3")}
+                <h1 class="email-title" style="margin: 0 0 22px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+                    Sign-in notice
+                </h1>
 
-            <div style="background-color: #f9fafb; border-left: 4px solid #0071e3; border-radius: 6px; padding: 16px 18px; margin-bottom: 22px;">
-                <p style="margin: 0; font-size: 15px; line-height: 24px; color: #374151;">
-                    ${safeMessage}
+                <div style="margin-bottom: 22px;">
+                    ${renderCallout({
+                        tone: "blue",
+                        bodyHtml: `<p style="margin: 0; font-size: 15px; line-height: 24px; color: #1d1d1f;">${safeMessage}</p>`,
+                    })}
+                </div>
+
+                <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #86868b;">
+                    If you didn&rsquo;t request this, you can safely ignore this email &mdash; your account remains secure.
                 </p>
             </div>
         `;
 
     return await sendEmail({
         to: toEmail,
-        subject: subject,
-        html: `
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f7f9fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 40px 15px;">
-                <tr>
-                    <td align="center">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 520px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2;">
-                            <!-- Header / Logo -->
-                            <tr>
-                                <td align="center" style="padding: 30px 20px 20px; border-bottom: 1px solid #f0f2f5;">
-                                    <h1 style="margin: 0; font-size: 28px; font-weight: 800; color: #111827; letter-spacing: -0.5px;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                </td>
-                            </tr>
-
-                            <!-- Body Content -->
-                            <tr>
-                                <td style="padding: 35px 35px 28px;">
-                                    ${bodyContent}
-
-                                    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #6b7280; text-align: center;">
-                                        If you did not request this, you can safely ignore this email - your account remains secure.
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Footer -->
-                            <tr>
-                                <td style="background-color: #fafbfc; padding: 20px; text-align: center; border-top: 1px solid #f0f2f5;">
-                                    <p style="margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #6b7280;">
-                                        This is an automated email, please do not reply. For any queries or questions, contact us at <a href="mailto:${escapeHtml(getSupportEmail())}" style="color: #0071e3; text-decoration: none;">${escapeHtml(getSupportEmail())}</a>.
-                                    </p>
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        © ${new Date().getFullYear()} Stayora Inc. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>
-        `,
+        subject,
+        html: renderEmailLayout({
+            title: isResetLink ? "Reset Your Password" : "Account Sign-In Notice",
+            preheader: isResetLink
+                ? "Use this link to reset your Stayora password. Valid for 10 minutes."
+                : "Important sign-in information regarding your Stayora account.",
+            maxWidth: 540,
+            headerAlign: "center",
+            bodyHtml,
+        }),
     });
 };
+
+// ============================================================================
+// 6. Password Changed Security Alert Email
+// ============================================================================
+
 export const passChangeAlertEmail = async (toEmail) => {
+    const bodyHtml = `
+        <div style="text-align: center;">
+            ${renderEyebrow("Security Alert", "#c9342b")}
+            <h1 class="email-title" style="margin: 0 0 12px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+                Your password was changed
+            </h1>
+            <p style="margin: 0 auto 26px; max-width: 410px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+                This is a confirmation that the password for your Stayora account was recently updated.
+            </p>
+
+            <div style="margin-bottom: 22px;">
+                ${renderCallout({
+                    title: "Didn't make this change?",
+                    tone: "red",
+                    bodyHtml:
+                        "Sign in to Stayora using your usual method and reset your password immediately to keep your account protected.",
+                })}
+            </div>
+
+            <p style="margin: 0; font-family: ${FONT_STACK}; font-size: 13px; line-height: 20px; color: #86868b;">
+                For your security, never share your password or verification codes with anyone.
+            </p>
+        </div>
+    `;
+
     return await sendEmail({
         to: toEmail,
-        subject: "Stayora - Security Alert!,Your Password was recently changed",
-        html: `
-        <!DOCTYPE html>
-        <html lang="en">
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Your Stayora password was changed</title>
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f3f4f6; font-family: Arial, Helvetica, sans-serif; color: #1f2937;">
-            <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #f3f4f6; padding: 32px 12px;">
-                <tr>
-                    <td align="center">
-                        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px;">
-                            <tr>
-                                <td align="center" style="padding: 26px 24px; border-bottom: 1px solid #eef0f2;">
-                                    <h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #111827;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 32px 30px;">
-                                    <h2 style="margin: 0 0 12px; font-size: 22px; line-height: 30px; text-align: center; color: #111827;">Your password was changed</h2>
-                                    <p style="margin: 0 0 24px; font-size: 15px; line-height: 24px; text-align: center; color: #4b5563;">
-                                        This is a confirmation that your Stayora account password was updated.
-                                    </p>
-                                    <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 22px; background-color: #fff7f7; border: 1px solid #ffd5dc; border-radius: 8px;">
-                                        <tr>
-                                            <td style="padding: 16px 18px;">
-                                                <p style="margin: 0; font-size: 14px; line-height: 22px; color: #374151;">
-                                                    <strong style="color: #b4233b;">Change details</strong><br>
-                                                    Your password change is complete.
-                                                </p>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                    <p style="margin: 0 0 12px; font-size: 14px; line-height: 22px; color: #374151;">
-                                        <strong>Didn't make this change?</strong> Go to Stayora using your usual method and reset your password immediately.
-                                    </p>
-                                    <p style="margin: 0; font-size: 13px; line-height: 20px; color: #6b7280;">
-                                        For your security, never share your password or verification codes with anyone.
-                                    </p>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td align="center" style="padding: 18px 24px; background-color: #fafafa; border-top: 1px solid #eef0f2; border-radius: 0 0 12px 12px;">
-                                    <p style="margin: 0 0 8px; font-size: 12px; line-height: 18px; color: #6b7280;">
-                                        This is an automated email, please do not reply. For any queries or questions, contact us at <a href="mailto:${escapeHtml(getSupportEmail())}" style="color: #0071e3; text-decoration: none;">${escapeHtml(getSupportEmail())}</a>.
-                                    </p>
-                                    <p style="margin: 0; font-size: 12px; line-height: 18px; color: #9ca3af;">
-                                        &copy; ${new Date().getFullYear()} Stayora. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>
-        `,
+        subject: "Stayora - Security Alert: Your Password Was Changed",
+        html: renderEmailLayout({
+            title: "Your Stayora Password Was Changed",
+            preheader: "Confirmation that your Stayora account password was recently updated.",
+            maxWidth: 540,
+            headerAlign: "center",
+            bodyHtml,
+        }),
     });
 };
 
-// 5. Property Approved Email (sent to host when admin approves a listing)
+// ============================================================================
+// 7. Property Approved Email (sent to host when admin approves a listing)
+// ============================================================================
+
 export const sendPropertyApprovedEmail = async (toEmail, property) => {
     const listingUrl = `${process.env.APP_URL}/listings/${encodeURIComponent(property.propertyId)}`;
     const safe = {
@@ -604,106 +708,56 @@ export const sendPropertyApprovedEmail = async (toEmail, property) => {
     };
     const supportEmail = getSupportEmail();
     const safeSupportEmail = escapeHtml(supportEmail);
+
+    const bodyHtml = `
+        <h1 class="email-title" style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+            Your listing is now live.
+        </h1>
+        <p style="margin: 0 0 26px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+            Hi <strong style="font-weight: 600; color: #1d1d1f;">${safe.hostName}</strong>, great news &mdash; your property <strong style="font-weight: 600; color: #1d1d1f;">${safe.title}</strong> has passed our verification review and is now live for guests to book on Stayora.
+        </p>
+
+        <div style="margin-bottom: 28px;">
+            ${renderDetailCard({
+                sectionTitle: "Listing Details",
+                rows: [
+                    { label: "Property", value: safe.title },
+                    { label: "Location", value: `${safe.city}, ${safe.state}` },
+                    {
+                        label: "Status",
+                        value: "Approved &amp; Live",
+                        valueColor: "#1d8348",
+                        valueWeight: "600",
+                    },
+                ],
+            })}
+        </div>
+
+        <div style="text-align: center;">
+            ${renderButton(safe.listingUrl, "View Live Listing", "primary")}
+        </div>
+    `;
+
     return await sendEmail({
         to: toEmail,
         replyTo: supportEmail,
         subject: `Listing Approved: ${sanitizeHeaderText(property.title)} is now live on Stayora`,
-        html: `
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f7f9fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 40px 15px;">
-                <tr>
-                    <td align="center">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2;">
-
-                            <!-- Header / Logo -->
-                            <tr>
-                                <td style="padding: 28px 35px 20px; border-bottom: 1px solid #f0f2f5;">
-                                    <table width="100%">
-                                        <tr>
-                                            <td>
-                                                <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #111827;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                            </td>
-                                            <td align="right">
-                                                <span style="background: #e6f9ed; color: #16a34a; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase;">Approved</span>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Hero message -->
-                            <tr>
-                                <td style="padding: 30px 35px 15px;">
-                                    <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; color: #1f2937;">Your listing is live!</h2>
-                                    <p style="margin: 0; font-size: 15px; color: #6b7280; line-height: 22px;">
-                                        Hi <strong>${safe.hostName}</strong>, great news! Your property <strong>${safe.title}</strong> has passed our verification review and is now live for guests to book on Stayora.
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Property Details Card -->
-                            <tr>
-                                <td style="padding: 10px 35px 25px;">
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #f9fafb; border-radius: 10px; border: 1px solid #e5e7eb; overflow: hidden;">
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Property</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.title}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Location</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.city}, ${safe.state}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; font-size: 14px; color: #6b7280;">Status</td>
-                                            <td style="padding: 14px 18px; font-size: 14px; font-weight: 700; color: #16a34a;" align="right">Approved &amp; Live</td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Action Link -->
-                            <tr>
-                                <td align="center" style="padding: 0 35px 25px;">
-                                    <a href="${safe.listingUrl}" style="display: inline-block; background-color: #0071e3; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 26px; border-radius: 999px;">
-                                        View Your Live Listing
-                                    </a>
-                                </td>
-                            </tr>
-
-                            <!-- Contact Support Note -->
-                            <tr>
-                                <td style="padding: 0 35px 30px;">
-                                    <p style="margin: 0; font-size: 13px; color: #9ca3af; text-align: center;">
-                                        Have questions about hosting? Please do not reply to this email. Contact us at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Footer -->
-                            <tr>
-                                <td style="background-color: #fafbfc; padding: 20px; text-align: center; border-top: 1px solid #f0f2f5;">
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        © ${new Date().getFullYear()} Stayora Inc. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>
-        `,
+        html: renderEmailLayout({
+            title: "Listing Approved",
+            preheader: `${property.title} has passed verification and is now live on Stayora.`,
+            maxWidth: 580,
+            headerAlign: "left",
+            badgeHtml: renderBadge("Approved", "green"),
+            bodyHtml,
+            footerNoteHtml: `Have questions about hosting? Please do not reply to this email. Contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+        }),
     });
 };
 
-// 6. Property Rejected / Delisted Email (sent to host when admin rejects or delists a listing)
+// ============================================================================
+// 8. Property Rejected / Delisted Email (sent to host when admin rejects/delists)
+// ============================================================================
+
 export const sendPropertyRejectedEmail = async (toEmail, property) => {
     const editUrl = `${process.env.APP_URL}/host/listings/${encodeURIComponent(property.propertyId)}/edit`;
     const safe = {
@@ -716,115 +770,57 @@ export const sendPropertyRejectedEmail = async (toEmail, property) => {
     };
     const supportEmail = getSupportEmail();
     const safeSupportEmail = escapeHtml(supportEmail);
+
+    const bodyHtml = `
+        <h1 class="email-title" style="margin: 0 0 10px; font-family: ${FONT_STACK}; font-size: 26px; font-weight: 600; line-height: 32px; letter-spacing: -0.025em; color: #1d1d1f;">
+            Updates needed for your listing.
+        </h1>
+        <p style="margin: 0 0 24px; font-family: ${FONT_STACK}; font-size: 15px; line-height: 23px; color: #6e6e73;">
+            Hi <strong style="font-weight: 600; color: #1d1d1f;">${safe.hostName}</strong>, your property <strong style="font-weight: 600; color: #1d1d1f;">${safe.title}</strong> could not be approved (or has been unlisted) after review. Please see the feedback below.
+        </p>
+
+        <!-- Review Feedback -->
+        <div style="margin-bottom: 18px;">
+            ${renderCallout({
+                title: "Review Feedback",
+                tone: "red",
+                bodyHtml: `<span style="color: #1d1d1f;">${safe.rejectionReason}</span>`,
+            })}
+        </div>
+
+        <div style="margin-bottom: 28px;">
+            ${renderDetailCard({
+                sectionTitle: "Listing Details",
+                rows: [
+                    { label: "Property", value: safe.title },
+                    { label: "Location", value: `${safe.city}, ${safe.state}` },
+                    {
+                        label: "Status",
+                        value: "Not Approved",
+                        valueColor: "#c9342b",
+                        valueWeight: "600",
+                    },
+                ],
+            })}
+        </div>
+
+        <div style="text-align: center;">
+            ${renderButton(safe.editUrl, "Edit & Update Listing", "dark")}
+        </div>
+    `;
+
     return await sendEmail({
         to: toEmail,
         replyTo: supportEmail,
         subject: `Listing Update: ${sanitizeHeaderText(property.title)} was not approved`,
-        html: `
-        <!DOCTYPE html>
-        <html>
-        <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        </head>
-        <body style="margin: 0; padding: 0; background-color: #f7f9fa; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-            <table width="100%" border="0" cellspacing="0" cellpadding="0" style="padding: 40px 15px;">
-                <tr>
-                    <td align="center">
-                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: 560px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #eef0f2;">
-
-                            <!-- Header / Logo -->
-                            <tr>
-                                <td style="padding: 28px 35px 20px; border-bottom: 1px solid #f0f2f5;">
-                                    <table width="100%">
-                                        <tr>
-                                            <td>
-                                                <h1 style="margin: 0; font-size: 26px; font-weight: 800; color: #111827;">Stayora<span style="color: #0071e3;">.</span></h1>
-                                            </td>
-                                            <td align="right">
-                                                <span style="background: #fee2e2; color: #dc2626; font-weight: 700; font-size: 12px; padding: 5px 12px; border-radius: 20px; text-transform: uppercase;">Rejected</span>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Hero message -->
-                            <tr>
-                                <td style="padding: 30px 35px 15px;">
-                                    <h2 style="margin: 0 0 8px; font-size: 22px; font-weight: 700; color: #1f2937;">Listing Review Update</h2>
-                                    <p style="margin: 0; font-size: 15px; color: #6b7280; line-height: 22px;">
-                                        Hi <strong>${safe.hostName}</strong>, your property <strong>${safe.title}</strong> could not be approved (or has been unlisted) after review. Please see the reason below:
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Rejection Reason Box -->
-                            <tr>
-                                <td style="padding: 0 35px 15px;">
-                                    <div style="background-color: #fff1f2; border-left: 4px solid #dc2626; padding: 14px 16px; border-radius: 6px;">
-                                        <p style="margin: 0; font-size: 14px; line-height: 22px; color: #991b1b;">
-                                            <strong>Reason:</strong> ${safe.rejectionReason}
-                                        </p>
-                                    </div>
-                                </td>
-                            </tr>
-
-                            <!-- Property Details Card -->
-                            <tr>
-                                <td style="padding: 10px 35px 25px;">
-                                    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background: #f9fafb; border-radius: 10px; border: 1px solid #e5e7eb; overflow: hidden;">
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Property</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.title}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; color: #6b7280;">Location</td>
-                                            <td style="padding: 14px 18px; border-bottom: 1px solid #e5e7eb; font-size: 14px; font-weight: 600; color: #111827;" align="right">${safe.city}, ${safe.state}</td>
-                                        </tr>
-                                        <tr>
-                                            <td style="padding: 14px 18px; font-size: 14px; color: #6b7280;">Status</td>
-                                            <td style="padding: 14px 18px; font-size: 14px; font-weight: 700; color: #dc2626;" align="right">Rejected</td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-
-                            <!-- Action Link -->
-                            <tr>
-                                <td align="center" style="padding: 0 35px 25px;">
-                                    <a href="${safe.editUrl}" style="display: inline-block; background-color: #1d1d1f; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; padding: 12px 26px; border-radius: 999px;">
-                                        Edit &amp; Update Listing
-                                    </a>
-                                </td>
-                            </tr>
-
-                            <!-- Contact Support Note -->
-                            <tr>
-                                <td style="padding: 0 35px 30px;">
-                                    <p style="margin: 0; font-size: 13px; color: #9ca3af; text-align: center;">
-                                        Need help resolving this or have questions? Please do not reply to this email. Reach out to our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.
-                                    </p>
-                                </td>
-                            </tr>
-
-                            <!-- Footer -->
-                            <tr>
-                                <td style="background-color: #fafbfc; padding: 20px; text-align: center; border-top: 1px solid #f0f2f5;">
-                                    <p style="margin: 0; font-size: 12px; color: #9ca3af;">
-                                        © ${new Date().getFullYear()} Stayora Inc. All rights reserved.
-                                    </p>
-                                </td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
-        </body>
-        </html>
-        `,
+        html: renderEmailLayout({
+            title: "Listing Review Update",
+            preheader: `Action required: review feedback for your listing ${property.title}.`,
+            maxWidth: 580,
+            headerAlign: "left",
+            badgeHtml: renderBadge("Not Approved", "red"),
+            bodyHtml,
+            footerNoteHtml: `Need help resolving this or have questions? Please do not reply to this email. Contact our team at <a href="mailto:${safeSupportEmail}" style="color: #0071e3; text-decoration: none;">${safeSupportEmail}</a>.`,
+        }),
     });
 };
-
-
-
