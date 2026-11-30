@@ -3,6 +3,18 @@
 
 import crypto from "crypto";
 
+// Canonical public host from APP_URL (e.g. "bookstayora.in" from "https://bookstayora.in").
+// Needed behind multi-hop proxies like Cloudflare Worker -> Azure Container Apps Envoy,
+// where Envoy overwrites X-Forwarded-Host with its internal *.azurecontainerapps.io host.
+let configuredAppHost = "";
+if (process.env.APP_URL) {
+    try {
+        configuredAppHost = new URL(process.env.APP_URL.trim()).host.toLowerCase();
+    } catch (err) {
+        configuredAppHost = "";
+    }
+}
+
 // Helper 1: Compare two strings safely (prevents timing attacks)
 function isTokenMatching(tokenFromForm, tokenInSession) {
     if (typeof tokenFromForm !== "string" || typeof tokenInSession !== "string") {
@@ -29,6 +41,10 @@ function isSameWebsiteRequest(req) {
     }
 
     const allowedHosts = new Set([rawHost.toLowerCase()]);
+
+    if (configuredAppHost) {
+        allowedHosts.add(configuredAppHost);
+    }
 
     // When deployed behind a trusted reverse proxy (Render/Railway/Nginx/Cloudflare),
     // also match X-Forwarded-Host so legitimate users are never blocked with wrong-origin.
