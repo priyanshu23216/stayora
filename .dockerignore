@@ -7,8 +7,9 @@ npm-debug.log*
 .env.*
 !.env.example
 
-# Git history & docs (not needed to run the server)
+# Git history, CI workflows & docs (not needed to run the server)
 .git
+.github
 .gitignore
 README.md
 
