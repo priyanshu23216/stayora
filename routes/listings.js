@@ -227,6 +227,16 @@ lists.post("/update/host", isLoggedIn, async (req, res, next) => {
     }
 });
 
+function buildPropertyMeta(property) {
+    const price = Number(property.price_per_night || 0).toLocaleString("en-IN");
+    const shortDesc = String(property.description || "").trim().slice(0, 140);
+    return {
+        ogTitle: `${property.title}, ${property.city} - Stayora`,
+        ogDescription: `Stay at ${property.title} in ${property.city}, ${property.state} from ₹${price}/night. ${shortDesc}`.trim(),
+        ogImage: property.image || undefined,
+    };
+}
+
 // 4. GET /listings/:id -> Show full details of a single approved property (kept last after static routes)
 lists.get("/:id", async (req, res, next) => {
     try {
@@ -252,6 +262,7 @@ lists.get("/:id", async (req, res, next) => {
             const parsedData = JSON.parse(cachedData);
             return res.render("listings/show", {
                 title: parsedData.property.title,
+                ...buildPropertyMeta(parsedData.property),
                 property: parsedData.property,
                 host: parsedData.host,
                 propertyImages: parsedData.propertyImages,
@@ -379,6 +390,7 @@ lists.get("/:id", async (req, res, next) => {
 
         return res.render("listings/show", {
             title: property.title,
+            ...buildPropertyMeta(property),
             property: property,
             host: host,
             propertyImages: propertyImages,

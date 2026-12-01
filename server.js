@@ -60,8 +60,24 @@ app.use(
 // Step 4: Serve static files (CSS, JS, images) before sessions run
 app.use(express.static(path.join(__dirname, "public")));
 
-// Lightweight health check endpoint for Azure / Docker probes (skips sessions & rate limiter)
+// Lightweight health check & crawler rules (skips sessions & rate limiter)
+const CANONICAL_SITE_URL = (process.env.APP_URL || "https://bookstayora.in").trim().replace(/\/+$/, "");
 app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
+app.get("/robots.txt", (req, res) => {
+    res.type("text/plain").send(
+        [
+            "User-agent: *",
+            "Allow: /",
+            "Disallow: /admin",
+            "Disallow: /host",
+            "Disallow: /guest",
+            "Disallow: /bookings",
+            "Disallow: /authenticate",
+            `Sitemap: ${CANONICAL_SITE_URL}/sitemap.xml`,
+            "",
+        ].join("\n")
+    );
+});
 
 // Ignore browser background probes so they never hit session or route handlers
 app.get("/favicon.ico", (req, res) => res.status(204).end());
@@ -74,6 +90,8 @@ app.use((req, res, next) => {
     res.locals.error = [];
     res.locals.jarvis = [];
     res.locals.csrfToken = "";
+    res.locals.siteUrl = CANONICAL_SITE_URL;
+    res.locals.canonicalPath = req.path || "/";
     next();
 });
 

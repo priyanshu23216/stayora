@@ -47,7 +47,7 @@ export async function getListingsCacheVersion() {
 export async function invalidateListingsListCache() {
     try {
         await redis.incr(LISTINGS_VERSION_KEY);
-        await redis.del("categories:all", "destinations:popular");
+        await redis.del("categories:all", "destinations:popular", "sitemap:xml");
     } catch (err) {
         console.error("Cache invalidation error:", err.message);
     }

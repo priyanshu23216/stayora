@@ -173,6 +173,81 @@ pageRouter.get("/terms", (req, res) => {
     return res.render("pages/terms", { title: "Terms & Conditions" });
 });
 
+// Dynamic XML Sitemap for Google Search Console (10-minute Redis cache with MySQL fallback)
+function escapeXml(str) {
+    return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&apos;");
+}
+
+pageRouter.get("/sitemap.xml", async (req, res, next) => {
+    try {
+        const baseUrl = (process.env.APP_URL || "https://bookstayora.in").trim().replace(/\/+$/, "");
+        const cacheKey = "sitemap:xml";
+
+        let cachedXml = null;
+        try {
+            cachedXml = await redis.get(cacheKey);
+        } catch (cacheErr) {
+            console.error("Sitemap cache read error:", cacheErr.message);
+        }
+
+        if (cachedXml) {
+            res.type("application/xml");
+            return res.send(cachedXml);
+        }
+
+        const staticPaths = [
+            { path: "/", priority: "1.0", changefreq: "daily" },
+            { path: "/listings", priority: "0.9", changefreq: "daily" },
+            { path: "/destinations", priority: "0.8", changefreq: "weekly" },
+            { path: "/categories", priority: "0.8", changefreq: "weekly" },
+            { path: "/about", priority: "0.5", changefreq: "monthly" },
+            { path: "/contact", priority: "0.5", changefreq: "monthly" },
+            { path: "/help", priority: "0.5", changefreq: "monthly" },
+            { path: "/privacy", priority: "0.3", changefreq: "yearly" },
+            { path: "/terms", priority: "0.3", changefreq: "yearly" },
+        ];
+
+        const [rows] = await db.execute(
+            `SELECT ID, updated_at
+             FROM properties
+             WHERE verification_status = 'approved'
+             ORDER BY updated_at DESC
+             LIMIT 1000`
+        );
+
+        const urls = staticPaths.map(
+            (u) =>
+                `  <url>\n    <loc>${escapeXml(baseUrl + u.path)}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+        );
+
+        for (const row of rows) {
+            const lastmod = row.updated_at ? String(row.updated_at).slice(0, 10) : "";
+            const lastmodTag = lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : "";
+            urls.push(
+                `  <url>\n    <loc>${escapeXml(`${baseUrl}/listings/${row.ID}`)}</loc>${lastmodTag}\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`
+            );
+        }
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+
+        try {
+            await redis.set(cacheKey, xml, "EX", 600);
+        } catch (cacheErr) {
+            console.error("Sitemap cache write error:", cacheErr.message);
+        }
+
+        res.type("application/xml");
+        return res.send(xml);
+    } catch (err) {
+        return next(err);
+    }
+});
+
 // Error-handling middleware for pages routes
 pageRouter.use((err, req, res, next) => {
     console.error("Pages route error:", err);
