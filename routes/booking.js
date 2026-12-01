@@ -314,7 +314,7 @@ bookingRouter.post("/new/:roomId", bookingRateLimiter, async (req, res, next) =>
         const totalAmount = Number((nights * Number(room.PRICE_PER_NIGHT) * roomsCount).toFixed(2));
         const bookingId = uuidv4();
         const policySnapshot =
-            room.cancellation_policy || "Flexible — Free cancellation up to 24 hours before check-in";
+            room.cancellation_policy || "Flexible - Free cancellation up to 24 hours before check-in";
 
         await connection.execute(
             `INSERT INTO bookings (ID, USER_ID, ROOM_ID, CHECK_IN_DATE, CHECK_OUT_DATE, GUESTS, rooms_count, TOTAL_AMOUNT, STATUS, cancellation_policy)

@@ -77,9 +77,9 @@ export const emailValidator = z.object({
 
 // Strict allowed cancellation policies (prevents misleading free-text policies)
 export const ALLOWED_CANCELLATION_POLICIES = [
-    "Flexible — Free cancellation up to 24 hours before check-in",
-    "Moderate — 100% refund up to 5 days, 60% up to 3 days, 50% up to 48 hours before check-in",
-    "Strict — 50% refund up to 7 days before check-in",
+    "Flexible - Free cancellation up to 24 hours before check-in",
+    "Moderate - 100% refund up to 5 days, 60% up to 3 days, 50% up to 48 hours before check-in",
+    "Strict - 50% refund up to 7 days before check-in",
 ];
 
 // New property listing form validation
