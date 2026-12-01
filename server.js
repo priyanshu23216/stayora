@@ -57,6 +57,12 @@ app.use(
     })
 );
 
+// Allow social link preview crawlers & cross-origin preview cards to render the public OG banner
+app.use("/images/og-cover.png", (req, res, next) => {
+    res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
+    next();
+});
+
 // Step 4: Serve static files (CSS, JS, images) before sessions run
 app.use(express.static(path.join(__dirname, "public")));
 
