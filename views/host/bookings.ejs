@@ -193,4 +193,4 @@
     <% } %>
 </section>
 
-<script src="/js/hostBookings.js" defer></script>
+<script src="/js/hostBookings.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

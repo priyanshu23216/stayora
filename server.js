@@ -1,5 +1,7 @@
 import "dotenv/config";
 import express from "express";
+import fs from "fs";
+import crypto from "crypto";
 import path from "path";
 import { fileURLToPath } from "url";
 import methodOverride from "method-override";
@@ -68,6 +70,24 @@ app.use(express.static(path.join(__dirname, "public")));
 
 // Lightweight health check & crawler rules (skips sessions & rate limiter)
 const CANONICAL_SITE_URL = (process.env.APP_URL || "https://bookstayora.in").trim().replace(/\/+$/, "");
+
+function computeAssetVersion() {
+    const hash = crypto.createHash("sha256");
+    for (const dir of ["css", "js"]) {
+        const fullDir = path.join(__dirname, "public", dir);
+        if (!fs.existsSync(fullDir)) continue;
+        const files = fs.readdirSync(fullDir).sort();
+        for (const file of files) {
+            const fullPath = path.join(fullDir, file);
+            if (!fs.statSync(fullPath).isFile()) continue;
+            hash.update(`${dir}/${file}:`);
+            hash.update(fs.readFileSync(fullPath));
+        }
+    }
+    return hash.digest("hex").slice(0, 10);
+}
+const ASSET_VERSION = computeAssetVersion();
+app.locals.assetVersion = ASSET_VERSION;
 app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
 app.get("/robots.txt", (req, res) => {
     res.type("text/plain").send(

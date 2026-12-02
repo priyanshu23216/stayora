@@ -14,6 +14,7 @@
         const _rawImg = (typeof ogImage !== "undefined" && ogImage) ? ogImage : `${_siteUrl}/images/og-cover.png`;
         const _pageImg = /^https?:\/\//i.test(_rawImg) ? _rawImg : `${_siteUrl}${_rawImg.startsWith("/") ? "" : "/"}${_rawImg}`;
         const _pageUrl = `${_siteUrl}${(typeof canonicalPath !== "undefined" && canonicalPath) ? canonicalPath : "/"}`;
+        const _v = (typeof assetVersion !== "undefined" && assetVersion) ? `?v=${assetVersion}` : "";
     %>
     <title><%= _pageTitle %></title>
     <meta name="description" content="<%= _pageDesc %>">
@@ -39,20 +40,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/navbar.css">
-    <link rel="stylesheet" href="/css/home.css">
-    <link rel="stylesheet" href="/css/listings.css">
-    <link rel="stylesheet" href="/css/show.css">
-    <link rel="stylesheet" href="/css/pages.css">
-    <link rel="stylesheet" href="/css/booking.css">
-    <link rel="stylesheet" href="/css/host.css">
-    <link rel="stylesheet" href="/css/admin.css">
-    <link rel="stylesheet" href="/css/guest.css">
-    <link rel="stylesheet" href="/css/auth.css">
-    <link rel="stylesheet" href="/css/footer.css">
-    <link rel="stylesheet" href="/css/apple-system.css">
-    <link rel="stylesheet" href="/css/loading.css">
-    <script src="/js/stayoraIntro.js"></script>
+    <link rel="stylesheet" href="/css/navbar.css<%= _v %>">
+    <link rel="stylesheet" href="/css/home.css<%= _v %>">
+    <link rel="stylesheet" href="/css/listings.css<%= _v %>">
+    <link rel="stylesheet" href="/css/show.css<%= _v %>">
+    <link rel="stylesheet" href="/css/pages.css<%= _v %>">
+    <link rel="stylesheet" href="/css/booking.css<%= _v %>">
+    <link rel="stylesheet" href="/css/host.css<%= _v %>">
+    <link rel="stylesheet" href="/css/admin.css<%= _v %>">
+    <link rel="stylesheet" href="/css/guest.css<%= _v %>">
+    <link rel="stylesheet" href="/css/auth.css<%= _v %>">
+    <link rel="stylesheet" href="/css/footer.css<%= _v %>">
+    <link rel="stylesheet" href="/css/apple-system.css<%= _v %>">
+    <link rel="stylesheet" href="/css/loading.css<%= _v %>">
+    <script src="/js/stayoraIntro.js<%= _v %>"></script>
 </head>
 <body>
     <div id="stayoraIntro" class="stayora-intro" aria-hidden="true">
@@ -134,7 +135,7 @@
         <%- body %>
 
     <%- include('../partials/footer.ejs') %>
-    <script src="/js/navbar.js" defer></script>
-    <script src="/js/stayoraMotion.js" defer></script>
+    <script src="/js/navbar.js<%= _v %>" defer></script>
+    <script src="/js/stayoraMotion.js<%= _v %>" defer></script>
 </body>
 </html>
