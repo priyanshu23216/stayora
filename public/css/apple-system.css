@@ -229,11 +229,12 @@ body:has(.destinations-page) {
 .guest-kpi-value,
 .admin-kpi-value {
     font-family: var(--us-font-ui) !important;
-    font-size: 28px !important;
+    font-size: clamp(20px, 5vw, 28px) !important;
     font-weight: 500 !important;
-    line-height: 1.1 !important;
+    line-height: 1.15 !important;
     letter-spacing: -0.02em !important;
     color: var(--us-text-primary) !important;
+    word-break: break-word;
 }
 
 .guest-ref {
@@ -376,6 +377,7 @@ a.admin-kpi-card:hover,
 
 /* Apple Dark Frosted Dropdown Menu for Listings Filter Bar */
 .apple-select-menu {
+    max-width: calc(100vw - 32px) !important;
     background: linear-gradient(
         180deg,
         rgba(38, 38, 44, 0.92) 0%,
@@ -454,7 +456,7 @@ a.admin-kpi-card:hover,
     box-shadow: 0 4px 14px -4px rgba(27, 77, 126, 0.16) !important;
 }
 
-/* Inputs, date pickers, selects, textareas */
+/* Inputs, date pickers, selects, textareas (16px base prevents iOS Safari tap-zoom) */
 .booking-field input,
 .booking-field select,
 .host-filter-select,
@@ -467,10 +469,22 @@ a.admin-kpi-card:hover,
     border-radius: var(--us-radius-control) !important;
     color: var(--us-text-primary) !important;
     font-family: var(--us-font-ui) !important;
-    font-size: 14px !important;
+    font-size: 16px !important;
     letter-spacing: 0 !important;
     box-shadow: none !important;
     transition: border-color 160ms var(--us-ease), background-color 160ms var(--us-ease) !important;
+}
+
+@media (min-width: 768px) {
+    .booking-field input,
+    .booking-field select,
+    .host-filter-select,
+    .review-comment-textarea,
+    .host-form input,
+    .host-form select,
+    .host-form textarea {
+        font-size: 14px !important;
+    }
 }
 
 .booking-field input:focus,
@@ -668,6 +682,14 @@ a.admin-kpi-card:hover,
     border-radius: 10px !important;
     padding: 4px !important;
     box-shadow: none !important;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.guest-tabs::-webkit-scrollbar,
+.admin-tabs::-webkit-scrollbar {
+    display: none;
 }
 
 .guest-tab,
@@ -1402,56 +1424,98 @@ a.admin-kpi-card:hover,
     );
 }
 
-.listings-section .filter-btn:hover::after,
-.listings-section .filter-reset:hover::after,
-.listings-section .listing-explore-pill:hover::after,
-.listings-section .wishlist-card-btn:hover::after,
-.listings-section .view-more-btn:hover::after,
-.listings-section .recent-stays-clear:hover::after,
-.listings-section .listings-map-back-btn:hover::after,
-.listings-section .listings-map-browse-link:hover::after,
-.listings-section .listings-map-preview-cta:hover::after,
-.listings-section ~ .pagination .pagination-btn:hover::after {
-    opacity: 1;
-}
+@media (hover: hover) and (pointer: fine) {
+    .listings-section .filter-btn:hover::after,
+    .listings-section .filter-reset:hover::after,
+    .listings-section .listing-explore-pill:hover::after,
+    .listings-section .wishlist-card-btn:hover::after,
+    .listings-section .view-more-btn:hover::after,
+    .listings-section .recent-stays-clear:hover::after,
+    .listings-section .listings-map-back-btn:hover::after,
+    .listings-section .listings-map-browse-link:hover::after,
+    .listings-section .listings-map-preview-cta:hover::after,
+    .listings-section ~ .pagination .pagination-btn:hover::after {
+        opacity: 1;
+    }
 
-.listings-section .filter-btn:hover,
-.listings-section .view-more-btn:hover,
-.listings-section .recent-stays-clear:hover,
-.listings-section .listings-map-browse-link:hover,
-.listings-section .listings-map-preview-cta:hover {
-    transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.03) !important;
-}
+    .listings-section .filter-btn:hover,
+    .listings-section .view-more-btn:hover,
+    .listings-section .recent-stays-clear:hover,
+    .listings-section .listings-map-browse-link:hover,
+    .listings-section .listings-map-preview-cta:hover {
+        transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.03) !important;
+    }
 
-.listings-section .filter-btn:hover,
-.listings-section .view-more-btn:hover,
-.listings-section .listings-map-browse-link:hover,
-.listings-section .listings-map-preview-cta:hover {
-    box-shadow: 0 8px 20px -6px rgba(27, 77, 126, 0.42) !important;
-}
+    .listings-section .filter-btn:hover,
+    .listings-section .view-more-btn:hover,
+    .listings-section .listings-map-browse-link:hover,
+    .listings-section .listings-map-preview-cta:hover {
+        box-shadow: 0 8px 20px -6px rgba(27, 77, 126, 0.42) !important;
+    }
 
-.listings-section .filter-reset:hover,
-.listings-section .listing-explore-pill:hover,
-.listings-section .listings-map-back-btn:hover,
-.listings-section ~ .pagination .pagination-btn:hover {
-    transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.02) !important;
-    box-shadow: 0 6px 16px -6px rgba(31, 27, 22, 0.16) !important;
-}
+    .listings-section .filter-reset:hover,
+    .listings-section .listing-explore-pill:hover,
+    .listings-section .listings-map-back-btn:hover,
+    .listings-section ~ .pagination .pagination-btn:hover {
+        transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.02) !important;
+        box-shadow: 0 6px 16px -6px rgba(31, 27, 22, 0.16) !important;
+    }
 
-.listings-section .wishlist-card-btn:hover,
-.listings-section .listings-map-preview-heart:hover {
-    transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 1px), 0) scale(1.09) !important;
-    box-shadow: 0 6px 16px -4px rgba(31, 27, 22, 0.18) !important;
-}
+    .listings-section .wishlist-card-btn:hover,
+    .listings-section .listings-map-preview-heart:hover {
+        transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 1px), 0) scale(1.09) !important;
+        box-shadow: 0 6px 16px -4px rgba(31, 27, 22, 0.18) !important;
+    }
 
-.listings-section .wishlist-card-btn:hover svg,
-.listings-section .listings-map-preview-heart:hover svg {
-    transform: scale(1.12);
-    transition: transform 220ms cubic-bezier(0.22, 1.32, 0.36, 1);
-}
+    .listings-section .wishlist-card-btn:hover svg,
+    .listings-section .listings-map-preview-heart:hover svg {
+        transform: scale(1.12);
+        transition: transform 220ms cubic-bezier(0.22, 1.32, 0.36, 1);
+    }
 
-.listings-section .listings-view-btn:hover {
-    transform: translate3d(var(--btn-tx), var(--btn-ty), 0) scale(1.03) !important;
+    .listings-section .listings-view-btn:hover {
+        transform: translate3d(var(--btn-tx), var(--btn-ty), 0) scale(1.03) !important;
+    }
+
+    .listings-section .filter-group .apple-select-trigger:hover {
+        background-color: transparent !important;
+        transform: translateY(-1px);
+    }
+
+    .listings-section .filter-group .apple-select-trigger:hover .filter-icon {
+        color: var(--us-accent) !important;
+        transform: scale(1.08);
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+
+    .listings-section .listing-card:hover {
+        transform: translate3d(0, -6px, 0) !important;
+        border-color: rgba(27, 77, 126, 0.28) !important;
+        box-shadow:
+            0 18px 38px -14px rgba(31, 27, 22, 0.16),
+            0 4px 12px -4px rgba(27, 77, 126, 0.1) !important;
+    }
+
+    .listings-section .listing-card:hover::after {
+        opacity: 1;
+    }
+
+    .listings-section .listing-card:hover .listing-img {
+        transform: scale(1.06) !important;
+    }
+
+    .listings-section .listing-card:hover .listing-title-link {
+        color: var(--us-accent) !important;
+    }
+
+    .listings-section .listing-card:hover .listing-explore-pill {
+        background: var(--us-accent) !important;
+        border-color: var(--us-accent) !important;
+        color: #ffffff !important;
+        transform: translate3d(2px, 0, 0) !important;
+    }
 }
 
 .listings-section .filter-group .apple-select-trigger {
@@ -1460,25 +1524,13 @@ a.admin-kpi-card:hover,
         transform 240ms cubic-bezier(0.22, 1.24, 0.36, 1) !important;
 }
 
-.listings-section .filter-group .apple-select-trigger:hover {
-    background-color: transparent !important;
-    transform: translateY(-1px);
-}
-
-.listings-section .filter-group .apple-select-trigger:hover .filter-icon {
-    color: var(--us-accent) !important;
-    transform: scale(1.08);
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-}
-
 .listings-section .filter-btn:active,
 .listings-section .filter-reset:active,
 .listings-section .listings-view-btn:active,
 .listings-section .listing-explore-pill:active,
 .listings-section .wishlist-card-btn:active,
 .listings-section .view-more-btn:active,
+.listings-section .recent-stays-clear:active,
 .listings-section .listings-map-back-btn:active,
 .listings-section .listings-map-browse-link:active,
 .listings-section .listings-map-preview-cta:active,
@@ -1487,7 +1539,7 @@ a.admin-kpi-card:hover,
     transition-duration: 100ms !important;
 }
 
-/* Hotel / Stay Listing Card Hover & Cursor-Tracking Animation on /listings */
+/* Hotel / Stay Listing Card Base & Press States on /listings */
 .listings-section .listing-card {
     position: relative;
     overflow: hidden;
@@ -1517,20 +1569,8 @@ a.admin-kpi-card:hover,
     transition: opacity 240ms var(--us-ease);
 }
 
-.listings-section .listing-card:hover {
-    transform: translate3d(0, -6px, 0) !important;
-    border-color: rgba(27, 77, 126, 0.28) !important;
-    box-shadow:
-        0 18px 38px -14px rgba(31, 27, 22, 0.16),
-        0 4px 12px -4px rgba(27, 77, 126, 0.1) !important;
-}
-
-.listings-section .listing-card:hover::after {
-    opacity: 1;
-}
-
 .listings-section .listing-card:active {
-    transform: translate3d(0, -2px, 0) scale(0.992) !important;
+    transform: translate3d(0, -1px, 0) scale(0.992) !important;
     transition-duration: 120ms !important;
 }
 
@@ -1541,21 +1581,6 @@ a.admin-kpi-card:hover,
 .listings-section .listing-card .listing-img {
     transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
-}
-
-.listings-section .listing-card:hover .listing-img {
-    transform: scale(1.06) !important;
-}
-
-.listings-section .listing-card:hover .listing-title-link {
-    color: var(--us-accent) !important;
-}
-
-.listings-section .listing-card:hover .listing-explore-pill {
-    background: var(--us-accent) !important;
-    border-color: var(--us-accent) !important;
-    color: #ffffff !important;
-    transform: translate3d(2px, 0, 0) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
