@@ -1,4 +1,3 @@
-// 1. Resend OTP 60-second countdown
 const resendButton = document.getElementById("resend-otp-button");
 const countdownMessage = document.getElementById("resend-countdown-message");
 const countdownText = document.getElementById("resend-countdown");
@@ -18,7 +17,7 @@ if (resendButton && countdownMessage && countdownText) {
     }, 1000);
 }
 
-// 2. Apple-style 6-digit OTP boxes (typing, backspace, arrow keys & full paste)
+
 const otpForm = document.getElementById("otpVerifyForm");
 const hiddenOtpInput = document.getElementById("otp");
 const inlineError = document.getElementById("otpInlineError");
@@ -53,7 +52,7 @@ if (otpForm && hiddenOtpInput && digitBoxes.length === 6) {
         box.addEventListener("input", (event) => {
             const cleaned = event.target.value.replace(/\D/g, "");
 
-            // Handle multi-digit paste or mobile SMS autofill
+
             if (cleaned.length > 1) {
                 fillFromText(cleaned, 0);
                 return;

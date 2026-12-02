@@ -1,19 +1,28 @@
-/* ==========================================================================
-   Stayora Navbar & Design Tokens (navbar.css) — Mobile-First Original Dark
-   ========================================================================== */
-
 :root {
-    --apple-primary: #0071e3;
+    --apple-primary: #0066cc;
+    --apple-primary-focus: #0071e3;
+    --apple-primary-on-dark: #2997ff;
     --apple-secondary: #0066cc;
     --apple-tertiary: #1d1d1f;
     --apple-neutral: #ffffff;
     --apple-surface: #f5f5f7;
+    --apple-pearl: #fafafc;
+    --apple-tile-1: #272729;
+    --apple-tile-2: #2a2a2c;
+    --apple-tile-3: #252527;
+    --apple-black: #000000;
     --apple-on-surface: #1d1d1f;
+    --apple-ink-80: #333333;
+    --apple-ink-48: #7a7a7a;
+    --apple-body-muted: #cccccc;
     --apple-muted: #e5e7eb;
+    --apple-divider-soft: #f0f0f0;
+    --apple-hairline: #e0e0e0;
     --apple-border: #d2d2d7;
     --apple-error: #d70015;
-    --apple-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
-    --apple-font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --apple-font-display: "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    --apple-font-text: "SF Pro Text", system-ui, -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    --apple-product-shadow: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
     --ease-apple-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-apple-in: cubic-bezier(0.4, 0, 1, 1);
     --ease-apple-spring: cubic-bezier(0.32, 1.24, 0.52, 1);
@@ -48,8 +57,127 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 2px solid var(--apple-primary);
+    outline: 2px solid var(--apple-primary-focus);
     outline-offset: 2px;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+@keyframes stayoraPageOut {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate3d(0, -6px, 0);
+    }
+}
+
+@keyframes stayoraPageIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+::view-transition-group(*) {
+    animation-duration: 0.42s;
+    animation-timing-function: var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+::view-transition-old(root) {
+    animation: stayoraPageOut 0.2s var(--ease-apple-in, cubic-bezier(0.4, 0, 1, 1)) both;
+}
+
+::view-transition-new(root) {
+    animation: stayoraPageIn 0.34s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+@keyframes stayoraShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+@keyframes stayoraImgFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.is-img-loading {
+    opacity: 0 !important;
+    filter: blur(8px);
+    transform: scale(1.03);
+}
+
+.is-img-loaded {
+    transition:
+        opacity 0.5s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        filter 0.55s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.65s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.stayora-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 9999;
+    pointer-events: none;
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    background-color: var(--apple-primary, #0066cc);
+    transition:
+        transform 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        opacity 0.22s ease;
+}
+
+.stayora-progress-bar.is-active {
+    opacity: 1;
+}
+
+.has-sliding-thumb {
+    position: relative;
+}
+
+.has-sliding-thumb .segmented-thumb {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    border: 1px solid var(--apple-hairline, #e0e0e0);
+    pointer-events: none;
+    z-index: 0;
+    transition:
+        transform 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        width 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.has-sliding-thumb > a {
+    position: relative;
+    z-index: 1;
+}
+
+.has-sliding-thumb > a.is-active {
+    background-color: transparent !important;
+    box-shadow: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -61,6 +189,10 @@ textarea:focus-visible {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+
+    .stayora-progress-bar {
+        display: none;
+    }
 }
 
 .liquid-glass-defs {
@@ -71,23 +203,21 @@ textarea:focus-visible {
     pointer-events: none;
 }
 
-/* Full-Width Dark Apple Liquid Glass Header (Static on inner pages, Sticky ONLY on Index page) */
 .site-header {
     position: relative;
     z-index: 1000;
     width: 100%;
     padding: 0;
     overflow: visible;
+    view-transition-name: stayora-site-header;
 }
 
-/* Sticky ONLY on the Home / Index page */
 body:has(.hero) .site-header {
     position: sticky;
     top: 0;
     margin-bottom: -62px;
 }
 
-/* Dedicated Glass Backdrop Layer (kept off .site-header so popovers are never clipped or trapped) */
 .site-header::before {
     content: "";
     position: absolute;
@@ -120,7 +250,6 @@ body:has(.hero) .site-header::before {
         inset 0 -1px 2px rgba(100, 210, 255, 0.12);
 }
 
-/* Interactive cursor / drag liquid caustic glow across full-width navbar */
 .site-header::after {
     content: "";
     position: absolute;
@@ -137,7 +266,6 @@ body:has(.hero) .site-header::before {
     z-index: 1;
 }
 
-/* Inner Navbar Container */
 .navbar {
     position: relative;
     z-index: 2;
@@ -152,7 +280,6 @@ body:has(.hero) .site-header::before {
     gap: 12px;
 }
 
-/* Brand Logo */
 .nav-logo {
     display: inline-flex;
     align-items: center;
@@ -182,7 +309,6 @@ body:has(.hero) .site-header::before {
     color: var(--apple-primary);
 }
 
-/* Mobile Toggle Button */
 .nav-toggle {
     display: inline-flex;
     flex-direction: column;
@@ -205,7 +331,6 @@ body:has(.hero) .site-header::before {
     border-radius: 2px;
 }
 
-/* Search Bar (Dark Glass Inset Pill) */
 .nav-search {
     position: relative;
     order: 3;
@@ -330,7 +455,6 @@ body:has(.hero) .site-header::before {
     transform: scale(1.06);
 }
 
-/* Official Apple Spotlight Destination Popover */
 .nav-search-popover {
     position: absolute;
     top: calc(100% + 12px);
@@ -608,7 +732,6 @@ body:has(.hero) .site-header::before {
     transform: translateX(2px);
 }
 
-/* Right Menu (collapsed on mobile) */
 .nav-menu {
     position: relative;
     order: 4;
@@ -625,7 +748,6 @@ body:has(.hero) .site-header::before {
     display: flex;
 }
 
-/* Sliding Liquid Glass Water-Drop Indicator Pill inside Desktop Nav Menu */
 .nav-liquid-pill {
     position: absolute;
     top: 0;
@@ -755,7 +877,6 @@ body:has(.hero) .site-header::before {
     color: #ffffff;
 }
 
-/* Desktop (min-width: 901px) */
 @media (min-width: 901px) {
     .navbar {
         flex-wrap: nowrap;
@@ -784,10 +905,6 @@ body:has(.hero) .site-header::before {
         border-top: none;
     }
 }
-
-/* ==========================================================================
-   Modern Apple-Style Flash Notifications
-   ========================================================================== */
 
 .flash-stack {
     position: fixed;
@@ -934,7 +1051,6 @@ body:has(.hero) .site-header::before {
     transform: scale(0.88);
 }
 
-/* J.A.R.V.I.S. Hologram HUD Toast (Option 5 - Founder Exclusive) */
 .flash-toast.flash-jarvis {
     position: relative;
     overflow: hidden;

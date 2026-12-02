@@ -3,7 +3,6 @@
         <a href="/admin/dashboard" class="host-back-link">&larr; Back to Admin Dashboard</a>
     </div>
 
-    <!-- 1. Header with Property Info & Contextual Approve / Reject Actions -->
     <header class="host-header">
         <div class="host-header-text">
             <div class="host-pill-row">
@@ -47,14 +46,12 @@
         </div>
     </header>
 
-    <!-- Rejection Reason Banner (shown if currently rejected) -->
     <% if (property.verification_status === "rejected" && property.rejection_reason) { %>
         <div class="admin-rejection-banner">
             <strong>Rejection Reason:</strong> <%= property.rejection_reason %>
         </div>
     <% } %>
 
-    <!-- 2. Cover Photo & Gallery -->
     <div class="host-media-section">
         <div class="host-cover-wrap">
             <img src="<%= property.image %>" alt="<%= property.title %>" class="host-cover-img">
@@ -69,7 +66,6 @@
         <% } %>
     </div>
 
-    <!-- 3. Property Details, Summary & Host Verification Card -->
     <div class="host-detail-grid">
         <div class="host-card">
             <h2 class="host-card-title">About This Property</h2>
@@ -86,7 +82,7 @@
         </div>
 
         <div class="admin-side-stack">
-            <!-- Host Information & Verify Host Toggle -->
+
             <% if (host) { %>
                 <div class="host-card">
                     <div class="admin-host-card-top">
@@ -125,7 +121,6 @@
                 </div>
             <% } %>
 
-            <!-- Property Specs Summary -->
             <div class="host-card">
                 <h2 class="host-card-title">Property Summary</h2>
                 <div class="host-spec-list">
@@ -162,7 +157,6 @@
         </div>
     </div>
 
-    <!-- 4. Rooms Listed Under This Property -->
     <section class="host-card host-rooms-section">
         <div class="host-section-header">
             <div>
@@ -223,7 +217,6 @@
     </section>
 </section>
 
-<!-- Apple-Like Reject Reason Modal -->
 <div
     class="apple-modal-backdrop"
     id="rejectPropertyModal"

@@ -26,7 +26,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Modern Apple-style flash notification — smooth post-paint entrance, hover-pause & gentle exit
     const flashToasts = Array.from(document.querySelectorAll(".flash-toast"));
     flashToasts.forEach((toast, idx) => {
         const closeBtn = toast.querySelector(".flash-close");
@@ -52,7 +51,6 @@ document.addEventListener("DOMContentLoaded", () => {
             hideTimer = window.setTimeout(dismissToast, Math.max(delay, 300));
         };
 
-        // Wait for initial page paint to settle before gliding in (prevents frame-drop stutter on redirect)
         window.requestAnimationFrame(() => {
             window.requestAnimationFrame(() => {
                 window.setTimeout(() => {
@@ -81,7 +79,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Auto-open and scroll to targeted <details> FAQ item (e.g. /help#hosting-guide)
     const openTargetedFaq = () => {
         if (!window.location.hash) return;
         const targetId = decodeURIComponent(window.location.hash.slice(1));
@@ -97,9 +94,6 @@ document.addEventListener("DOMContentLoaded", () => {
     openTargetedFaq();
     window.addEventListener("hashchange", openTargetedFaq);
 
-    // =========================================================================
-    // Apple Liquid Glass — Interactive Cursor/Drag Caustic Glint & Sliding Pill
-    // =========================================================================
     const glassSurfaces = document.querySelectorAll(".site-header, .filter-form");
     for (const surface of glassSurfaces) {
         const updatePointer = (event) => {
@@ -131,7 +125,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Sliding Liquid Glass Water-Drop Pill inside Desktop Navbar Menu
     if (navMenu) {
         const pill = document.createElement("span");
         pill.className = "nav-liquid-pill";
@@ -158,7 +151,6 @@ document.addEventListener("DOMContentLoaded", () => {
             item.addEventListener("focus", () => movePillTo(item));
         }
 
-        // Support dragging finger/mouse across navbar items like iOS 26 Liquid Glass tab bar
         let isMenuDragging = false;
         navMenu.addEventListener("pointerdown", () => {
             isMenuDragging = true;
@@ -180,9 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // =========================================================================
-    // Apple Spotlight Destination Search Popover (Navbar)
-    // =========================================================================
     const searchForm = document.getElementById("navSearchForm");
     const searchInput = document.getElementById("navSearchInput");
     const searchPopover = document.getElementById("navSearchPopover");

@@ -1,11 +1,9 @@
 <div class="show-page">
 
-    <!-- 1. Back Navigation -->
     <div class="show-breadcrumb">
         <a href="/listings" class="back-link">&larr; Back to all stays</a>
     </div>
 
-    <!-- 2. Property Header (Title, Rating, Location, Type) -->
     <header class="show-header">
         <div class="show-title-row">
             <h1 class="show-title"><%= property.title %></h1>
@@ -29,7 +27,6 @@
         </div>
     </header>
 
-    <!-- 3. Adaptive Apple Bento Photo Gallery (Click any photo for Fullscreen Lightbox) -->
     <%
         const allGalleryPhotos = [
             { src: property.image, alt: property.title },
@@ -40,7 +37,14 @@
         ];
     %>
     <section class="show-gallery" aria-label="Property photos" data-gallery="<%= JSON.stringify(allGalleryPhotos) %>">
-        <div class="gallery-main" data-gallery-index="0" tabindex="0" role="button" aria-label="View <%= property.title %> main photo in fullscreen">
+        <div
+            class="gallery-main"
+            data-gallery-index="0"
+            tabindex="0"
+            role="button"
+            aria-label="View <%= property.title %> main photo in fullscreen"
+            style="view-transition-name: stay-photo-<%= property.ID %>;"
+        >
             <img src="<%= property.image %>" alt="<%= property.title %>" class="gallery-img">
         </div>
 
@@ -65,13 +69,10 @@
         </button>
     </section>
 
-    <!-- 4. Main Content (Left Details + Right Sticky Booking Summary) -->
     <div class="show-main-grid">
 
-        <!-- Left Column -->
         <div class="show-details-col">
 
-            <!-- Host Bar -->
             <section class="show-host-bar">
                 <div class="host-info-left">
                     <% if (host.avatar_url) { %>
@@ -96,13 +97,11 @@
                 </div>
             </section>
 
-            <!-- About This Stay -->
             <section class="show-section">
                 <h2 class="section-heading">About this place</h2>
                 <p class="show-description"><%= property.description %></p>
             </section>
 
-            <!-- Property Amenities -->
             <section class="show-section">
                 <h2 class="section-heading">What this place offers</h2>
 
@@ -120,7 +119,6 @@
                 <% } %>
             </section>
 
-            <!-- Stay Policies -->
             <section class="show-section">
                 <h2 class="section-heading">Things to know</h2>
                 <div class="policies-grid">
@@ -141,7 +139,6 @@
 
         </div>
 
-        <!-- Right Column: Sticky Summary Card -->
         <aside class="show-sidebar-col">
             <div class="booking-summary-card">
                 <div class="summary-price-row">
@@ -163,7 +160,6 @@
                     </div>
                 </div>
 
-                <!-- Availability Badge -->
                 <div class="summary-status-row">
                     <% if (property.AVAILABILITY_STATUS === 'available') { %>
                         <span class="status-badge status-available">
@@ -202,7 +198,6 @@
 
     </div>
 
-    <!-- 5. Available Rooms Section -->
     <section class="show-section rooms-section" id="rooms-section">
         <div class="section-header-row">
             <h2 class="section-heading">Choose your room</h2>
@@ -216,7 +211,6 @@
                 <% for (let room of rooms) { %>
                     <article class="room-card">
 
-                        <!-- Room Images -->
                         <div class="room-media">
                             <% if (room.images.length > 0) { %>
                                 <img src="<%= room.images[0].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img">
@@ -233,7 +227,6 @@
                             <% } %>
                         </div>
 
-                        <!-- Room Info -->
                         <div class="room-content">
                             <div class="room-top">
                                 <div>
@@ -278,7 +271,6 @@
         <% } %>
     </section>
 
-    <!-- 6. Location Section -->
     <section class="show-section">
         <h2 class="section-heading">Where you'll be</h2>
         <div class="location-card">
@@ -287,7 +279,6 @@
         </div>
     </section>
 
-    <!-- 7. Reviews & Ratings Section -->
     <section class="show-section reviews-section" id="reviews-section">
         <div class="reviews-header">
             <h2 class="section-heading reviews-big-score">
@@ -318,7 +309,6 @@
                             <div class="reviewer-meta">
                                 <h3 class="reviewer-name"><%= reviewItem.reviewer_name %></h3>
 
-                                <!-- Star Rating Display (1 to 5 stars) -->
                                 <div class="review-stars" aria-label="Rated <%= reviewItem.RATING %> out of 5">
                                     <% for (let s = 1; s <= 5; s++) { %>
                                         <% if (s <= reviewItem.RATING) { %>
@@ -339,6 +329,14 @@
         <% } %>
     </section>
 
+</div>
+
+<div class="mobile-sticky-book-bar" id="mobileStickyBookBar" aria-hidden="true">
+    <div class="mobile-sticky-price">
+        <span class="mobile-sticky-from">Starting from</span>
+        <strong>&#8377;<%= Number(property.price_per_night).toLocaleString("en-IN") %> <span>/ night</span></strong>
+    </div>
+    <a href="#rooms-section" class="mobile-sticky-cta">Choose a Room</a>
 </div>
 
 <script src="/js/showGallery.js" defer></script>

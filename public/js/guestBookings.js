@@ -91,20 +91,23 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        confirmBtn.disabled = false;
+        if (window.StayoraLoading) {
+            window.StayoraLoading.clearButtonLoading(confirmBtn);
+        } else {
+            confirmBtn.disabled = false;
+            confirmBtn.classList.remove("is-loading");
+            if (confirmBtnLabel) {
+                confirmBtnLabel.textContent = "Cancel Booking";
+            } else {
+                confirmBtn.textContent = "Cancel Booking";
+            }
+        }
         backBtn.disabled = false;
         if (closeBtn) closeBtn.disabled = false;
-        confirmBtn.classList.remove("is-loading");
-        if (confirmBtnLabel) {
-            confirmBtnLabel.textContent = "Cancel Booking";
-        } else {
-            confirmBtn.textContent = "Cancel Booking";
-        }
 
         modal.hidden = false;
         lockBodyScroll();
 
-        // Force layout reflow so the spring entrance animation plays smoothly every time
         void modal.offsetWidth;
 
         window.requestAnimationFrame(() => {
@@ -143,14 +146,12 @@ document.addEventListener("DOMContentLoaded", () => {
         closeBtn.addEventListener("click", closeModal);
     }
 
-    // Close modal when clicking outside the frosted sheet
     modal.addEventListener("click", (event) => {
         if (event.target === modal) {
             closeModal();
         }
     });
 
-    // Keyboard support: Escape to close + Tab focus trap inside modal
     document.addEventListener("keydown", (event) => {
         if (modal.hidden) {
             return;
@@ -179,12 +180,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Prevent double-clicks and show crisp Apple loading spinner while cancelling
     form.addEventListener("submit", () => {
         isSubmitting = true;
-        confirmBtn.disabled = true;
         backBtn.disabled = true;
         if (closeBtn) closeBtn.disabled = true;
+        if (window.StayoraLoading) {
+            window.StayoraLoading.setButtonLoading(confirmBtn, "Cancelling...", "sm");
+            window.StayoraLoading.showStatusPill("Cancelling booking...", "Updating reservation status");
+            return;
+        }
+        confirmBtn.disabled = true;
         confirmBtn.classList.add("is-loading");
         if (confirmBtnLabel) {
             confirmBtnLabel.textContent = "Cancelling...";
@@ -193,9 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // =========================================================================
-    // Write a Review Modal (1 final verified review per completed booking)
-    // =========================================================================
     const reviewButtons = document.querySelectorAll(".open-review-modal-btn");
     const reviewModal = document.getElementById("reviewBookingModal");
     const reviewForm = document.getElementById("reviewBookingForm");
@@ -243,8 +245,12 @@ document.addEventListener("DOMContentLoaded", () => {
         if (reviewCharCount) {
             reviewCharCount.textContent = "0 / 1000";
         }
-        reviewSubmitBtn.disabled = false;
-        reviewSubmitBtn.textContent = "Submit Review";
+        if (window.StayoraLoading) {
+            window.StayoraLoading.clearButtonLoading(reviewSubmitBtn);
+        } else {
+            reviewSubmitBtn.disabled = false;
+            reviewSubmitBtn.textContent = "Submit Review";
+        }
 
         reviewModal.hidden = false;
         document.body.classList.add("apple-modal-open");
@@ -301,14 +307,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         reviewForm.addEventListener("submit", () => {
+            if (window.StayoraLoading) {
+                window.StayoraLoading.setButtonLoading(reviewSubmitBtn, "Submitting...", "sm");
+                return;
+            }
             reviewSubmitBtn.disabled = true;
             reviewSubmitBtn.textContent = "Submitting...";
         });
     }
 
-    // =========================================================================
-    // Booking Confirmed Celebration Modal (auto-opens once right after checkout)
-    // =========================================================================
     const confirmedModal = document.getElementById("bookingConfirmedModal");
     const confirmedDoneBtn = document.getElementById("confirmedModalDoneBtn");
     const confirmedCloseBtn = document.getElementById("confirmedModalCloseBtn");
@@ -329,7 +336,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }, 230);
         }
 
-        // Open smoothly on load so the spring glide and checkmark draw play cleanly
         if (confirmedCloseTimer) {
             window.clearTimeout(confirmedCloseTimer);
         }

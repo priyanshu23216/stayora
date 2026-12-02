@@ -1,11 +1,10 @@
 <section class="otp-screen" aria-label="Email verification">
-    <!-- Minimal Apple-style Top Bar -->
+
     <header class="otp-topbar">
         <a href="/" class="otp-brand"><%- include('../partials/brand-mark.ejs') %>Stayora</a>
         <a href="/authenticate/signup" class="otp-back-link">&larr; Back to Sign up</a>
     </header>
 
-    <!-- Centered Full-Screen Verification Card -->
     <main class="otp-main">
         <div class="otp-card">
             <div class="otp-icon-badge" aria-hidden="true">
@@ -28,7 +27,6 @@
                 </div>
             <% } %>
 
-            <!-- Verify OTP Form -->
             <form class="otp-form" id="otpVerifyForm" action="/authenticate/signup/verify-otp" method="POST">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <input type="hidden" name="signupId" value="<%= signupId %>">
@@ -48,7 +46,6 @@
                 <button type="submit" class="otp-submit-btn" id="otpSubmitBtn">Continue</button>
             </form>
 
-            <!-- Resend OTP Form -->
             <form class="otp-resend-form" action="/authenticate/signup/resend-otp" method="POST">
                 <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                 <input type="hidden" name="signupId" value="<%= signupId %>">
@@ -67,5 +64,4 @@
     </main>
 </section>
 
-<!-- External JS file for 6-digit OTP input & resend countdown (CSP compliant) -->
 <script src="/js/resendOTP.js" defer></script>

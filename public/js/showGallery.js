@@ -1,4 +1,3 @@
-// Apple Photos / Quick Look Fullscreen Lightbox for Stayora Listing & Room Galleries
 document.addEventListener("DOMContentLoaded", () => {
     const showPage = document.querySelector(".show-page");
     if (!showPage) return;
@@ -6,7 +5,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const galleryEl = showPage.querySelector(".show-gallery");
     const propertyTitle = (showPage.querySelector(".show-title")?.textContent || "Property Photo").trim();
 
-    // Parse full property gallery list (includes photos beyond the 4 bento previews)
     let propertyPhotos = [];
     if (galleryEl && galleryEl.dataset.gallery) {
         try {
@@ -26,7 +24,6 @@ document.addEventListener("DOMContentLoaded", () => {
         })).filter((p) => p.src);
     }
 
-    // Build reusable Apple Lightbox DOM once
     const lightbox = document.createElement("div");
     lightbox.className = "apple-lightbox";
     lightbox.setAttribute("role", "dialog");
@@ -185,7 +182,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // Lightbox Controls
     closeBtn.addEventListener("click", closeLightbox);
 
     prevBtn.addEventListener("click", (event) => {
@@ -204,7 +200,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Keyboard navigation
     document.addEventListener("keydown", (event) => {
         if (!isOpen) return;
         if (event.key === "Escape") {
@@ -218,7 +213,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Touch swipe navigation on mobile
     stageEl.addEventListener("touchstart", (event) => {
         if (!event.touches || event.touches.length !== 1) return;
         touchStartX = event.touches[0].clientX;
@@ -234,7 +228,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }, { passive: true });
 
-    // Wire up Property Bento Gallery triggers
     if (galleryEl && propertyPhotos.length > 0) {
         const galleryTriggers = galleryEl.querySelectorAll("[data-gallery-index]");
         for (const el of galleryTriggers) {
@@ -258,7 +251,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // Wire up Room Card photos (each room opens its own clean gallery)
     const roomCards = showPage.querySelectorAll(".room-card");
     for (const card of roomCards) {
         const roomName = (card.querySelector(".room-title")?.textContent || "Room Photo").trim();
@@ -283,5 +275,42 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
         });
+    }
+
+    const stickyBar = document.getElementById("mobileStickyBookBar");
+    const roomsSection = document.getElementById("rooms-section");
+    if (stickyBar && galleryEl && "IntersectionObserver" in window) {
+        let pastGallery = false;
+        let inRooms = false;
+
+        const syncStickyBar = () => {
+            const shouldShow = pastGallery && !inRooms;
+            stickyBar.classList.toggle("is-visible", shouldShow);
+            stickyBar.setAttribute("aria-hidden", String(!shouldShow));
+        };
+
+        const galleryObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    pastGallery = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+                }
+                syncStickyBar();
+            },
+            { threshold: 0.05 }
+        );
+        galleryObserver.observe(galleryEl);
+
+        if (roomsSection) {
+            const roomsObserver = new IntersectionObserver(
+                (entries) => {
+                    for (const entry of entries) {
+                        inRooms = entry.isIntersecting;
+                    }
+                    syncStickyBar();
+                },
+                { threshold: 0.12 }
+            );
+            roomsObserver.observe(roomsSection);
+        }
     }
 });

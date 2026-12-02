@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Stayora Host Dashboard & Management (host.css) — Unified Apple Store UI
-   ========================================================================== */
-
 body:has(.host-page) {
     background-color: #f5f5f7;
 }
@@ -20,7 +16,6 @@ body:has(.host-page) {
     max-width: 860px;
 }
 
-/* 1. Breadcrumb */
 .host-breadcrumb {
     margin-bottom: 18px;
 }
@@ -45,7 +40,6 @@ body:has(.host-page) {
     color: #ffffff;
 }
 
-/* 2. Page Header & Top-Right "+ New Listing" Button */
 .host-header {
     display: flex;
     flex-wrap: wrap;
@@ -116,7 +110,6 @@ body:has(.host-page) {
     transform: scale(0.97);
 }
 
-/* 3. Empty Dashboard State */
 .host-empty {
     text-align: center;
     background-color: #ffffff;
@@ -143,7 +136,6 @@ body:has(.host-page) {
     line-height: 1.5;
 }
 
-/* 4. Host Dashboard Listing Cards */
 .host-listings-grid {
     padding: 0;
 }
@@ -224,7 +216,6 @@ body:has(.host-page) {
     color: #b91c1c;
 }
 
-/* 5. Multipart New Listing Form */
 .host-form {
     display: flex;
     flex-direction: column;
@@ -340,7 +331,6 @@ body:has(.host-page) {
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
 }
 
-/* 6. File Upload Inputs & Image Previews */
 .host-file-input {
     width: 100%;
     padding: 14px 16px;
@@ -411,7 +401,6 @@ body:has(.host-page) {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* 7. Amenities Pill Selector */
 .host-amenities-grid {
     display: flex;
     flex-wrap: wrap;
@@ -452,7 +441,6 @@ body:has(.host-page) {
     cursor: pointer;
 }
 
-/* 8. Form Footer Actions */
 .host-form-actions {
     display: flex;
     align-items: center;
@@ -506,7 +494,6 @@ body:has(.host-page) {
     box-shadow: none;
 }
 
-/* 9. Tablet & Desktop Breakpoints */
 @media (min-width: 640px) {
     .host-page {
         padding: 36px 24px 96px;
@@ -530,7 +517,6 @@ body:has(.host-page) {
     }
 }
 
-/* 10. Host Property Detail Page (show.ejs) */
 .host-pill-row {
     display: flex;
     flex-wrap: wrap;
@@ -717,7 +703,6 @@ body:has(.host-page) {
     text-transform: capitalize;
 }
 
-/* Rooms Preview Section */
 .host-rooms-section {
     margin-top: 4px;
 }
@@ -935,7 +920,6 @@ body:has(.host-page) {
     }
 }
 
-/* 11. Apple-Like Delete Confirmation Modal */
 body.apple-modal-open {
     overflow: hidden;
 }
@@ -1116,7 +1100,6 @@ body.apple-modal-open {
     border-radius: 9999px;
 }
 
-/* 12. Host Bookings Page (/host/bookings) */
 .host-kpi-revenue .guest-kpi-value {
     color: #047857;
 }
@@ -1235,10 +1218,6 @@ body.apple-modal-open {
     cursor: not-allowed;
     box-shadow: none;
 }
-
-/* ==========================================================================
-   12. Apple-Style Welcome to Stayora Hosting Onboarding Modal
-   ========================================================================== */
 
 .host-welcome-backdrop {
     background-color: rgba(15, 15, 20, 0.36);
@@ -1401,7 +1380,6 @@ body.apple-modal-open {
     font-weight: 600;
 }
 
-/* Apple Onboarding 3-Step Grouped Card */
 .host-welcome-steps {
     background-color: #f5f5f7;
     border: 1px solid rgba(0, 0, 0, 0.055);
@@ -1472,7 +1450,6 @@ body.apple-modal-open {
     color: #6e6e73;
 }
 
-/* Action Pills */
 .host-welcome-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;

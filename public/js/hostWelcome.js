@@ -36,7 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 230);
     }
 
-    // Smooth entrance on load with forced reflow so spring animation always plays
     if (closeTimerId) {
         window.clearTimeout(closeTimerId);
     }

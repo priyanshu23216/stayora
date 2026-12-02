@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Stayora Single Listing Page (show.css) — Apple Store x Editorial Luxe UI
-   ========================================================================== */
-
 html {
     scroll-behavior: smooth;
 }
@@ -21,10 +17,6 @@ body:has(.show-page) {
     color: var(--apple-on-surface);
     -webkit-font-smoothing: antialiased;
 }
-
-/* ==========================================================================
-   1. Back Navigation Pill
-   ========================================================================== */
 
 .show-breadcrumb {
     margin-bottom: 20px;
@@ -64,12 +56,29 @@ body:has(.show-page) {
     transition-duration: 0.12s;
 }
 
-/* ==========================================================================
-   2. Editorial Property Header
-   ========================================================================== */
+@keyframes showPageRise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes liveStatusPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+    50% {
+        box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.06);
+    }
+}
 
 .show-header {
     margin-bottom: 24px;
+    animation: showPageRise 0.52s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
 }
 
 .show-title-row {
@@ -139,7 +148,6 @@ body:has(.show-page) {
     letter-spacing: -0.01em;
 }
 
-/* Star Colors */
 .star-filled {
     color: #f5a623;
     font-size: 15px;
@@ -151,10 +159,6 @@ body:has(.show-page) {
     font-size: 15px;
     line-height: 1;
 }
-
-/* ==========================================================================
-   3. Adaptive Apple Bento Photo Gallery (Zero Overflow, Zero Empty Gaps)
-   ========================================================================== */
 
 .show-gallery {
     position: relative;
@@ -170,6 +174,7 @@ body:has(.show-page) {
         0 22px 52px -16px rgba(15, 23, 42, 0.1);
     overflow: hidden;
     margin-bottom: 34px;
+    animation: showPageRise 0.6s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) 0.05s backwards;
 }
 
 .gallery-main {
@@ -179,7 +184,9 @@ body:has(.show-page) {
     min-height: 0;
     min-width: 0;
     border-radius: 20px;
-    background-color: #ececef;
+    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
+    background-size: 200% 100%;
+    animation: stayoraShimmer 1.6s ease-in-out infinite;
     overflow: hidden;
     cursor: zoom-in;
 }
@@ -199,12 +206,13 @@ body:has(.show-page) {
     min-height: 0;
     min-width: 0;
     border-radius: 16px;
-    background-color: #ececef;
+    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
+    background-size: 200% 100%;
+    animation: stayoraShimmer 1.6s ease-in-out infinite;
     overflow: hidden;
     cursor: zoom-in;
 }
 
-/* Floating Apple Glass "View all photos" Pill Button */
 .gallery-view-all-btn {
     position: absolute;
     right: 22px;
@@ -253,7 +261,6 @@ body:has(.show-page) {
     transition-duration: 0.12s;
 }
 
-/* Mobile adaptive spans so 1 or 3 side photos never leave an awkward empty slot */
 .gallery-side:has(> .gallery-side-item:only-child) > .gallery-side-item:only-child {
     grid-column: 1 / -1;
     height: 186px;
@@ -264,7 +271,6 @@ body:has(.show-page) {
     height: 168px;
 }
 
-/* Absolute inset guarantees portrait/tall images NEVER push grid tracks or overflow */
 .gallery-img {
     position: absolute;
     inset: 0;
@@ -296,10 +302,6 @@ body:has(.show-page) {
     transform: scale(1.045);
 }
 
-/* ==========================================================================
-   4. Main 2-Column Content + Sticky Summary
-   ========================================================================== */
-
 .show-main-grid {
     position: relative;
     display: grid;
@@ -320,7 +322,6 @@ body:has(.show-page) {
     min-width: 0;
 }
 
-/* Pure Elevated Apple Surface Cards */
 .show-host-bar,
 .show-section {
     background-color: #ffffff;
@@ -340,7 +341,6 @@ body:has(.show-page) {
     margin-bottom: 0;
 }
 
-/* Host Bar */
 .host-info-left {
     display: flex;
     align-items: center;
@@ -411,7 +411,6 @@ body:has(.show-page) {
     color: #6e6e73;
 }
 
-/* Section Headings */
 .section-heading {
     font-family: var(--apple-font-display);
     font-size: 22px;
@@ -458,7 +457,6 @@ body:has(.show-page) {
     margin: 0;
 }
 
-/* Property Amenities Grid */
 .amenities-grid {
     list-style: none;
     padding: 0;
@@ -504,9 +502,18 @@ body:has(.show-page) {
     font-size: 11.5px;
     font-weight: 700;
     flex-shrink: 0;
+    transition:
+        transform 0.28s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        background-color 0.22s ease,
+        color 0.22s ease;
 }
 
-/* Policies Grid */
+.amenity-item:hover .amenity-check {
+    transform: scale(1.1);
+    background-color: #0071e3;
+    color: #ffffff;
+}
+
 .policies-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
@@ -540,7 +547,6 @@ body:has(.show-page) {
     text-transform: capitalize;
 }
 
-/* Right Sticky Booking Summary Card (Scoped to .show-page) */
 .show-page .booking-summary-card {
     background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
     border: 1px solid rgba(0, 113, 227, 0.14);
@@ -637,6 +643,7 @@ body:has(.show-page) {
 .status-available .status-dot {
     background-color: #10b981;
     box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    animation: liveStatusPulse 2.4s ease-in-out infinite;
 }
 
 .status-reserved {
@@ -730,10 +737,6 @@ body:has(.show-page) {
     color: #86868b;
 }
 
-/* ==========================================================================
-   5. Rooms Section
-   ========================================================================== */
-
 .rooms-list {
     display: flex;
     flex-direction: column;
@@ -777,9 +780,11 @@ body:has(.show-page) {
     object-fit: cover;
     border-radius: 18px;
     display: block;
-    background-color: #ececef;
+    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
+    background-size: 200% 100%;
+    animation: stayoraShimmer 1.6s ease-in-out infinite;
     cursor: zoom-in;
-    transition: filter 0.25s ease;
+    transition: filter 0.25s ease, transform 0.45s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .room-main-img:hover,
@@ -944,10 +949,6 @@ body:has(.show-page) {
     transform: none;
 }
 
-/* ==========================================================================
-   6. Location Card
-   ========================================================================== */
-
 .location-card {
     background-color: #f5f5f7;
     border: 1px solid rgba(0, 0, 0, 0.04);
@@ -968,10 +969,6 @@ body:has(.show-page) {
     font-size: 14px;
     color: #6e6e73;
 }
-
-/* ==========================================================================
-   7. Reviews Section
-   ========================================================================== */
 
 .reviews-big-score {
     display: inline-flex;
@@ -1068,10 +1065,6 @@ body:has(.show-page) {
     color: #424245;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (Tablet & Desktop)
-   ========================================================================== */
-
 @media (min-width: 768px) {
     .show-page {
         padding: 36px 32px 96px;
@@ -1082,14 +1075,12 @@ body:has(.show-page) {
         padding: 30px 32px;
     }
 
-    /* Fixed-height Bento Grid with strict minmax(0, 1fr) tracks (never overflows) */
     .show-gallery {
         grid-template-columns: 1.32fr 1fr;
         grid-template-rows: minmax(0, 1fr);
         height: 460px;
     }
 
-    /* 0 side photos -> full-bleed single hero showcase */
     .show-gallery:not(:has(.gallery-side)) {
         grid-template-columns: 1fr;
         height: 480px;
@@ -1100,7 +1091,6 @@ body:has(.show-page) {
         height: 100%;
     }
 
-    /* Default 4 side photos -> balanced 2x2 grid */
     .gallery-side {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -1110,7 +1100,6 @@ body:has(.show-page) {
         height: 100%;
     }
 
-    /* 1 side photo -> clean 2-column split */
     .gallery-side:has(> .gallery-side-item:only-child) {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: minmax(0, 1fr);
@@ -1120,13 +1109,11 @@ body:has(.show-page) {
         height: 100%;
     }
 
-    /* 2 side photos -> 2 crisp stacked landscape frames */
     .gallery-side:has(> .gallery-side-item:nth-child(2):last-child) {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: repeat(2, minmax(0, 1fr));
     }
 
-    /* 3 side photos -> 2 on top + 1 full-width panoramic bottom (zero blank gap!) */
     .gallery-side:has(> .gallery-side-item:nth-child(3):last-child) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: repeat(2, minmax(0, 1fr));
@@ -1153,10 +1140,6 @@ body:has(.show-page) {
         gap: 28px;
     }
 }
-
-/* ==========================================================================
-   8. Apple Photos / Quick Look Fullscreen Lightbox
-   ========================================================================== */
 
 body.lightbox-open {
     overflow: hidden;
@@ -1425,5 +1408,96 @@ body.lightbox-open {
     .apple-lb-img {
         max-height: calc(100vh - 170px);
         border-radius: 12px;
+    }
+}
+
+.mobile-sticky-book-bar {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px 12px 18px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(200%) blur(20px);
+    -webkit-backdrop-filter: saturate(200%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 18px 42px -8px rgba(15, 23, 42, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 120%, 0);
+    transition:
+        transform 0.42s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        opacity 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.mobile-sticky-book-bar.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+}
+
+.mobile-sticky-price {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.mobile-sticky-from {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #86868b;
+}
+
+.mobile-sticky-price strong {
+    font-family: var(--apple-font-display);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: #1d1d1f;
+}
+
+.mobile-sticky-price strong span {
+    font-family: var(--apple-font-text);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: #6e6e73;
+}
+
+.mobile-sticky-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border-radius: 9999px;
+    background-color: #0071e3;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 58%);
+    color: #ffffff;
+    font-family: var(--apple-font-text);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 8px 20px -4px rgba(0, 113, 227, 0.4);
+    transition: transform 0.2s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+}
+
+.mobile-sticky-cta:active {
+    transform: scale(0.96);
+}
+
+@media (min-width: 992px) {
+    .mobile-sticky-book-bar {
+        display: none;
     }
 }

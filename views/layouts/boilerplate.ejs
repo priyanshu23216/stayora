@@ -20,7 +20,6 @@
     <meta name="theme-color" content="#000000">
     <link rel="canonical" href="<%= _pageUrl %>">
 
-    <!-- OpenGraph & Social Preview Cards (WhatsApp, LinkedIn, Facebook) -->
     <meta property="og:type" content="<%= (typeof ogType !== 'undefined' && ogType) ? ogType : 'website' %>">
     <meta property="og:site_name" content="Stayora">
     <meta property="og:title" content="<%= _pageTitle %>">
@@ -31,7 +30,6 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="<%= _pageTitle %>">
 
-    <!-- Twitter / X Large Summary Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<%= _pageTitle %>">
     <meta name="twitter:description" content="<%= _pageDesc %>">
@@ -52,9 +50,18 @@
     <link rel="stylesheet" href="/css/guest.css">
     <link rel="stylesheet" href="/css/auth.css">
     <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/apple-system.css">
+    <link rel="stylesheet" href="/css/loading.css">
+    <script src="/js/stayoraIntro.js"></script>
 </head>
 <body>
-    <!-- Shared SVG Optical Refraction Filter for Apple Liquid Glass -->
+    <div id="stayoraIntro" class="stayora-intro" aria-hidden="true">
+        <div class="stayora-intro-lockup">
+            <span class="stayora-intro-brand"><%- include('../partials/brand-mark.ejs') %>Stayora</span>
+            <span class="stayora-intro-track"><span class="stayora-intro-fill"></span></span>
+        </div>
+    </div>
+
     <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
         <defs>
             <filter id="liquid-glass-lens" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -123,10 +130,11 @@
             <% } %>
         </div>
     <% } %>
-    
+
         <%- body %>
 
     <%- include('../partials/footer.ejs') %>
     <script src="/js/navbar.js" defer></script>
+    <script src="/js/stayoraMotion.js" defer></script>
 </body>
 </html>

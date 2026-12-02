@@ -35,28 +35,24 @@ document.addEventListener("DOMContentLoaded", () => {
     openBtn.addEventListener("click", openModal);
     cancelBtn.addEventListener("click", closeModal);
 
-    // Close modal when clicking outside the white dialog card
     modal.addEventListener("click", (event) => {
         if (event.target === modal) {
             closeModal();
         }
     });
 
-    // Close modal when pressing Escape key
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !modal.hidden) {
             closeModal();
         }
     });
 
-    // Update live character counter while typing the rejection reason
     if (charCount) {
         reasonInput.addEventListener("input", () => {
             charCount.textContent = `${reasonInput.value.length} / 500`;
         });
     }
 
-    // Prevent double clicks while submitting
     form.addEventListener("submit", () => {
         submitBtn.disabled = true;
         submitBtn.textContent = "Rejecting...";

@@ -1,15 +1,9 @@
-/* ==========================================================================
-   Stayora Listings Page (listings.css) — Mobile-First Apple Store Luxe UI
-   ========================================================================== */
-
-/* Soft Apple Studio Canvas on Listings Page so pure-white cards pop cleanly */
 body:has(.listings-filters) {
     background:
         radial-gradient(ellipse 75% 340px at 50% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 72%),
         #f5f5f7;
 }
 
-/* 1. Modern Apple Filter Capsule with Apple Blue Accents (Non-Sticky) */
 .listings-filters {
     position: relative;
     z-index: 50;
@@ -39,7 +33,6 @@ body:has(.listings-filters) {
         border-color 0.3s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
-/* Delicate Apple cursor-tracked specular sheen clipped cleanly to capsule radius */
 .filter-form::before {
     content: "";
     position: absolute;
@@ -238,7 +231,6 @@ body:has(.listings-filters) {
     transform: rotate(180deg);
 }
 
-/* Custom Apple macOS Frosted Glass Dropdown Menu */
 .apple-select-menu {
     position: absolute;
     top: calc(100% + 12px);
@@ -565,7 +557,6 @@ body:has(.listings-filters) {
     transition-duration: 0.12s;
 }
 
-/* Editorial Listings Header */
 .listings-hero-head {
     display: flex;
     flex-direction: column;
@@ -614,7 +605,6 @@ body:has(.listings-filters) {
     margin: 0;
 }
 
-/* 2. Listings Grid Section (Mobile-first 1 Column) */
 .listings-section {
     width: 100%;
     max-width: 1440px;
@@ -628,6 +618,22 @@ body:has(.listings-filters) {
     display: grid;
     grid-template-columns: 1fr;
     gap: 22px;
+    transition:
+        opacity 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        filter 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.listings-grid.is-grid-loading {
+    opacity: 0.45;
+    filter: blur(2px);
+    transform: scale(0.992);
+    pointer-events: none;
+}
+
+.filter-btn.is-loading {
+    opacity: 0.85;
+    pointer-events: none;
 }
 
 @keyframes appleCardFadeIn {
@@ -641,7 +647,6 @@ body:has(.listings-filters) {
     }
 }
 
-/* Individual Property Card (Shared cleanly with categories, host & admin dashboards) */
 .listing-card {
     background-color: #ffffff;
     border: 1px solid rgba(0, 0, 0, 0.045);
@@ -674,14 +679,20 @@ body:has(.listings-filters) {
         0 28px 56px -14px rgba(15, 23, 42, 0.13);
 }
 
+.listing-card:active {
+    transform: translateY(-2px) scale(0.992);
+    transition-duration: 0.14s;
+}
+
 .listing-img-box {
     display: block;
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: linear-gradient(110deg, #ececef 30%, #f5f5f7 50%, #ececef 70%);
+    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
     background-size: 200% 100%;
+    animation: stayoraShimmer 1.6s ease-in-out infinite;
 }
 
 .listing-img-box::after {
@@ -703,6 +714,7 @@ body:has(.listings-filters) {
     height: 100%;
     object-fit: cover;
     display: block;
+    animation: stayoraImgFade 0.45s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
     transition: transform 0.75s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
@@ -771,7 +783,6 @@ body:has(.listings-filters) {
     margin: 0 0 18px;
 }
 
-/* Airy Apple Card Footer (Left Price + Right Soft Pill CTA) */
 .listing-card-footer {
     margin-top: auto;
     padding-top: 15px;
@@ -857,7 +868,6 @@ body:has(.listings-filters) {
     transition-duration: 0.12s;
 }
 
-/* Shared button used on categories, host dashboard & admin dashboard */
 .view-more-btn {
     display: inline-flex;
     align-items: center;
@@ -892,7 +902,6 @@ body:has(.listings-filters) {
     transition-duration: 0.12s;
 }
 
-/* Empty State */
 .no-listings {
     text-align: center;
     padding: 72px 32px;
@@ -939,7 +948,6 @@ body:has(.listings-filters) {
     transform: translateY(-1px);
 }
 
-/* 3. Clean Minimal Apple Pagination */
 .pagination {
     width: 100%;
     max-width: 1440px;
@@ -1004,7 +1012,6 @@ body:has(.listings-filters) {
     padding: 9px 18px;
 }
 
-/* Tablet (min-width: 640px) */
 @media (min-width: 640px) {
     .listings-section {
         padding: 0 32px;
@@ -1022,7 +1029,6 @@ body:has(.listings-filters) {
     }
 }
 
-/* Medium Desktop (min-width: 768px) — Modern Apple Segmented Pill (Non-Sticky) */
 @media (min-width: 768px) {
     .listings-filters {
         margin-bottom: 40px;
@@ -1054,7 +1060,6 @@ body:has(.listings-filters) {
         transition: opacity 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
     }
 
-    /* Smoothly fade adjacent hairline dividers on hover or open like native Apple segmented pills */
     .filter-group:hover::after,
     .filter-group.is-open::after,
     .filter-group:has(+ .filter-group:hover)::after,
@@ -1062,7 +1067,6 @@ body:has(.listings-filters) {
         opacity: 0;
     }
 
-    /* Keep rightmost dropdown flush inside the filter capsule */
     .filter-group:nth-of-type(4) .apple-select-menu {
         left: auto;
         right: 0;
@@ -1122,7 +1126,6 @@ body:has(.listings-filters) {
     }
 }
 
-/* Desktop (min-width: 1024px) — 3 Columns */
 @media (min-width: 1024px) {
     .listings-section {
         margin: 44px auto 64px;
@@ -1140,7 +1143,6 @@ body:has(.listings-filters) {
     }
 }
 
-/* Wide Desktop (min-width: 1360px) — 4 Columns Full-Page Spread */
 @media (min-width: 1360px) {
     .listings-grid {
         grid-template-columns: repeat(4, 1fr);

@@ -1,4 +1,3 @@
-// Live nights, rooms, guests cap, and total price calculator + double-submit protection
 const checkInInput = document.getElementById("checkIn");
 const checkOutInput = document.getElementById("checkOut");
 const roomsCountSelect = document.getElementById("roomsCount");
@@ -10,6 +9,66 @@ const roomsCountTextEl = document.getElementById("roomsCountText");
 const subtotalTextEl = document.getElementById("subtotalText");
 const totalPriceTextEl = document.getElementById("totalPriceText");
 const bookingForm = document.getElementById("bookingForm");
+
+const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function createCurrencyRoller(element) {
+    let currentValue = 0;
+    let rafId = null;
+
+    return {
+        setText(text) {
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+            currentValue = 0;
+            element.textContent = text;
+        },
+        animateTo(targetValue) {
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+
+            if (prefersReducedMotion || currentValue === targetValue) {
+                currentValue = targetValue;
+                element.textContent = "₹" + Math.round(targetValue).toLocaleString("en-IN");
+                return;
+            }
+
+            const startValue = currentValue;
+            const delta = targetValue - startValue;
+            const durationMs = 340;
+            const startTime = performance.now();
+
+            element.classList.remove("is-price-pop");
+            void element.offsetWidth;
+            element.classList.add("is-price-pop");
+
+            const step = (now) => {
+                const elapsed = now - startTime;
+                const t = Math.min(1, elapsed / durationMs);
+                const eased = 1 - Math.pow(1 - t, 3);
+                const value = startValue + delta * eased;
+
+                element.textContent = "₹" + Math.round(value).toLocaleString("en-IN");
+
+                if (t < 1) {
+                    rafId = window.requestAnimationFrame(step);
+                } else {
+                    currentValue = targetValue;
+                    element.textContent = "₹" + Math.round(targetValue).toLocaleString("en-IN");
+                    rafId = null;
+                }
+            };
+
+            rafId = window.requestAnimationFrame(step);
+        },
+    };
+}
 
 function updateGuestOptions() {
     if (!roomsCountSelect || !guestsSelect) return;
@@ -36,6 +95,8 @@ function updateGuestOptions() {
 
 if (checkInInput && checkOutInput && priceSummary) {
     const pricePerNight = Number(priceSummary.getAttribute("data-price"));
+    const subtotalRoller = createCurrencyRoller(subtotalTextEl);
+    const totalRoller = createCurrencyRoller(totalPriceTextEl);
 
     function updatePriceSummary() {
         const checkInValue = checkInInput.value;
@@ -52,8 +113,8 @@ if (checkInInput && checkOutInput && priceSummary) {
 
         if (!checkInValue || !checkOutValue) {
             nightsCountEl.textContent = "0";
-            subtotalTextEl.textContent = "₹0";
-            totalPriceTextEl.textContent = "Select dates";
+            subtotalRoller.setText("₹0");
+            totalRoller.setText("Select dates");
             return;
         }
 
@@ -64,17 +125,17 @@ if (checkInInput && checkOutInput && priceSummary) {
 
         if (nights > 60) {
             nightsCountEl.textContent = String(nights);
-            subtotalTextEl.textContent = "-";
-            totalPriceTextEl.textContent = "Max 60 nights per booking";
+            subtotalRoller.setText("-");
+            totalRoller.setText("Max 60 nights per booking");
         } else if (nights > 0) {
             const total = nights * pricePerNight * roomsCount;
             nightsCountEl.textContent = String(nights);
-            subtotalTextEl.textContent = "₹" + total.toLocaleString("en-IN");
-            totalPriceTextEl.textContent = "₹" + total.toLocaleString("en-IN");
+            subtotalRoller.animateTo(total);
+            totalRoller.animateTo(total);
         } else {
             nightsCountEl.textContent = "0";
-            subtotalTextEl.textContent = "₹0";
-            totalPriceTextEl.textContent = "Check-out must be after check-in";
+            subtotalRoller.setText("₹0");
+            totalRoller.setText("Check-out must be after check-in");
         }
     }
 
@@ -92,15 +153,24 @@ if (checkInInput && checkOutInput && priceSummary) {
 if (bookingForm) {
     bookingForm.addEventListener("submit", () => {
         const submitBtn = bookingForm.querySelector(".booking-submit-btn");
-        if (submitBtn) {
-            submitBtn.disabled = true;
+        if (!submitBtn) return;
+
+        if (window.StayoraLoading) {
+            window.StayoraLoading.setButtonLoading(submitBtn, "Confirming...", "sm");
             submitBtn.classList.add("is-loading");
-            const labelEl = submitBtn.querySelector(".booking-btn-label");
-            if (labelEl) {
-                labelEl.textContent = "Confirming...";
-            } else {
-                submitBtn.textContent = "Confirming...";
-            }
+            window.StayoraLoading.showStatusPill("Verifying availability...", "Securing your stay", [
+                { delay: 1100, text: "Confirming booking...", sub: "Almost ready" },
+            ]);
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.classList.add("is-loading");
+        const labelEl = submitBtn.querySelector(".booking-btn-label");
+        if (labelEl) {
+            labelEl.textContent = "Confirming...";
+        } else {
+            submitBtn.textContent = "Confirming...";
         }
     });
 }

@@ -3,7 +3,6 @@
         <a href="/host/dashboard" class="host-back-link">&larr; Back to My Dashboard</a>
     </div>
 
-    <!-- 1. Page Header -->
     <header class="guest-header">
         <div>
             <span class="guest-eyebrow">Host Portal</span>
@@ -16,7 +15,6 @@
         </div>
     </header>
 
-    <!-- 2. KPI Summary Cards -->
     <div class="guest-kpi-grid">
         <a href="/host/bookings?status=all<%= propertyQuery %>" class="guest-kpi-card">
             <span class="guest-kpi-label">All Bookings</span>
@@ -39,7 +37,6 @@
         </div>
     </div>
 
-    <!-- 3. Segmented Filter Tabs + Property Filter -->
     <div class="host-filter-bar">
         <nav class="guest-tabs-wrap host-tabs-inline" aria-label="Filter guest bookings by status">
             <div class="guest-tabs">
@@ -82,7 +79,6 @@
         <% } %>
     </div>
 
-    <!-- 4. Guest Bookings List -->
     <% if (bookings.length === 0) { %>
         <div class="guest-empty">
             <h2>No guest bookings found</h2>
@@ -183,7 +179,6 @@
             <% } %>
         </div>
 
-        <!-- 5. Pagination -->
         <nav class="pagination guest-pagination" aria-label="Host bookings pagination">
             <% if (currentPage > 1) { %>
                 <a href="/host/bookings?status=<%= status %><%= propertyQuery %>&page=<%= currentPage - 1 %>" class="pagination-btn">&larr; Previous</a>

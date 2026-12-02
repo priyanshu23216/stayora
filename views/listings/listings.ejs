@@ -1,4 +1,3 @@
-<!-- 1. Editorial Header + Clean Apple Filter Bar (Non-Sticky) -->
 <section class="listings-section">
     <header class="listings-hero-head">
         <div>
@@ -81,7 +80,6 @@
     <div class="listings-filters" aria-label="Filter stays">
         <form action="/listings" method="GET" class="filter-form">
 
-            <!-- 1. Destination -->
             <div class="filter-group <%= activeCity ? 'has-active-filter' : '' %>" data-filter-select data-searchable="true">
                 <input type="hidden" name="city" value="<%= activeCity %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -132,7 +130,6 @@
                 </div>
             </div>
 
-            <!-- 2. Property Type -->
             <div class="filter-group <%= activeType !== 'All Types' ? 'has-active-filter' : '' %>" data-filter-select>
                 <input type="hidden" name="type" value="<%= activeType %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -174,7 +171,6 @@
                 </div>
             </div>
 
-            <!-- 3. Price Range -->
             <div class="filter-group <%= activePrice !== 'Any Price' ? 'has-active-filter' : '' %>" data-filter-select>
                 <input type="hidden" name="price" value="<%= activePrice %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -217,7 +213,6 @@
                 </div>
             </div>
 
-            <!-- 4. Sort By -->
             <div class="filter-group" data-filter-select>
                 <input type="hidden" name="sort" value="<%= activeSort %>">
                 <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -276,7 +271,12 @@
         <div class="listings-grid">
             <% for (let item of listings) { %>
                 <article class="listing-card">
-                    <a href="/listings/<%= item.ID %>" class="listing-img-box" aria-label="View <%= item.title %>">
+                    <a
+                        href="/listings/<%= item.ID %>"
+                        class="listing-img-box"
+                        aria-label="View <%= item.title %>"
+                        style="view-transition-name: stay-photo-<%= item.ID %>;"
+                    >
                         <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy">
                         <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
                     </a>
@@ -302,7 +302,6 @@
     <% } %>
 </section>
 
-<!-- 3. Pagination Buttons (URL-encoded query params) -->
 <%
     const buildPageUrl = (targetPage) => {
         const params = new URLSearchParams();

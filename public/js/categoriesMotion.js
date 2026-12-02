@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Stayora Categories Showcase — Scroll-Spy Dock & Progressive Motion
-   ========================================================================== */
-
 (function initCategoriesMotion() {
     const root = document.querySelector(".categories-showcase");
     if (!root) return;
@@ -35,7 +31,6 @@
         });
     };
 
-    // 1. Smooth anchor scrolling + instant active pill feedback
     dockLinks.forEach((link) => {
         link.addEventListener("click", (event) => {
             const targetId = link.getAttribute("data-cat-link");
@@ -56,7 +51,6 @@
         });
     });
 
-    // 2. Scroll-spy active category sync
     if ("IntersectionObserver" in window && sections.length > 0) {
         const spyObserver = new IntersectionObserver(
             (entries) => {
@@ -78,7 +72,6 @@
         sections.forEach((section) => spyObserver.observe(section));
     }
 
-    // 3. Elevated shadow when floating dock sticks while scrolling
     if (dock) {
         const dockWrap = dock.parentElement;
         let rafPending = false;
@@ -102,7 +95,6 @@
         updateStuckState();
     }
 
-    // 4. Progressive Apple-style section reveals (safe if reduced-motion or no IO)
     if (!prefersReducedMotion && "IntersectionObserver" in window && revealEls.length > 0) {
         root.classList.add("has-cat-motion");
 
@@ -122,7 +114,7 @@
 
         revealEls.forEach((el, index) => {
             if (index === 0) {
-                // First category section reveals immediately above the fold
+
                 el.classList.add("is-revealed");
             } else {
                 revealObserver.observe(el);

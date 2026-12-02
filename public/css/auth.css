@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Stayora Auth Pages (auth.css) — Mobile-First Apple UI
-   ========================================================================== */
-
-/* Mobile-first Base */
 .auth-page {
     min-height: calc(100vh - 130px);
     display: flex;
@@ -241,7 +236,6 @@
     text-decoration: underline;
 }
 
-/* OTP Verification */
 .auth-field input.auth-otp-input {
     text-align: center;
     font-size: 22px;
@@ -298,7 +292,6 @@
     display: none;
 }
 
-/* Tablet & Desktop (min-width: 520px) */
 @media (min-width: 520px) {
     .auth-page {
         padding: 56px 24px;
@@ -316,10 +309,6 @@
         font-size: 26px;
     }
 }
-
-/* ==========================================================================
-   Full-Screen Apple-Style OTP Verification Screen (.otp-screen)
-   ========================================================================== */
 
 body:has(.otp-screen) .site-header,
 body:has(.otp-screen) .footer {

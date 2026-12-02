@@ -1,6 +1,5 @@
 <div class="booking-page">
 
-    <!-- Back Navigation -->
     <div class="booking-breadcrumb">
         <a href="/listings/<%= room.property_id %>" class="booking-back-link">&larr; Back to property</a>
     </div>
@@ -10,13 +9,9 @@
         <h1 class="booking-title">Confirm and book</h1>
     </header>
 
-    <!-- Mobile-First Grid Form:
-         Mobile order: 1) Trip details -> 2) Price details -> 3) Confirm Booking
-         Desktop order: Left (Trip details + Confirm Booking) | Right (Sticky Price details) -->
     <form action="/bookings/new/<%= room.ID %>" method="POST" class="booking-grid" id="bookingForm">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
-        <!-- 1. Trip Details Card -->
         <section class="booking-form-card">
             <h2 class="booking-card-heading">Trip details</h2>
 
@@ -69,7 +64,6 @@
                     <span class="booking-field-hint" id="guestsHint">Maximum <%= room.CAPACITY %> guests allowed for 1 room.</span>
                 </div>
 
-                <!-- Stay Policies Box -->
                 <div class="booking-policies-box">
                     <h3 class="policies-heading">Good to know</h3>
                     <div class="policies-list">
@@ -90,7 +84,6 @@
             </div>
         </section>
 
-        <!-- 2. Price Details & Room Summary Card (Appears BEFORE Confirm Booking on mobile) -->
         <aside class="booking-summary-col">
             <div class="booking-summary-card" id="priceSummary" data-price="<%= room.PRICE_PER_NIGHT %>">
 
@@ -132,7 +125,6 @@
             </div>
         </aside>
 
-        <!-- 3. Confirm Booking Action (Always last on mobile, neatly below details on desktop) -->
         <div class="booking-confirm-box">
             <button type="submit" class="booking-submit-btn">
                 <span class="booking-btn-spinner" aria-hidden="true"></span>

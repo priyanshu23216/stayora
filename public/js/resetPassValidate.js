@@ -1,4 +1,3 @@
-// Client-side validation for reset-password form (scoped specifically to .auth-form)
 const resetForm = document.querySelector(".auth-form");
 const enteredPass = document.querySelector("#password");
 const errorPass = document.querySelector(".error-password");

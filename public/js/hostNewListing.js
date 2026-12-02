@@ -47,6 +47,36 @@ document.addEventListener("DOMContentLoaded", () => {
     if (form && submitBtn) {
         form.addEventListener("submit", () => {
             const isEdit = submitBtn.textContent.toLowerCase().includes("save");
+            if (window.StayoraLoading) {
+                const coverCount = coverInput && coverInput.files ? coverInput.files.length : 0;
+                const galleryCount = galleryInput && galleryInput.files ? galleryInput.files.length : 0;
+                const fileCount = coverCount + galleryCount;
+                window.StayoraLoading.setButtonLoading(
+                    submitBtn,
+                    isEdit ? "Saving..." : "Publishing...",
+                    "sm"
+                );
+                if (fileCount > 0) {
+                    const photoWord = fileCount === 1 ? "photo" : "photos";
+                    window.StayoraLoading.showStatusPill(
+                        `Uploading ${fileCount} ${photoWord}...`,
+                        "Optimising images for Stayora",
+                        [
+                            {
+                                delay: 1700,
+                                text: isEdit ? "Saving listing changes..." : "Publishing your stay...",
+                                sub: "Almost done",
+                            },
+                        ]
+                    );
+                } else {
+                    window.StayoraLoading.showStatusPill(
+                        isEdit ? "Saving listing changes..." : "Publishing your stay...",
+                        ""
+                    );
+                }
+                return;
+            }
             submitBtn.disabled = true;
             submitBtn.textContent = isEdit ? "Saving Changes..." : "Uploading & Publishing...";
         });

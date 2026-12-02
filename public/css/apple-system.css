@@ -1,0 +1,279 @@
+body:has(.listings-filters),
+body:has(.show-page),
+body:has(.booking-page),
+body:has(.guest-page),
+body:has(.host-page),
+body:has(.admin-page),
+body:has(.info-page),
+body:has(.categories-page),
+body:has(.destinations-page),
+body:has(.auth-page) {
+    background: var(--apple-surface, #f5f5f7);
+}
+
+.listing-card,
+.destination-card,
+.guest-kpi-card,
+.guest-booking-card,
+.admin-kpi-card,
+.admin-empty,
+.host-empty,
+.show-host-bar,
+.show-section,
+.show-page .booking-summary-card,
+.booking-form-card,
+.booking-confirm-box,
+.booking-page .booking-summary-card,
+.info-card,
+.info-card-white,
+.feature-tile,
+.contact-tile,
+.auth-card,
+.no-listings,
+.filter-form {
+    background: var(--apple-neutral, #ffffff);
+    border: 1px solid var(--apple-hairline, #e0e0e0);
+    border-radius: 18px;
+    box-shadow: none;
+}
+
+.listing-card:hover,
+.destination-card:hover,
+.guest-kpi-card:hover,
+.guest-booking-card:hover,
+a.admin-kpi-card:hover,
+.admin-listing-card:hover,
+.host-listing-card:hover,
+.feature-tile:hover,
+.contact-tile:hover,
+.room-card:hover,
+.filter-form:hover {
+    border-color: var(--apple-border, #d2d2d7);
+    box-shadow: none;
+}
+
+.filter-form::before {
+    display: none;
+}
+
+.show-gallery {
+    background-color: var(--apple-neutral, #ffffff);
+    border: 1px solid var(--apple-hairline, #e0e0e0);
+    border-radius: 18px;
+    box-shadow: var(--apple-product-shadow, 3px 5px 30px 0 rgba(0, 0, 0, 0.22));
+}
+
+.gallery-main,
+.gallery-side-item,
+.room-main-img,
+.room-thumb-img,
+.summary-room-img {
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.filter-btn,
+.summary-cta-btn,
+.room-book-btn,
+.booking-submit-btn,
+.guest-explore-btn,
+.guest-primary-btn,
+.host-new-btn,
+.admin-primary-btn,
+.auth-submit,
+.mobile-sticky-cta,
+.no-listings .view-more-btn {
+    background: var(--apple-primary, #0066cc);
+    background-image: none;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-weight: 400;
+    box-shadow: none;
+}
+
+.filter-btn:hover,
+.summary-cta-btn:hover,
+.room-book-btn:hover,
+.booking-submit-btn:hover,
+.guest-explore-btn:hover,
+.guest-primary-btn:hover,
+.host-new-btn:hover,
+.admin-primary-btn:hover,
+.auth-submit:hover,
+.mobile-sticky-cta:hover,
+.no-listings .view-more-btn:hover {
+    background: var(--apple-primary-focus, #0071e3);
+    background-image: none;
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+
+.filter-btn:active,
+.summary-cta-btn:active,
+.room-book-btn:active,
+.booking-submit-btn:active,
+.guest-explore-btn:active,
+.guest-primary-btn:active,
+.host-new-btn:active,
+.admin-primary-btn:active,
+.auth-submit:active,
+.mobile-sticky-cta:active,
+.listing-explore-pill:active,
+.view-more-btn:active,
+.pagination-btn:active,
+.back-link:active,
+.booking-back-link:active,
+.host-back-link:active,
+.guest-tab:active,
+.admin-tab:active {
+    transform: scale(0.95);
+}
+
+.listing-explore-pill,
+.view-more-btn,
+.back-link,
+.booking-back-link,
+.host-back-link {
+    background-color: transparent;
+    border: 1px solid var(--apple-primary, #0066cc);
+    color: var(--apple-primary, #0066cc);
+    font-weight: 400;
+    border-radius: 9999px;
+    box-shadow: none;
+}
+
+.listing-card:hover .listing-explore-pill,
+.listing-explore-pill:hover,
+.view-more-btn:hover,
+.back-link:hover,
+.booking-back-link:hover,
+.host-back-link:hover {
+    background-color: var(--apple-primary, #0066cc);
+    border-color: var(--apple-primary, #0066cc);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+
+.pagination-btn {
+    background-color: var(--apple-neutral, #ffffff);
+    border: 1px solid var(--apple-hairline, #e0e0e0);
+    color: var(--apple-ink, #1d1d1f);
+    font-weight: 400;
+    box-shadow: none;
+}
+
+.pagination-btn:hover {
+    background-color: var(--apple-primary, #0066cc);
+    border-color: var(--apple-primary, #0066cc);
+    color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+
+.listings-heading,
+.show-title,
+.booking-title,
+.guest-title,
+.host-title,
+.admin-title,
+.info-title {
+    font-family: var(--apple-font-display);
+    font-weight: 600;
+    letter-spacing: -0.28px;
+    color: var(--apple-ink, #1d1d1f);
+}
+
+.show-description,
+.info-text {
+    font-family: var(--apple-font-text);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    color: var(--apple-ink, #1d1d1f);
+}
+
+.listings-eyebrow,
+.show-type-badge,
+.booking-eyebrow,
+.guest-eyebrow,
+.host-eyebrow,
+.admin-eyebrow,
+.info-eyebrow {
+    color: var(--apple-primary, #0066cc);
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    font-weight: 600;
+    letter-spacing: -0.224px;
+    text-transform: none;
+    font-size: 14px;
+}
+
+.gallery-view-all-btn {
+    background-color: rgba(210, 210, 215, 0.64);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: none;
+    box-shadow: none;
+    color: var(--apple-ink, #1d1d1f);
+    font-weight: 600;
+}
+
+.gallery-view-all-btn:hover {
+    background-color: #ffffff;
+    box-shadow: none;
+    transform: none;
+}
+
+.mobile-sticky-book-bar {
+    background: rgba(245, 245, 247, 0.86);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 18px;
+    box-shadow: none;
+}
+
+.guest-tabs,
+.admin-tabs {
+    background-color: var(--apple-neutral, #ffffff);
+    border: 1px solid var(--apple-hairline, #e0e0e0);
+}
+
+.has-sliding-thumb .segmented-thumb {
+    background-color: var(--apple-primary, #0066cc);
+    border-color: var(--apple-primary, #0066cc);
+}
+
+.has-sliding-thumb > a.is-active {
+    color: #ffffff !important;
+}
+
+.has-sliding-thumb > a.is-active span {
+    background-color: rgba(255, 255, 255, 0.22) !important;
+    color: #ffffff !important;
+}
+
+.booking-grid:focus-within .booking-summary-card {
+    border-color: var(--apple-primary-focus, #0071e3);
+    box-shadow: none;
+}
+
+.founder-card {
+    background-color: var(--apple-tile-1, #272729);
+    border-radius: 18px;
+}
+
+@media (min-width: 768px) {
+    .filter-form {
+        border-radius: 9999px;
+    }
+
+    .listing-card {
+        border-radius: 18px;
+    }
+}

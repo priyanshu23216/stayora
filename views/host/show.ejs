@@ -3,7 +3,6 @@
         <a href="/host/dashboard" class="host-back-link">&larr; Back to My Dashboard</a>
     </div>
 
-    <!-- Header with Property Title, Status Pills, and Edit / Delete Actions -->
     <header class="host-header">
         <div class="host-header-text">
             <div class="host-pill-row">
@@ -38,14 +37,12 @@
         </div>
     </header>
 
-    <!-- Rejection Feedback Banner (visible to host if admin rejected this listing) -->
     <% if (property.verification_status === "rejected" && property.rejection_reason) { %>
         <div class="admin-rejection-banner">
             <strong>Listing Rejected by Stayora Review:</strong> <%= property.rejection_reason %>
         </div>
     <% } %>
 
-    <!-- Cover Photo & Gallery -->
     <div class="host-media-section">
         <div class="host-cover-wrap">
             <img src="<%= property.image %>" alt="<%= property.title %>" class="host-cover-img">
@@ -60,7 +57,6 @@
         <% } %>
     </div>
 
-    <!-- Details & Specs Grid -->
     <div class="host-detail-grid">
         <div class="host-card">
             <h2 class="host-card-title">About This Property</h2>
@@ -115,7 +111,6 @@
         </div>
     </div>
 
-    <!-- Rooms Section (Full Room CRUD right inside View More) -->
     <section class="host-card host-rooms-section">
         <div class="host-section-header">
             <div>
@@ -198,7 +193,6 @@
     </section>
 </section>
 
-<!-- Apple-like Confirmation Modal for Property & Room Deletion -->
 <div
     class="apple-modal-backdrop"
     id="deleteConfirmModal"

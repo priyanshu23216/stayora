@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Stayora Info, Categories & Destinations (pages.css) — Unified Apple Store UI
-   ========================================================================== */
-
 body:has(.info-page),
 body:has(.categories-page) {
     background-color: #f5f5f7;
@@ -17,7 +13,6 @@ body:has(.categories-page) {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Hero Header */
 .info-hero {
     text-align: center;
     max-width: 720px;
@@ -72,7 +67,6 @@ body:has(.categories-page) {
     margin: 0;
 }
 
-/* Surface Cards */
 .info-card,
 .info-card-white {
     background-color: #ffffff;
@@ -105,7 +99,6 @@ body:has(.categories-page) {
     margin-bottom: 0;
 }
 
-/* Grids */
 .info-grid-3 {
     display: grid;
     grid-template-columns: 1fr;
@@ -148,7 +141,6 @@ body:has(.categories-page) {
     margin: 0;
 }
 
-/* Founder Card (About Page) */
 .founder-card {
     display: flex;
     flex-direction: column;
@@ -201,7 +193,6 @@ body:has(.categories-page) {
     margin: 0;
 }
 
-/* Contact Page */
 .contact-tile {
     background-color: #ffffff;
     border: 1px solid rgba(0, 0, 0, 0.08);
@@ -247,7 +238,6 @@ body:has(.categories-page) {
     line-height: 1.5;
 }
 
-/* Help Centre FAQ Accordion */
 .faq-list {
     display: flex;
     flex-direction: column;
@@ -310,7 +300,6 @@ body:has(.categories-page) {
     color: #424245;
 }
 
-/* Legal Document Styling */
 .legal-meta {
     font-size: 13px;
     color: #86868b;
@@ -349,7 +338,6 @@ body:has(.categories-page) {
     margin-bottom: 6px;
 }
 
-/* Primary Pill Button */
 .info-btn {
     display: inline-flex;
     align-items: center;
@@ -398,7 +386,6 @@ body:has(.categories-page) {
     margin: 0 0 18px;
 }
 
-/* Responsive */
 @media (min-width: 768px) {
     .info-page {
         padding: 64px 24px 104px;
@@ -419,10 +406,6 @@ body:has(.categories-page) {
         padding: 40px;
     }
 }
-
-/* ==========================================================================
-   Categories Page (/categories) - Mobile-First Apple-Like UI
-   ========================================================================== */
 
 .categories-page {
     width: 100%;
@@ -548,10 +531,6 @@ body:has(.categories-page) {
     }
 }
 
-/* ==========================================================================
-   Categories Showcase (/categories) — Clean Apple Store Editorial UI/UX
-   ========================================================================== */
-
 body:has(.categories-showcase) {
     background-color: #f5f5f7;
     background-image:
@@ -564,7 +543,6 @@ body:has(.categories-showcase) {
     padding: 40px 18px 96px;
 }
 
-/* 1. Editorial Hero */
 .cat-hero {
     text-align: center;
     max-width: 740px;
@@ -649,7 +627,6 @@ body:has(.categories-showcase) {
     background-color: #c7c7cc;
 }
 
-/* 2. Sticky Floating Frosted-Glass Category Dock */
 .cat-dock-wrap {
     position: sticky;
     top: 14px;
@@ -755,7 +732,6 @@ body:has(.categories-showcase) {
     transition-duration: 0.12s;
 }
 
-/* 3. Editorial Category Sections */
 .cat-sections-wrap {
     display: flex;
     flex-direction: column;
@@ -773,7 +749,6 @@ body:has(.categories-showcase) {
     border-top: none;
 }
 
-/* Progressive Scroll Reveal (only activates when JS sets .has-cat-motion) */
 .has-cat-motion [data-cat-reveal] {
     opacity: 0;
     transform: translate3d(0, 22px, 0);
@@ -911,7 +886,6 @@ body:has(.categories-showcase) {
     transition-duration: 0.12s;
 }
 
-/* 4. Cards Grid (Uses upgraded .listing-card + .listing-card-footer) */
 .cat-cards-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -963,7 +937,6 @@ body:has(.categories-showcase) {
     margin: 0;
 }
 
-/* 5. Bottom Deep Ocean Blue Studio CTA Banner */
 .cat-bottom-cta {
     margin-top: 68px;
     position: relative;
@@ -1083,7 +1056,6 @@ body:has(.categories-showcase) {
     transition-duration: 0.12s;
 }
 
-/* Responsive Breakpoints for Categories Showcase */
 @media (min-width: 640px) {
     .cat-section-head {
         flex-direction: row;
@@ -1138,14 +1110,21 @@ body:has(.categories-showcase) {
     }
 }
 
-/* ==========================================================================
-   Popular Destinations Page (/destinations) - Mobile-First Apple-Like UI
-   ========================================================================== */
-
 .destinations-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 22px;
+}
+
+@keyframes destCardRise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
 }
 
 .destination-card {
@@ -1158,11 +1137,18 @@ body:has(.categories-showcase) {
     text-decoration: none;
     color: inherit;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+    animation: destCardRise 0.56s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
     transition:
-        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.36s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.24s ease;
 }
+
+.destination-card:nth-child(2) { animation-delay: 0.04s; }
+.destination-card:nth-child(3) { animation-delay: 0.08s; }
+.destination-card:nth-child(4) { animation-delay: 0.12s; }
+.destination-card:nth-child(5) { animation-delay: 0.16s; }
+.destination-card:nth-child(n+6) { animation-delay: 0.2s; }
 
 .destination-card:hover {
     transform: translateY(-6px);
@@ -1170,12 +1156,19 @@ body:has(.categories-showcase) {
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.085), 0 4px 14px rgba(0, 113, 227, 0.05);
 }
 
+.destination-card:active {
+    transform: translateY(-2px) scale(0.992);
+    transition-duration: 0.14s;
+}
+
 .destination-img-wrap {
     position: relative;
     width: 100%;
     height: 225px;
     overflow: hidden;
-    background-color: #ececef;
+    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
+    background-size: 200% 100%;
+    animation: stayoraShimmer 1.6s ease-in-out infinite;
 }
 
 .destination-img {
@@ -1183,7 +1176,8 @@ body:has(.categories-showcase) {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: stayoraImgFade 0.45s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    transition: transform 0.6s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .destination-card:hover .destination-img {
@@ -1291,10 +1285,6 @@ body:has(.categories-showcase) {
     }
 }
 
-/* ==========================================================================
-   Apple Legal, Support & Contact Enhancements (Privacy, Terms, Help, Contact)
-   ========================================================================== */
-
 .apple-doc-page {
     max-width: 1040px;
 }
@@ -1335,7 +1325,6 @@ body:has(.categories-showcase) {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
 }
 
-/* Privacy 3-Pillar Strip */
 .apple-pillars-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1385,7 +1374,6 @@ body:has(.categories-showcase) {
     height: 20px;
 }
 
-/* 2-Column Apple Legal Reader */
 .apple-legal-layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -1484,7 +1472,6 @@ body:has(.categories-showcase) {
     text-decoration: underline;
 }
 
-/* Apple Support (Help Centre) */
 .apple-support-pills {
     display: flex;
     flex-wrap: wrap;
@@ -1589,7 +1576,6 @@ body:has(.categories-showcase) {
     color: #0071e3;
 }
 
-/* Apple Contact Page */
 .apple-contact-card {
     display: flex;
     flex-direction: column;
@@ -1723,10 +1709,6 @@ body:has(.categories-showcase) {
         padding: 34px 36px;
     }
 }
-
-/* ==========================================================================
-   Apple About Us Page Enhancements
-   ========================================================================== */
 
 .apple-stats-strip {
     display: grid;

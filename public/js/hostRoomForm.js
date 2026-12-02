@@ -36,6 +36,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (form && submitBtn) {
         form.addEventListener("submit", () => {
+            if (window.StayoraLoading) {
+                const fileCount = roomInput && roomInput.files ? roomInput.files.length : 0;
+                window.StayoraLoading.setButtonLoading(submitBtn, "Saving...", "sm");
+                if (fileCount > 0) {
+                    const photoWord = fileCount === 1 ? "photo" : "photos";
+                    window.StayoraLoading.showStatusPill(
+                        `Uploading ${fileCount} room ${photoWord}...`,
+                        "Preparing room gallery",
+                        [{ delay: 1600, text: "Saving room details...", sub: "Almost done" }]
+                    );
+                } else {
+                    window.StayoraLoading.showStatusPill("Saving room details...", "");
+                }
+                return;
+            }
             submitBtn.disabled = true;
             submitBtn.textContent = "Saving Room...";
         });

@@ -22,7 +22,6 @@ document.addEventListener("DOMContentLoaded", () => {
         modal.hidden = false;
         document.body.classList.add("apple-modal-open");
 
-        // Trigger smooth fade & scale animation on the next frame
         window.requestAnimationFrame(() => {
             modal.classList.add("is-open");
             cancelBtn.focus();
@@ -41,7 +40,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 200);
     }
 
-    // Intercept property & room delete forms to show our custom Apple-like modal
     for (let form of deleteForms) {
         form.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -49,7 +47,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Confirm deletion -> submit the stored form directly
     confirmBtn.addEventListener("click", () => {
         if (!pendingForm) {
             return;
@@ -59,17 +56,14 @@ document.addEventListener("DOMContentLoaded", () => {
         pendingForm.submit();
     });
 
-    // Cancel button closes modal
     cancelBtn.addEventListener("click", closeModal);
 
-    // Clicking outside the modal card closes it
     modal.addEventListener("click", (event) => {
         if (event.target === modal) {
             closeModal();
         }
     });
 
-    // Pressing Escape key closes modal
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !modal.hidden) {
             closeModal();

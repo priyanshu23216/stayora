@@ -1,4 +1,3 @@
-// Client-side validation for signup form (scoped specifically to .auth-form so navbar search is untouched)
 const form = document.querySelector(".auth-form");
 const enteredName = document.querySelector("#name");
 const enteredEmail = document.querySelector("#email");

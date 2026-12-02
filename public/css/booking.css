@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Stayora Booking Checkout Page (booking.css) — Apple Store Checkout UI
-   ========================================================================== */
-
 body:has(.booking-page) {
     background:
         radial-gradient(ellipse 75% 340px at 50% 0%, rgba(255, 255, 255, 0.92) 0%, transparent 72%),
@@ -29,7 +25,6 @@ body:has(.booking-page) {
     -webkit-font-smoothing: antialiased;
 }
 
-/* Breadcrumb */
 .booking-breadcrumb {
     margin-bottom: 20px;
 }
@@ -68,7 +63,6 @@ body:has(.booking-page) {
     transition-duration: 0.12s;
 }
 
-/* Header */
 .booking-header {
     margin-bottom: 30px;
     animation: appleCheckoutRise 0.54s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -100,8 +94,6 @@ body:has(.booking-page) {
     margin: 0;
 }
 
-/* Mobile-First Grid:
-   1) Trip details -> 2) Price details -> 3) Confirm Booking */
 .booking-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -228,7 +220,6 @@ body:has(.booking-page) {
     padding-left: 4px;
 }
 
-/* Policies Box */
 .booking-policies-box {
     background-color: #f5f5f7;
     border: 1px solid rgba(0, 0, 0, 0.038);
@@ -279,7 +270,6 @@ body:has(.booking-page) {
     text-transform: capitalize;
 }
 
-/* Price Summary Card (Scoped to .booking-page so show.css never conflicts) */
 .booking-page .booking-summary-card {
     background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 100%);
     border: 1px solid rgba(0, 113, 227, 0.14);
@@ -289,6 +279,17 @@ body:has(.booking-page) {
         0 4px 14px rgba(15, 23, 42, 0.035),
         0 22px 52px -14px rgba(0, 113, 227, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    transition:
+        border-color 0.32s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.booking-grid:focus-within .booking-summary-card {
+    border-color: rgba(0, 113, 227, 0.28);
+    box-shadow:
+        0 6px 18px rgba(15, 23, 42, 0.045),
+        0 26px 60px -14px rgba(0, 113, 227, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .summary-room-header {
@@ -303,7 +304,9 @@ body:has(.booking-page) {
     border-radius: 18px;
     object-fit: cover;
     flex-shrink: 0;
-    background-color: #ececef;
+    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
+    background-size: 200% 100%;
+    animation: stayoraShimmer 1.6s ease-in-out infinite;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
 }
 
@@ -384,6 +387,24 @@ body:has(.booking-page) {
 
 #totalPriceText {
     color: #0071e3;
+    display: inline-block;
+    transform-origin: right center;
+}
+
+@keyframes checkoutPricePop {
+    0% {
+        transform: scale(1);
+    }
+    40% {
+        transform: scale(1.06);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+#totalPriceText.is-price-pop {
+    animation: checkoutPricePop 0.34s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .summary-availability-note {
@@ -398,8 +419,9 @@ body:has(.booking-page) {
     border-radius: 15px;
 }
 
-/* Confirm Button Box */
 .booking-submit-btn {
+    position: relative;
+    overflow: hidden;
     width: 100%;
     min-height: 52px;
     border: none;
@@ -461,6 +483,27 @@ body:has(.booking-page) {
     display: inline-block;
 }
 
+.booking-submit-btn.is-loading::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 75%
+    );
+    transform: translateX(-100%);
+    animation: bookingBtnSheen 1.25s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) infinite;
+    pointer-events: none;
+}
+
+@keyframes bookingBtnSheen {
+    to {
+        transform: translateX(100%);
+    }
+}
+
 @keyframes bookingBtnSpin {
     to {
         transform: rotate(360deg);
@@ -484,10 +527,6 @@ body:has(.booking-page) {
 .booking-terms-note a:hover {
     text-decoration: underline;
 }
-
-/* ==========================================================================
-   Tablet & Desktop Breakpoints
-   ========================================================================== */
 
 @media (min-width: 640px) {
     .booking-dates-row {

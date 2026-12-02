@@ -13,7 +13,7 @@
 
     <form action="/host/listings" method="POST" enctype="multipart/form-data" class="host-form" id="newListingForm">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <!-- 1. Basic Information -->
+
         <div class="host-card">
             <h2 class="host-card-title">Basic Information</h2>
 
@@ -71,7 +71,6 @@
             </div>
         </div>
 
-        <!-- 2. Location -->
         <div class="host-card">
             <h2 class="host-card-title">Location</h2>
 
@@ -147,7 +146,6 @@
             </div>
         </div>
 
-        <!-- 3. Capacity & Policies -->
         <div class="host-card">
             <h2 class="host-card-title">Capacity &amp; Stay Policies</h2>
 
@@ -221,7 +219,6 @@
             </div>
         </div>
 
-        <!-- 4. Photos (Multipart Upload) -->
         <div class="host-card">
             <h2 class="host-card-title">Property Photos</h2>
             <p class="host-card-hint">Upload JPEG, PNG, WEBP, or AVIF images (max 5 MB each).</p>
@@ -255,7 +252,6 @@
             </div>
         </div>
 
-        <!-- 5. Amenities -->
         <% if (amenities && amenities.length > 0) { %>
             <div class="host-card">
                 <h2 class="host-card-title">Amenities</h2>
@@ -272,7 +268,6 @@
             </div>
         <% } %>
 
-        <!-- Submit Actions -->
         <div class="host-form-actions">
             <a href="/host/dashboard" class="host-cancel-btn">Cancel</a>
             <button type="submit" class="host-submit-btn" id="submitListingBtn">Publish Listing</button>

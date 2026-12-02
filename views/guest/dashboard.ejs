@@ -1,5 +1,5 @@
 <section class="guest-page">
-    <!-- 1. Page Header -->
+
     <header class="guest-header">
         <div>
             <span class="guest-eyebrow">My Bookings</span>
@@ -9,7 +9,6 @@
         <a href="/listings" class="guest-explore-btn">Explore Stays</a>
     </header>
 
-    <!-- 2. KPI Summary Cards -->
     <div class="guest-kpi-grid">
         <a href="/guest/dashboard" class="guest-kpi-card">
             <span class="guest-kpi-label">All Bookings</span>
@@ -32,7 +31,6 @@
         </a>
     </div>
 
-    <!-- 3. Apple Segmented Filter Tabs -->
     <nav class="guest-tabs-wrap" aria-label="Filter bookings by status">
         <div class="guest-tabs">
             <a href="/guest/dashboard" class="guest-tab <% if (status === 'all') { %>is-active<% } %>">
@@ -53,7 +51,6 @@
         </div>
     </nav>
 
-    <!-- 4. Bookings List -->
     <% if (bookings.length === 0) { %>
         <div class="guest-empty">
             <h2>No bookings in this tab</h2>
@@ -161,7 +158,6 @@
             <% } %>
         </div>
 
-        <!-- 5. Pagination -->
         <nav class="pagination guest-pagination" aria-label="My bookings pagination">
             <% if (currentPage > 1) { %>
                 <% if (status === "all") { %>
@@ -184,7 +180,6 @@
     <% } %>
 </section>
 
-<!-- 6. Apple-Style Cancel Booking Confirmation Modal -->
 <div
     id="cancelBookingModal"
     class="apple-modal-backdrop guest-cancel-backdrop"
@@ -262,7 +257,6 @@
     </div>
 </div>
 
-<!-- 7. Apple-Style Write a Review Modal (1 final verified review per completed stay) -->
 <div
     id="reviewBookingModal"
     class="apple-modal-backdrop"
@@ -316,7 +310,6 @@
     </div>
 </div>
 
-<!-- 8. Apple-Style Booking Confirmed Celebration Modal (shown once right after checkout) -->
 <% if (typeof bookingConfirmed !== "undefined" && bookingConfirmed) { %>
 <div
     id="bookingConfirmedModal"

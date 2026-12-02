@@ -1,7 +1,8 @@
-// Custom Apple macOS-style popover dropdowns for Listings Filter Bar
 document.addEventListener("DOMContentLoaded", () => {
     const groups = Array.from(document.querySelectorAll(".filter-group[data-filter-select]"));
     if (groups.length === 0) return;
+
+    const groupControllers = [];
 
     const closeAll = (exceptGroup = null) => {
         for (const group of groups) {
@@ -42,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
             visible[highlightIndex].scrollIntoView({ block: "nearest" });
         };
 
-        const selectOption = (opt) => {
+        const selectOption = (opt, silent = false) => {
             const val = opt.dataset.value || "";
             const label = opt.dataset.label || opt.textContent.trim();
             const changed = valueEl.textContent !== label;
@@ -50,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             hiddenInput.value = val;
             valueEl.textContent = label;
 
-            if (changed) {
+            if (changed && !silent) {
                 valueEl.classList.remove("is-changing");
                 void valueEl.offsetWidth;
                 valueEl.classList.add("is-changing");
@@ -71,6 +72,18 @@ document.addEventListener("DOMContentLoaded", () => {
             trigger.setAttribute("aria-expanded", "false");
             setHighlight(-1);
         };
+
+        const syncFromValue = (targetVal) => {
+            const normalized = (targetVal || "").toLowerCase();
+            const match =
+                options.find((opt) => (opt.dataset.value || "").toLowerCase() === normalized) ||
+                options[0];
+            if (match) {
+                selectOption(match, true);
+            }
+        };
+
+        groupControllers.push({ name: hiddenInput.name, syncFromValue });
 
         const filterMenuOptions = () => {
             if (!searchInput) return;
@@ -186,6 +199,236 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             closeAll();
+        }
+    });
+
+    const listingsSection = document.querySelector(".listings-section");
+    const filterForm = document.querySelector(".filter-form");
+    const applyBtn = filterForm ? filterForm.querySelector(".filter-btn") : null;
+    const resetLink = filterForm ? filterForm.querySelector(".filter-reset") : null;
+    let activeAbortController = null;
+
+    function createSkeletonCard() {
+        const card = document.createElement("article");
+        card.className = "listing-skeleton-card";
+        card.setAttribute("aria-hidden", "true");
+
+        const media = document.createElement("div");
+        media.className = "skeleton-media apple-skeleton-block";
+        const badge = document.createElement("span");
+        badge.className = "skeleton-badge";
+        media.appendChild(badge);
+
+        const body = document.createElement("div");
+        body.className = "skeleton-body";
+
+        const title = document.createElement("div");
+        title.className = "skeleton-title apple-skeleton-block";
+
+        const subtitle = document.createElement("div");
+        subtitle.className = "skeleton-subtitle apple-skeleton-block";
+
+        const footer = document.createElement("div");
+        footer.className = "skeleton-footer";
+
+        const priceStack = document.createElement("div");
+        priceStack.className = "skeleton-price-stack";
+
+        const priceLabel = document.createElement("div");
+        priceLabel.className = "skeleton-price-label apple-skeleton-block";
+
+        const priceVal = document.createElement("div");
+        priceVal.className = "skeleton-price-val apple-skeleton-block";
+
+        priceStack.appendChild(priceLabel);
+        priceStack.appendChild(priceVal);
+
+        const pill = document.createElement("div");
+        pill.className = "skeleton-pill-btn apple-skeleton-block";
+
+        footer.appendChild(priceStack);
+        footer.appendChild(pill);
+
+        body.appendChild(title);
+        body.appendChild(subtitle);
+        body.appendChild(footer);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        return card;
+    }
+
+    function renderSkeletonGrid() {
+        if (!listingsSection) return;
+        const currentGrid = listingsSection.querySelector(".listings-grid");
+        const emptyState = listingsSection.querySelector(".no-listings");
+        const existingCards = currentGrid ? currentGrid.querySelectorAll(".listing-card").length : 0;
+        const skeletonCount = existingCards > 0 ? Math.min(8, Math.max(4, existingCards)) : 8;
+
+        const skeletonGrid = document.createElement("div");
+        skeletonGrid.className = "listings-grid is-skeleton-grid";
+        skeletonGrid.setAttribute("aria-busy", "true");
+
+        for (let i = 0; i < skeletonCount; i += 1) {
+            skeletonGrid.appendChild(createSkeletonCard());
+        }
+
+        if (currentGrid) {
+            currentGrid.replaceWith(skeletonGrid);
+        } else if (emptyState) {
+            emptyState.replaceWith(skeletonGrid);
+        } else {
+            listingsSection.appendChild(skeletonGrid);
+        }
+    }
+
+    function syncFilterControlsFromUrl(urlString) {
+        try {
+            const parsed = new URL(urlString, window.location.origin);
+            const params = parsed.searchParams;
+            const defaults = {
+                city: "",
+                type: "All Types",
+                price: "Any Price",
+                sort: "Low to High",
+            };
+            groupControllers.forEach((ctrl) => {
+                const value = params.get(ctrl.name);
+                ctrl.syncFromValue(value !== null ? value : defaults[ctrl.name] || "");
+            });
+        } catch (err) {
+        }
+    }
+
+    async function loadListingsWithSkeleton(targetUrl, options = {}) {
+        const { pushState = true, fromApply = false, scrollTop = false } = options;
+        const loader = window.StayoraLoading;
+
+        if (activeAbortController) {
+            activeAbortController.abort();
+        }
+        activeAbortController = new AbortController();
+        const signal = activeAbortController.signal;
+
+        closeAll();
+        if (loader) loader.startProgress();
+        if (fromApply && applyBtn && loader) {
+            loader.setButtonLoading(applyBtn, "Searching...", "sm");
+        }
+
+        renderSkeletonGrid();
+
+        if (scrollTop && listingsSection) {
+            listingsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        const startTime = performance.now();
+
+        try {
+            const response = await window.fetch(targetUrl, {
+                method: "GET",
+                credentials: "same-origin",
+                headers: { "X-Requested-With": "StayoraSkeleton" },
+                signal,
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const finalUrl = new URL(response.url, window.location.origin);
+            if (finalUrl.origin !== window.location.origin || finalUrl.pathname !== "/listings") {
+                window.location.href = response.url;
+                return;
+            }
+
+            const html = await response.text();
+            const elapsed = performance.now() - startTime;
+            if (elapsed < 180) {
+                await new Promise((resolve) => window.setTimeout(resolve, 180 - elapsed));
+            }
+            if (signal.aborted) return;
+
+            const doc = new DOMParser().parseFromString(html, "text/html");
+            const nextContent =
+                doc.querySelector(".listings-section .listings-grid") ||
+                doc.querySelector(".listings-section .no-listings");
+            const currentContent =
+                listingsSection.querySelector(".listings-grid") ||
+                listingsSection.querySelector(".no-listings");
+
+            if (!nextContent || !currentContent) {
+                window.location.href = targetUrl;
+                return;
+            }
+
+            currentContent.replaceWith(nextContent);
+
+            const nextHeading = doc.querySelector(".listings-heading");
+            const currentHeading = document.querySelector(".listings-heading");
+            if (nextHeading && currentHeading) {
+                currentHeading.textContent = nextHeading.textContent;
+            }
+
+            const nextPagination = doc.querySelector("nav.pagination");
+            const currentPagination = document.querySelector("nav.pagination");
+            if (nextPagination && currentPagination) {
+                currentPagination.replaceWith(nextPagination);
+            }
+
+            if (doc.title) {
+                document.title = doc.title;
+            }
+
+            if (pushState) {
+                window.history.pushState({ stayoraListingsUrl: targetUrl }, "", targetUrl);
+            }
+
+            syncFilterControlsFromUrl(targetUrl);
+
+            if (loader) {
+                loader.observeImages(listingsSection);
+                loader.doneProgress();
+                if (applyBtn) loader.clearButtonLoading(applyBtn);
+            }
+        } catch (err) {
+            if (err && err.name === "AbortError") return;
+            window.location.href = targetUrl;
+        }
+    }
+
+    if (filterForm) {
+        filterForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const params = new URLSearchParams(new FormData(filterForm));
+            const targetUrl = `/listings?${params.toString()}`;
+            loadListingsWithSkeleton(targetUrl, { pushState: true, fromApply: true, scrollTop: false });
+        });
+    }
+
+    if (resetLink) {
+        resetLink.dataset.stayoraAsync = "true";
+        resetLink.addEventListener("click", (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            loadListingsWithSkeleton("/listings", { pushState: true, fromApply: false, scrollTop: false });
+        });
+    }
+
+    document.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest("nav.pagination a.pagination-btn, .no-listings a.view-more-btn");
+        if (!link) return;
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("/listings")) return;
+        event.preventDefault();
+        loadListingsWithSkeleton(href, { pushState: true, fromApply: false, scrollTop: true });
+    });
+
+    window.addEventListener("popstate", () => {
+        if (window.location.pathname === "/listings") {
+            const url = `${window.location.pathname}${window.location.search}`;
+            loadListingsWithSkeleton(url, { pushState: false, fromApply: false, scrollTop: false });
         }
     });
 });

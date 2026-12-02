@@ -1,26 +1,56 @@
-<!-- 1. Pure Apple Black Hero (Preserves .hero for Sticky Liquid Glass Navbar) -->
-<section class="hero">
+<section class="hero" id="homeHero">
+    <img
+        src="/images/signature-retreat.jpg"
+        alt="Dark moody stormy oceanfront cliffside luxury glass pavilion glowing warmly under overcast rain clouds with dark stone infinity pool"
+        class="hero-bg-photo"
+        fetchpriority="high"
+    >
+    <div class="hero-scrim" aria-hidden="true"></div>
+
     <div class="hero-copy">
-        <div class="hero-emblem" aria-hidden="true">
-            <%- include('./partials/brand-mark.ejs') %>
-        </div>
+        <h1 class="hero-title">Stay somewhere extraordinary.</h1>
 
-        <h1 class="hero-title">Stayora</h1>
-
-        <p class="hero-subtitle">Curated stays. Zero guesswork.</p>
+        <p class="hero-subtitle">
+            Curated villas, resorts, and boutique hotels across India. Verified by hand, priced honestly.
+        </p>
 
         <div class="hero-actions">
             <a href="/listings" class="apple-pill apple-pill-primary">Explore Stays</a>
-            <a href="#vision" class="apple-pill apple-pill-ghost-dark">Our Vision</a>
+            <a href="/destinations" class="apple-pill apple-pill-ghost-dark">Destinations</a>
         </div>
     </div>
 </section>
 
-<!-- 2. Full-Bleed Apple Light Billboard (#f5f5f7) -->
-<section class="apple-billboard apple-billboard-light">
+<section class="stayora-metrics-band" id="highlights" aria-label="Stayora platform highlights">
+    <div class="stayora-metrics-grid">
+        <div class="stayora-metric-cell">
+            <span class="stayora-metric-value">Pan India</span>
+            <span class="stayora-metric-label">Curated Destinations</span>
+            <span class="stayora-metric-sub">Beaches, hills &amp; heritage cities</span>
+        </div>
+        <div class="stayora-metric-cell">
+            <span class="stayora-metric-value">100%</span>
+            <span class="stayora-metric-label">Admin-Verified Stays</span>
+            <span class="stayora-metric-sub">Reviewed before going live</span>
+        </div>
+        <div class="stayora-metric-cell">
+            <span class="stayora-metric-value">&#8377;0</span>
+            <span class="stayora-metric-label">Hidden Platform Fee</span>
+            <span class="stayora-metric-sub">Exact nightly price upfront</span>
+        </div>
+        <div class="stayora-metric-cell">
+            <span class="stayora-metric-value">Instant</span>
+            <span class="stayora-metric-label">Room Confirmation</span>
+            <span class="stayora-metric-sub">Real-time availability lock</span>
+        </div>
+    </div>
+</section>
+
+<section class="apple-billboard apple-billboard-light" id="standard">
     <div class="billboard-copy">
-        <h2 class="billboard-title">Stayora Standard</h2>
-        <p class="billboard-subtitle">Thoughtful spaces. Honest pricing.</p>
+        <span class="billboard-eyebrow">The Stayora Standard</span>
+        <h2 class="billboard-title">Thoughtful spaces. Honest pricing.</h2>
+        <p class="billboard-subtitle">Every listing is vetted for accuracy, comfort, and clarity before a single guest checks in.</p>
         <div class="billboard-actions">
             <a href="/categories" class="apple-pill apple-pill-primary">Browse Categories</a>
             <a href="/about" class="apple-pill apple-pill-outline-light">Learn more</a>
@@ -28,21 +58,92 @@
     </div>
 
     <div class="billboard-stage">
-        <a href="/categories" class="billboard-media-frame" aria-label="Browse stays by category">
-            <img src="/images/spotlight-main.jpg" alt="Sunlit minimalist coastal villa with infinity pool and floor-to-ceiling glass" class="media-cover">
-            <div class="billboard-media-caption">
-                <span>Signature Architecture</span>
-                <h3>Spaces built for quiet luxury.</h3>
+        <div
+            class="billboard-media-frame billboard-showcase-frame"
+            id="standardShowcase"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Featured Stayora properties"
+        >
+            <div class="billboard-slider-track" id="standardShowcaseTrack">
+                <div class="billboard-slide-item" data-eyebrow="Glass Pavilions" data-headline="Black steel and warm light after the rain.">
+                    <img
+                        src="/images/showcase-dark-pavilion-4k.jpg"
+                        alt="Modern matte-black steel and glass architectural residence glowing warmly at twilight after rain"
+                        class="media-cover"
+                    >
+                </div>
+                <div class="billboard-slide-item" data-eyebrow="Nordic Fjord Retreats" data-headline="Minimalist sanctuaries over still glacial waters.">
+                    <img
+                        src="/images/showcase-dark-fjord-4k.jpg"
+                        alt="Minimalist timber architectural pavilion glowing at blue hour over a calm misty mountain fjord"
+                        class="media-cover"
+                        decoding="async"
+                    >
+                </div>
+                <div class="billboard-slide-item" data-eyebrow="Twilight Pool Estates" data-headline="Mirrored infinity edges beneath deep evening skies.">
+                    <img
+                        src="/images/showcase-dark-infinity-4k.jpg"
+                        alt="Dark twilight stone and glass architectural pool pavilion reflected across a calm infinity pool"
+                        class="media-cover"
+                        decoding="async"
+                    >
+                </div>
+                <div class="billboard-slide-item" data-eyebrow="Waterfront Architecture" data-headline="Sculpted light reflected on quiet midnight water.">
+                    <img
+                        src="/images/showcase-dark-waterhouse-4k.jpg"
+                        alt="Minimalist curved glass architectural pavilion illuminated warmly at night with full reflection on dark water"
+                        class="media-cover"
+                        decoding="async"
+                    >
+                </div>
             </div>
-        </a>
+
+            <a
+                href="/categories"
+                class="showcase-cover-link"
+                id="standardShowcaseLink"
+                aria-label="Browse stays by category"
+            ></a>
+
+            <button
+                type="button"
+                class="showcase-nav-btn showcase-nav-prev"
+                id="standardShowcasePrev"
+                aria-label="Previous photo"
+            >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+            </button>
+
+            <button
+                type="button"
+                class="showcase-nav-btn showcase-nav-next"
+                id="standardShowcaseNext"
+                aria-label="Next photo"
+            >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="billboard-media-footer">
+                <div class="billboard-media-caption" id="standardShowcaseCaption">
+                    <span id="standardShowcaseEyebrow">Glass Pavilions</span>
+                    <h3 id="standardShowcaseHeadline">Black steel and warm light after the rain.</h3>
+                </div>
+                <a href="/categories" class="media-glass-cta">Explore &rarr;</a>
+            </div>
+        </div>
     </div>
 </section>
 
-<!-- 3. Full-Bleed Deep Ocean Blue Billboard (#061830) -->
 <section class="apple-billboard apple-billboard-dark">
     <div class="billboard-copy">
-        <h2 class="billboard-title billboard-title-dark">Stayora Signature</h2>
-        <p class="billboard-subtitle billboard-subtitle-dark">Coastal villas. Quiet luxury.</p>
+        <span class="billboard-eyebrow billboard-eyebrow-dark">Stayora Signature</span>
+        <h2 class="billboard-title billboard-title-dark">Coastal villas. Quiet luxury.</h2>
+        <p class="billboard-subtitle billboard-subtitle-dark">Handpicked estates and oceanfront retreats designed for unhurried escapes.</p>
         <div class="billboard-actions">
             <a href="/destinations" class="apple-pill apple-pill-primary">Explore Destinations</a>
             <a href="/listings?type=villa" class="apple-pill apple-pill-ghost-dark">Browse Villas</a>
@@ -51,22 +152,24 @@
 
     <div class="billboard-stage">
         <a href="/destinations" class="billboard-media-frame billboard-media-dark" aria-label="Explore popular destinations on Stayora">
-            <img src="/images/hero-villa.jpg" alt="Modern cantilevered glass cliffside villa overlooking the ocean at twilight" class="media-cover">
-            <div class="billboard-media-caption">
-                <span>24 Destinations</span>
-                <h3>Twilight cliffside luxury.</h3>
+            <img src="/images/hero-villa.jpg" alt="Modern cantilevered dark concrete and glass cliffside villa glowing warmly over a moody twilight ocean with infinity pool" class="media-cover">
+            <div class="billboard-media-footer">
+                <div class="billboard-media-caption">
+                    <span>Pan India</span>
+                    <h3>Twilight cliffside luxury.</h3>
+                </div>
+                <span class="media-glass-cta" aria-hidden="true">Explore &rarr;</span>
             </div>
         </a>
     </div>
 </section>
 
-<!-- 4. Apple Signature 2x2 Full-Width Promo Grid (12px White Gutters) -->
 <section class="apple-promo-grid" aria-label="Featured experiences and hosting">
 
-    <!-- Tile 1: Private Retreats -->
     <article class="promo-tile promo-tile-photo">
-        <img src="/images/spotlight-retreat.jpg" alt="Private architectural courtyard retreat with reflecting pool at golden hour" class="media-cover">
+        <img src="/images/private-retreats-4k.jpg" alt="Sculptural white travertine cliffside villa colonnade with mirror turquoise infinity pool at twilight" class="media-cover">
         <div class="promo-tile-content">
+            <span class="promo-eyebrow">Villas &amp; Retreats</span>
             <h2 class="promo-title">Private Retreats</h2>
             <p class="promo-sub">Quiet villas. Tranquil pools.</p>
             <div class="promo-actions">
@@ -75,21 +178,21 @@
         </div>
     </article>
 
-    <!-- Tile 2: Curated Interiors -->
     <article class="promo-tile promo-tile-photo">
-        <img src="/images/spotlight-interior.jpg" alt="Minimalist luxury suite with warm recessed lighting and panoramic views" class="media-cover">
+        <img src="/images/curated-interiors-4k.jpg" alt="Double-height minimalist luxury suite with smoked walnut wood slats, travertine walls, and blue-hour ocean panorama" class="media-cover">
         <div class="promo-tile-content">
+            <span class="promo-eyebrow">Boutique Hotels</span>
             <h2 class="promo-title">Curated Interiors</h2>
-            <p class="promo-sub">Design-led rooms. 24 cities.</p>
+            <p class="promo-sub">Design-led rooms. Pan India.</p>
             <div class="promo-actions">
                 <a href="/listings?type=hotel" class="apple-pill apple-pill-primary apple-pill-sm">Explore Hotels</a>
             </div>
         </div>
     </article>
 
-    <!-- Tile 3: Built on Trust -->
     <article class="promo-tile promo-tile-light">
         <div class="promo-tile-content">
+            <span class="promo-eyebrow promo-eyebrow-blue">Guest Promise</span>
             <h2 class="promo-title">Built on Trust</h2>
             <p class="promo-sub">Verified homes. Transparent rates.</p>
         </div>
@@ -134,9 +237,9 @@
         </div>
     </article>
 
-    <!-- Tile 4: Host on Stayora -->
     <article class="promo-tile promo-tile-dark">
         <div class="promo-tile-content">
+            <span class="promo-eyebrow">Host Portal</span>
             <h2 class="promo-title">Host on Stayora</h2>
             <p class="promo-sub">Your space. Full control.</p>
             <div class="promo-actions">
@@ -172,72 +275,180 @@
 
 </section>
 
-<!-- 4B. Apple-Style Edge-to-Edge Curated Spaces Photo Gallery (4 Clean Architectural Stays) -->
-<section class="apple-spaces-strip" aria-label="Curated architectural stays">
-    <a href="/listings?type=villa" class="space-photo-card">
-        <img src="/images/villa-modern.jpg" alt="Modern white concrete villa with teak wood ceiling and turquoise pool" class="media-cover" loading="lazy">
-        <div class="space-photo-caption">
-            <span>Poolside Villas</span>
-            <h3>Modern Coastal Architecture</h3>
+<section class="apple-spaces-section" aria-label="Curated architectural stays">
+    <div class="apple-spaces-head">
+        <div>
+            <span class="billboard-eyebrow">Curated Collections</span>
+            <h2 class="spaces-section-title">Explore by architectural style</h2>
         </div>
-    </a>
+        <span class="spaces-swipe-hint" aria-hidden="true">Swipe &rarr;</span>
+    </div>
 
-    <a href="/listings?type=resort" class="space-photo-card">
-        <img src="/images/estate-luxury.jpg" alt="Luxury sunlit pool estate with outdoor lounge and stone terrace" class="media-cover" loading="lazy">
-        <div class="space-photo-caption">
-            <span>Luxury Resorts</span>
-            <h3>Private Pool Estates</h3>
-        </div>
-    </a>
+    <div class="apple-spaces-strip">
+        <a href="/listings?type=villa" class="space-photo-card">
+            <img src="/images/style-poolside-villa-4k.jpg" alt="Modern cantilevered concrete and warm teak coastal poolside villa with aquamarine infinity pool" class="media-cover" loading="lazy">
+            <div class="space-photo-caption">
+                <span>Poolside Villas</span>
+                <h3>Modern Coastal Architecture</h3>
+            </div>
+            <span class="space-photo-arrow" aria-hidden="true">&rarr;</span>
+        </a>
 
-    <a href="/listings?type=apartment" class="space-photo-card">
-        <img src="/images/loft-penthouse.jpg" alt="Open-plan minimalist designer residence with warm wood paneling and glass walls" class="media-cover" loading="lazy">
-        <div class="space-photo-caption">
-            <span>City Residences</span>
-            <h3>Sunlit Designer Lofts</h3>
-        </div>
-    </a>
+        <a href="/listings?type=resort" class="space-photo-card">
+            <img src="/images/style-luxury-resort-4k.jpg" alt="Symmetrical timber and glass island resort pavilions flanking a turquoise infinity pool and ocean lagoon at dusk" class="media-cover" loading="lazy">
+            <div class="space-photo-caption">
+                <span>Luxury Resorts</span>
+                <h3>Private Lagoon Estates</h3>
+            </div>
+            <span class="space-photo-arrow" aria-hidden="true">&rarr;</span>
+        </a>
 
-    <a href="/listings?type=guesthouse" class="space-photo-card">
-        <img src="/images/minimal-suite.jpg" alt="Warm minimalist boutique lounge with brass arc lamp and natural light" class="media-cover" loading="lazy">
-        <div class="space-photo-caption">
-            <span>Boutique Stays</span>
-            <h3>Calm Minimalist Retreats</h3>
-        </div>
-    </a>
+        <a href="/listings?type=apartment" class="space-photo-card">
+            <img src="/images/style-city-residence-4k.jpg" alt="Double-height minimalist Manhattan penthouse living room with travertine wall and golden-hour city skyline" class="media-cover" loading="lazy">
+            <div class="space-photo-caption">
+                <span>City Residences</span>
+                <h3>Sunlit Designer Lofts</h3>
+            </div>
+            <span class="space-photo-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <a href="/listings?type=guesthouse" class="space-photo-card">
+            <img src="/images/spotlight-interior.jpg" alt="Minimalist warm travertine boutique suite with backlit stone wall and panoramic coastal mountain view" class="media-cover" loading="lazy">
+            <div class="space-photo-caption">
+                <span>Boutique Stays</span>
+                <h3>Calm Minimalist Retreats</h3>
+            </div>
+            <span class="space-photo-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+    </div>
 </section>
 
-<!-- 5. Minimalist Apple Vision Band -->
-<section class="apple-vision-band" id="vision">
-    <div class="apple-band-inner">
+<section class="apple-vision-band" id="experience">
+    <div class="apple-band-inner" id="vision">
         <div class="billboard-copy">
-            <h2 class="billboard-title">Our Vision</h2>
+            <span class="billboard-eyebrow">Effortless by Design</span>
+            <h2 class="billboard-title">One platform. Two seamless worlds.</h2>
             <p class="billboard-subtitle">Clean design. Honest hospitality.</p>
+
+            <div class="home-segment-wrap">
+                <div class="home-segment-control" role="tablist" aria-label="Switch between traveler and host experience" id="homeExperienceTabs">
+                    <span class="home-segment-thumb" aria-hidden="true"></span>
+                    <button
+                        type="button"
+                        class="home-segment-btn is-active"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="panel-travelers"
+                        data-tab="travelers"
+                    >
+                        For Travellers
+                    </button>
+                    <button
+                        type="button"
+                        class="home-segment-btn"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="panel-hosts"
+                        data-tab="hosts"
+                    >
+                        For Hosts
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div class="vision-columns">
+        <div class="vision-columns home-exp-panel is-active" id="panel-travelers" role="tabpanel">
             <div class="vision-col">
-                <span class="vision-num">01</span>
-                <h3>A Verified Host Network</h3>
-                <p>Empowering independent homeowners and boutique hosts with tools that reward care, cleanliness, and reliability.</p>
+                <div class="vision-col-head">
+                    <span class="vision-num">01</span>
+                    <span class="vision-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Discover Verified Spaces</h3>
+                <p>Filter by city, stay style, and budget across admin-reviewed villas, resorts, and boutique rooms.</p>
             </div>
 
             <div class="vision-col">
-                <span class="vision-num">02</span>
-                <h3>Effortless End-to-End Stays</h3>
-                <p>Instant room reservations, smart check-in details, and clear communication from search to checkout.</p>
+                <div class="vision-col-head">
+                    <span class="vision-num">02</span>
+                    <span class="vision-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="17" rx="3"></rect>
+                            <line x1="8" y1="2.5" x2="8" y2="5.5"></line>
+                            <line x1="16" y1="2.5" x2="16" y2="5.5"></line>
+                            <line x1="3" y1="9.5" x2="21" y2="9.5"></line>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Book with Complete Clarity</h3>
+                <p>Real-time room availability locks, clear cancellation policies, and exact totals with &#8377;0 hidden service fees.</p>
             </div>
 
             <div class="vision-col">
-                <span class="vision-num">03</span>
-                <h3>Design-Led Spaces Worldwide</h3>
-                <p>Curating architectural villas, quiet retreats, and city lofts that turn every trip into a memorable stay.</p>
+                <div class="vision-col-head">
+                    <span class="vision-num">03</span>
+                    <span class="vision-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Manage Every Trip Smoothly</h3>
+                <p>Track upcoming stays, contact hosts directly, review completed visits, or cancel transparently from your dashboard.</p>
+            </div>
+        </div>
+
+        <div class="vision-columns home-exp-panel" id="panel-hosts" role="tabpanel" hidden>
+            <div class="vision-col">
+                <div class="vision-col-head">
+                    <span class="vision-num">01</span>
+                    <span class="vision-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 10.5 12 3l9 7.5"></path>
+                            <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                        </svg>
+                    </span>
+                </div>
+                <h3>List Properties &amp; Rooms Fast</h3>
+                <p>Upload high-res galleries, configure room categories, set capacities, and pick your preferred cancellation policy.</p>
+            </div>
+
+            <div class="vision-col">
+                <div class="vision-col-head">
+                    <span class="vision-num">02</span>
+                    <span class="vision-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <polyline points="9 12 11 14 15 10"></polyline>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Earn the Verified Host Badge</h3>
+                <p>Admin quality checks protect both guests and hosts, helping trusted properties stand out immediately.</p>
+            </div>
+
+            <div class="vision-col">
+                <div class="vision-col-head">
+                    <span class="vision-num">03</span>
+                    <span class="vision-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </span>
+                </div>
+                <h3>Track Bookings &amp; Revenue Live</h3>
+                <p>Filter reservations by property, monitor upcoming check-ins, and keep 100% control over pricing and inventory.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 6. Minimalist Keynote Founder Quote -->
 <section class="apple-founder-band">
     <div class="apple-band-inner founder-inner">
         <span class="billboard-eyebrow">A note from the founder</span>

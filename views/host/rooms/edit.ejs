@@ -19,7 +19,7 @@
         id="roomForm"
     >
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-        <!-- 1. Room Details -->
+
         <div class="host-card">
             <h2 class="host-card-title">Room Details</h2>
 
@@ -89,7 +89,6 @@
             </div>
         </div>
 
-        <!-- 2. Room Photos -->
         <div class="host-card">
             <h2 class="host-card-title">Room Photos</h2>
             <p class="host-card-hint">Leave empty to keep existing photos, or upload up to 4 additional photos (max 5 MB each).</p>
@@ -121,7 +120,6 @@
             </div>
         </div>
 
-        <!-- 3. Room Amenities -->
         <% if (amenities && amenities.length > 0) { %>
             <div class="host-card">
                 <h2 class="host-card-title">Room Amenities</h2>
@@ -143,7 +141,6 @@
             </div>
         <% } %>
 
-        <!-- Submit Actions -->
         <div class="host-form-actions">
             <a href="/host/listings/<%= property.ID %>" class="host-cancel-btn">Cancel</a>
             <button type="submit" class="host-submit-btn" id="submitRoomBtn">Save Room Changes</button>

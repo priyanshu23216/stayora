@@ -1,6 +1,5 @@
 <div class="categories-page categories-showcase">
 
-    <!-- Editorial Hero Header -->
     <header class="cat-hero">
         <span class="cat-eyebrow">
             <%- include('../partials/brand-mark.ejs') %>
@@ -19,7 +18,6 @@
         </div>
     </header>
 
-    <!-- Floating Frosted-Glass Category Jump Dock -->
     <div class="cat-dock-wrap">
         <nav class="cat-dock" aria-label="Jump to category" data-cat-dock>
             <% for (let i = 0; i < categories.length; i++) { %>
@@ -50,7 +48,6 @@
         </nav>
     </div>
 
-    <!-- Category-Wise Editorial Sections -->
     <div class="cat-sections-wrap">
         <% for (let i = 0; i < categories.length; i++) { %>
             <% const category = categories[i]; %>
@@ -134,7 +131,6 @@
         <% } %>
     </div>
 
-    <!-- Bottom Studio Banner -->
     <section class="cat-bottom-cta" data-cat-reveal>
         <div class="cat-cta-content">
             <span class="cat-cta-eyebrow">Curated Discovery</span>
