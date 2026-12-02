@@ -2,7 +2,47 @@ document.addEventListener("DOMContentLoaded", () => {
     const groups = Array.from(document.querySelectorAll(".filter-group[data-filter-select]"));
     if (groups.length === 0) return;
 
+    const filterFormEl = document.querySelector(".filter-form");
+    let barLiquidPill = null;
+    if (filterFormEl) {
+        barLiquidPill = document.createElement("span");
+        barLiquidPill.className = "filter-bar-liquid-pill";
+        barLiquidPill.setAttribute("aria-hidden", "true");
+        filterFormEl.prepend(barLiquidPill);
+    }
+
+    const moveBarPillTo = (triggerEl) => {
+        if (!barLiquidPill || !filterFormEl || !triggerEl || window.innerWidth < 768) {
+            if (barLiquidPill) barLiquidPill.style.opacity = "0";
+            return;
+        }
+        const formRect = filterFormEl.getBoundingClientRect();
+        const trigRect = triggerEl.getBoundingClientRect();
+        if (trigRect.width === 0 || trigRect.height === 0) return;
+        barLiquidPill.style.width = `${trigRect.width}px`;
+        barLiquidPill.style.height = `${trigRect.height}px`;
+        barLiquidPill.style.transform = `translate3d(${trigRect.left - formRect.left}px, ${trigRect.top - formRect.top}px, 0)`;
+        barLiquidPill.style.opacity = "1";
+    };
+
+    const syncBarPillToOpen = () => {
+        if (!barLiquidPill) return;
+        const openTrigger = filterFormEl
+            ? filterFormEl.querySelector(".filter-group.is-open .apple-select-trigger")
+            : null;
+        if (openTrigger && window.innerWidth >= 768) {
+            moveBarPillTo(openTrigger);
+        } else {
+            barLiquidPill.style.opacity = "0";
+        }
+    };
+
+    if (filterFormEl) {
+        filterFormEl.addEventListener("pointerleave", syncBarPillToOpen);
+    }
+
     const groupControllers = [];
+    const menuPillCleaners = [];
 
     const closeAll = (exceptGroup = null) => {
         for (const group of groups) {
@@ -14,6 +54,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 opt.classList.remove("is-highlighted");
             }
         }
+        for (const clearFn of menuPillCleaners) {
+            clearFn(exceptGroup);
+        }
+        if (!exceptGroup) {
+            syncBarPillToOpen();
+        }
     };
 
     for (const group of groups) {
@@ -24,10 +70,79 @@ document.addEventListener("DOMContentLoaded", () => {
         const searchInput = group.querySelector(".apple-menu-search-input");
         const emptyEl = group.querySelector(".apple-menu-empty");
         const menuEl = group.querySelector(".apple-select-menu");
+        const scrollWrap = group.querySelector(".apple-menu-scroll");
 
         if (!trigger || !valueEl || !hiddenInput) continue;
 
         let highlightIndex = -1;
+        let activeMenuPillOpt = null;
+        let menuPillStretchTimer = null;
+
+        const pillHost = scrollWrap || menuEl;
+        let menuLiquidPill = null;
+        if (pillHost) {
+            menuLiquidPill = document.createElement("span");
+            menuLiquidPill.className = "apple-menu-liquid-pill";
+            menuLiquidPill.setAttribute("aria-hidden", "true");
+            pillHost.prepend(menuLiquidPill);
+        }
+
+        const clearMenuPill = () => {
+            if (!menuLiquidPill) return;
+            menuLiquidPill.style.opacity = "0";
+            menuLiquidPill.classList.remove("is-stretching");
+            activeMenuPillOpt = null;
+        };
+
+        menuPillCleaners.push((exceptGroup) => {
+            if (group !== exceptGroup) clearMenuPill();
+        });
+
+        const glideMenuPillTo = (target, stretch = true) => {
+            if (!menuLiquidPill || !target || target.hidden) return;
+            if (target.offsetWidth === 0 || target.offsetHeight === 0) return;
+
+            const left = target.offsetLeft;
+            const top = target.offsetTop;
+            const changed = activeMenuPillOpt && activeMenuPillOpt !== target;
+            activeMenuPillOpt = target;
+
+            menuLiquidPill.style.width = `${target.offsetWidth}px`;
+            menuLiquidPill.style.height = `${target.offsetHeight}px`;
+            menuLiquidPill.style.opacity = "1";
+
+            if (stretch && changed) {
+                menuLiquidPill.classList.add("is-stretching");
+                menuLiquidPill.style.transform = `translate3d(${left}px, ${top}px, 0) scaleY(1.06) scaleX(0.985)`;
+                if (menuPillStretchTimer) window.clearTimeout(menuPillStretchTimer);
+                menuPillStretchTimer = window.setTimeout(() => {
+                    menuLiquidPill.classList.remove("is-stretching");
+                    menuLiquidPill.style.transform = `translate3d(${left}px, ${top}px, 0) scale(1)`;
+                    menuPillStretchTimer = null;
+                }, 130);
+            } else {
+                menuLiquidPill.style.transform = `translate3d(${left}px, ${top}px, 0) scale(1)`;
+            }
+        };
+
+        trigger.addEventListener("pointerenter", () => moveBarPillTo(trigger));
+        trigger.addEventListener("focus", () => moveBarPillTo(trigger));
+
+        if (menuEl) {
+            menuEl.addEventListener("pointermove", (event) => {
+                const rect = menuEl.getBoundingClientRect();
+                menuEl.style.setProperty("--fmx", `${event.clientX - rect.left}px`);
+                menuEl.style.setProperty("--fmy", `${event.clientY - rect.top}px`);
+                menuEl.style.setProperty("--fm-opacity", "1");
+            });
+
+            menuEl.addEventListener("pointerleave", () => {
+                menuEl.style.setProperty("--fm-opacity", "0");
+                if (highlightIndex < 0) {
+                    clearMenuPill();
+                }
+            });
+        }
 
         const getVisibleOptions = () => options.filter((opt) => !opt.hidden);
 
@@ -36,11 +151,13 @@ document.addEventListener("DOMContentLoaded", () => {
             for (const opt of options) opt.classList.remove("is-highlighted");
             if (visible.length === 0 || nextIndex < 0) {
                 highlightIndex = -1;
+                clearMenuPill();
                 return;
             }
             highlightIndex = (nextIndex + visible.length) % visible.length;
             visible[highlightIndex].classList.add("is-highlighted");
             visible[highlightIndex].scrollIntoView({ block: "nearest" });
+            glideMenuPillTo(visible[highlightIndex], true);
         };
 
         const selectOption = (opt, silent = false) => {
@@ -71,6 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
             group.classList.remove("is-open");
             trigger.setAttribute("aria-expanded", "false");
             setHighlight(-1);
+            syncBarPillToOpen();
         };
 
         const syncFromValue = (targetVal) => {
@@ -112,12 +230,18 @@ document.addEventListener("DOMContentLoaded", () => {
             group.classList.toggle("is-open", willOpen);
             trigger.setAttribute("aria-expanded", String(willOpen));
 
-            if (willOpen && searchInput) {
-                searchInput.value = "";
-                filterMenuOptions();
-                window.requestAnimationFrame(() => {
-                    searchInput.focus({ preventScroll: true });
-                });
+            if (willOpen) {
+                moveBarPillTo(trigger);
+                if (searchInput) {
+                    searchInput.value = "";
+                    filterMenuOptions();
+                    window.requestAnimationFrame(() => {
+                        searchInput.focus({ preventScroll: true });
+                    });
+                }
+            } else {
+                clearMenuPill();
+                syncBarPillToOpen();
             }
         };
 
@@ -181,6 +305,8 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         for (const opt of options) {
+            opt.addEventListener("pointerenter", () => glideMenuPillTo(opt, true));
+            opt.addEventListener("focus", () => glideMenuPillTo(opt, false));
             opt.addEventListener("click", (event) => {
                 event.stopPropagation();
                 selectOption(opt);
@@ -385,6 +511,8 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
             syncFilterControlsFromUrl(targetUrl);
+
+            document.dispatchEvent(new CustomEvent("stayora:listings-updated"));
 
             if (loader) {
                 loader.observeImages(listingsSection);

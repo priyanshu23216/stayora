@@ -69,6 +69,8 @@ lists.get("/", async (req, res, next) => {
             console.error("Listings cache read error (falling back to MySQL):", cacheErr.message);
         }
 
+        const savedPropertyIds = await getSavedPropertyIds(req.user);
+
         if (cachedValue) {
             const parsedObj = JSON.parse(cachedValue);
             return res.render("listings/listings", {
@@ -80,6 +82,7 @@ lists.get("/", async (req, res, next) => {
                 type: type,
                 price: price,
                 sort: sort,
+                savedPropertyIds,
             });
         }
 
@@ -178,9 +181,188 @@ lists.get("/", async (req, res, next) => {
             type: type,
             price: price,
             sort: sort,
+            savedPropertyIds,
         });
     } catch (err) {
         return next(err);
+    }
+});
+
+// 1B. GET /listings/map-states -> Always returns All-India state starting prices (1 single Redis key, ignores all filters)
+lists.get("/map-states", async (req, res) => {
+    try {
+        const cacheVersion = await getListingsCacheVersion();
+        const cacheKey = `listings:map:states:v${cacheVersion}`;
+
+        let cachedValue = null;
+        try {
+            cachedValue = await redis.get(cacheKey);
+        } catch (cacheErr) {
+            console.error("Map states cache read error (falling back to MySQL):", cacheErr.message);
+        }
+
+        if (cachedValue) {
+            return res.json(JSON.parse(cachedValue));
+        }
+
+        const [rows] = await db.execute(
+            `SELECT
+                TRIM(state) AS state,
+                COUNT(*) AS stay_count,
+                COUNT(DISTINCT city) AS city_count,
+                MIN(price_per_night) AS min_price,
+                AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN latitude END) AS avg_lat,
+                AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN longitude END) AS avg_lng
+             FROM properties
+             WHERE verification_status = 'approved'
+               AND state IS NOT NULL
+               AND TRIM(state) <> ''
+             GROUP BY TRIM(state)
+             ORDER BY stay_count DESC, state ASC`
+        );
+
+        let totalStays = 0;
+        const states = rows.map((row) => {
+            const stayCount = Number(row.stay_count) || 0;
+            totalStays += stayCount;
+            return {
+                state: row.state,
+                stayCount,
+                cityCount: Number(row.city_count) || 0,
+                minPrice: Number(row.min_price) || 0,
+                avgLat: row.avg_lat !== null && row.avg_lat !== undefined ? Number(row.avg_lat) : null,
+                avgLng: row.avg_lng !== null && row.avg_lng !== undefined ? Number(row.avg_lng) : null,
+            };
+        });
+
+        const payload = { totalStays, states };
+
+        if (states.length > 0) {
+            try {
+                await redis.set(cacheKey, JSON.stringify(payload), "EX", 600);
+            } catch (cacheErr) {
+                console.error("Map states cache write error:", cacheErr.message);
+            }
+        }
+
+        return res.json(payload);
+    } catch (err) {
+        console.error("Map states route error:", err);
+        return res.status(500).json({ error: "Could not load All-India map data." });
+    }
+});
+
+// 1C. GET /listings/map-state-stays -> Returns city breakdown & individual price pins for a clicked state/city
+lists.get("/map-state-stays", async (req, res) => {
+    try {
+        const state = getCleanQueryText(req.query.state, 60);
+        const city = getCleanQueryText(req.query.city, 60);
+
+        if (!state) {
+            return res.status(400).json({ error: "State is required." });
+        }
+
+        const cacheVersion = await getListingsCacheVersion();
+        const stateKey = state.toLowerCase();
+        const cityKey = city ? city.toLowerCase() : "all";
+        const cacheKey = `listings:map:state:v${cacheVersion}:${stateKey}:${cityKey}`;
+
+        const savedSet = await getSavedPropertyIds(req.user);
+        const savedIds = Array.from(savedSet);
+
+        let cachedValue = null;
+        try {
+            cachedValue = await redis.get(cacheKey);
+        } catch (cacheErr) {
+            console.error("Map state stays cache read error (falling back to MySQL):", cacheErr.message);
+        }
+
+        if (cachedValue) {
+            const parsed = JSON.parse(cachedValue);
+            return res.json({ ...parsed, savedIds });
+        }
+
+        const [cityRows] = await db.execute(
+            `SELECT
+                TRIM(city) AS city,
+                COUNT(*) AS stay_count,
+                MIN(price_per_night) AS min_price,
+                AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN latitude END) AS avg_lat,
+                AVG(CASE WHEN latitude IS NOT NULL AND longitude IS NOT NULL AND NOT (latitude = 0 AND longitude = 0) THEN longitude END) AS avg_lng
+             FROM properties
+             WHERE verification_status = 'approved'
+               AND TRIM(state) = ?
+               AND city IS NOT NULL
+               AND TRIM(city) <> ''
+             GROUP BY TRIM(city)
+             ORDER BY stay_count DESC, city ASC`,
+            [state]
+        );
+
+        let totalInState = 0;
+        const cities = cityRows.map((row) => {
+            const stayCount = Number(row.stay_count) || 0;
+            totalInState += stayCount;
+            return {
+                city: row.city,
+                stayCount,
+                minPrice: Number(row.min_price) || 0,
+                avgLat: row.avg_lat !== null && row.avg_lat !== undefined ? Number(row.avg_lat) : null,
+                avgLng: row.avg_lng !== null && row.avg_lng !== undefined ? Number(row.avg_lng) : null,
+            };
+        });
+
+        let stays = [];
+        const shouldLoadStays = Boolean(city) || cities.length <= 1;
+
+        if (shouldLoadStays && totalInState > 0) {
+            const whereClause = city
+                ? `WHERE verification_status = 'approved' AND TRIM(state) = ? AND TRIM(city) = ?`
+                : `WHERE verification_status = 'approved' AND TRIM(state) = ?`;
+            const params = city ? [state, city] : [state];
+
+            const [stayRows] = await db.execute(
+                `SELECT ID, title, image, city, state, PROPERTY_TYPE, price_per_night, latitude, longitude
+                 FROM properties
+                 ${whereClause}
+                 ORDER BY price_per_night ASC, ID ASC
+                 LIMIT 45`,
+                params
+            );
+
+            stays = stayRows.map((row) => ({
+                id: row.ID,
+                title: row.title,
+                image: row.image,
+                city: row.city,
+                state: row.state,
+                type: row.PROPERTY_TYPE,
+                price: Number(row.price_per_night) || 0,
+                lat: row.latitude !== null && row.latitude !== undefined ? Number(row.latitude) : null,
+                lng: row.longitude !== null && row.longitude !== undefined ? Number(row.longitude) : null,
+            }));
+        }
+
+        const publicPayload = {
+            state,
+            city: city || (cities.length === 1 ? cities[0].city : ""),
+            totalInState,
+            cities,
+            stays,
+        };
+
+        if (totalInState > 0) {
+            try {
+                await redis.set(cacheKey, JSON.stringify(publicPayload), "EX", 600);
+            } catch (cacheErr) {
+                console.error("Map state stays cache write error:", cacheErr.message);
+            }
+        }
+
+        return res.json({ ...publicPayload, savedIds });
+    } catch (err) {
+        console.error("Map state stays route error:", err);
+        return res.status(500).json({ error: "Could not load stays for this state." });
     }
 });
 
@@ -227,6 +409,22 @@ lists.post("/update/host", isLoggedIn, async (req, res, next) => {
     }
 });
 
+async function getSavedPropertyIds(user) {
+    if (!user || !user.ID || user.ROLE === "admin") {
+        return new Set();
+    }
+    try {
+        const [rows] = await db.execute(
+            `SELECT property_id FROM wishlists WHERE USER_ID = ?`,
+            [user.ID]
+        );
+        return new Set(rows.map((r) => r.property_id));
+    } catch (err) {
+        console.error("Wishlist lookup error:", err.message);
+        return new Set();
+    }
+}
+
 function buildPropertyMeta(property) {
     const price = Number(property.price_per_night || 0).toLocaleString("en-IN");
     const shortDesc = String(property.description || "").trim().slice(0, 140);
@@ -258,6 +456,8 @@ lists.get("/:id", async (req, res, next) => {
             console.error("Property cache read error (falling back to MySQL):", cacheErr.message);
         }
 
+        const savedPropertyIds = await getSavedPropertyIds(req.user);
+
         if (cachedData) {
             const parsedData = JSON.parse(cachedData);
             if (Array.isArray(parsedData.similarStays)) {
@@ -272,6 +472,7 @@ lists.get("/:id", async (req, res, next) => {
                     reviews: parsedData.reviews,
                     avgRating: parsedData.avgRating,
                     similarStays: parsedData.similarStays,
+                    savedPropertyIds,
                 });
             }
         }
@@ -445,6 +646,7 @@ lists.get("/:id", async (req, res, next) => {
             reviews: reviews,
             avgRating: avgRating,
             similarStays: similarStays,
+            savedPropertyIds,
         });
     } catch (err) {
         return next(err);

@@ -393,6 +393,100 @@ guestRouter.post("/bookings/:bookingId/review", reviewRateLimiter, async (req, r
     }
 });
 
+// Rate limiter for wishlist toggles (max 40 toggles per minute per user)
+async function wishlistRateLimiter(req, res, next) {
+    try {
+        const key = `ratelimit:wishlist:${req.user.ID}`;
+        const count = await atomicIncrWithExpiry(key, 60);
+        if (count > 40) {
+            return res.status(429).json({ error: "Too many requests. Please wait a moment." });
+        }
+        return next();
+    } catch (err) {
+        return next();
+    }
+}
+
+// 4. GET /guest/wishlist -> Show logged-in user's saved stays (newest first)
+guestRouter.get("/wishlist", async (req, res, next) => {
+    try {
+        const userId = req.user.ID;
+
+        const [savedStays] = await db.execute(
+            `SELECT
+                 properties.ID,
+                 properties.title,
+                 properties.image,
+                 properties.city,
+                 properties.state,
+                 properties.PROPERTY_TYPE,
+                 properties.price_per_night,
+                 ROUND(COALESCE(AVG(review.RATING), 0), 1) AS avg_rating,
+                 COUNT(review.ID) AS review_count,
+                 wishlists.CREATED_AT AS saved_at
+             FROM wishlists
+             JOIN properties ON wishlists.property_id = properties.ID
+             LEFT JOIN review ON properties.ID = review.property_id
+             WHERE wishlists.USER_ID = ?
+               AND properties.verification_status = 'approved'
+             GROUP BY properties.ID, wishlists.CREATED_AT
+             ORDER BY wishlists.CREATED_AT DESC`,
+            [userId]
+        );
+
+        return res.render("guest/wishlist", {
+            title: "Saved Stays",
+            savedStays,
+        });
+    } catch (err) {
+        return next(err);
+    }
+});
+
+// 5. POST /guest/wishlist/:propertyId/toggle -> Save or remove a stay in user's wishlist (JSON)
+guestRouter.post("/wishlist/:propertyId/toggle", wishlistRateLimiter, async (req, res) => {
+    try {
+        const propertyId = req.params.propertyId;
+        const userId = req.user.ID;
+
+        if (!isValidUuid(propertyId)) {
+            return res.status(400).json({ error: "Invalid property reference." });
+        }
+
+        const [existing] = await db.execute(
+            `SELECT property_id FROM wishlists WHERE USER_ID = ? AND property_id = ?`,
+            [userId, propertyId]
+        );
+
+        if (existing.length > 0) {
+            await db.execute(
+                `DELETE FROM wishlists WHERE USER_ID = ? AND property_id = ?`,
+                [userId, propertyId]
+            );
+            return res.status(200).json({ saved: false, propertyId });
+        }
+
+        const [propRows] = await db.execute(
+            `SELECT ID FROM properties WHERE ID = ? AND verification_status = 'approved'`,
+            [propertyId]
+        );
+
+        if (propRows.length === 0) {
+            return res.status(404).json({ error: "Stay not found." });
+        }
+
+        await db.execute(
+            `INSERT IGNORE INTO wishlists (USER_ID, property_id) VALUES (?, ?)`,
+            [userId, propertyId]
+        );
+
+        return res.status(200).json({ saved: true, propertyId });
+    } catch (err) {
+        console.error("Wishlist toggle error:", err);
+        return res.status(500).json({ error: "Could not update saved stays." });
+    }
+});
+
 // Error-handling middleware for guest routes
 guestRouter.use((err, req, res, next) => {
     console.error("Guest route error:", err);

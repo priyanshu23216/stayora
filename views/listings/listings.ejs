@@ -10,9 +10,31 @@
                 <% } %>
             </h1>
         </div>
-        <p class="listings-subheading">
-            Handpicked, verified properties with transparent nightly pricing.
-        </p>
+        <div class="listings-head-right">
+            <p class="listings-subheading">
+                Handpicked, verified properties with transparent nightly pricing.
+            </p>
+            <div class="listings-view-toggle" id="listingsViewToggle" role="tablist" aria-label="View mode" data-active="list">
+                <span class="listings-view-thumb" aria-hidden="true"></span>
+                <button type="button" class="listings-view-btn is-active" role="tab" aria-selected="true" data-view="list">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+                    <span>List</span>
+                </button>
+                <button type="button" class="listings-view-btn" role="tab" aria-selected="false" data-view="map">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                        <line x1="8" y1="2" x2="8" y2="18"></line>
+                        <line x1="16" y1="6" x2="16" y2="22"></line>
+                    </svg>
+                    <span>Map</span>
+                </button>
+            </div>
+        </div>
     </header>
 
     <%
@@ -278,16 +300,46 @@
     <% } else { %>
         <div class="listings-grid">
             <% for (let item of listings) { %>
-                <article class="listing-card">
-                    <a
-                        href="/listings/<%= item.ID %>"
-                        class="listing-img-box"
-                        aria-label="View <%= item.title %>"
-                        style="view-transition-name: stay-photo-<%= item.ID %>;"
-                    >
-                        <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy">
-                        <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
-                    </a>
+                <% const isSaved = typeof savedPropertyIds !== "undefined" && savedPropertyIds && savedPropertyIds.has(item.ID); %>
+                <article
+                    class="listing-card"
+                    data-stay-id="<%= item.ID %>"
+                    data-stay-title="<%= item.title %>"
+                    data-stay-image="<%= item.image %>"
+                    data-stay-city="<%= item.city %>"
+                    data-stay-state="<%= item.state %>"
+                    data-stay-type="<%= item.PROPERTY_TYPE %>"
+                    data-stay-price="<%= item.price_per_night %>"
+                    data-stay-lat="<%= item.latitude !== null && item.latitude !== undefined ? item.latitude : '' %>"
+                    data-stay-lng="<%= item.longitude !== null && item.longitude !== undefined ? item.longitude : '' %>"
+                    data-stay-saved="<%= isSaved ? '1' : '0' %>"
+                >
+                    <div class="listing-media-wrap">
+                        <a
+                            href="/listings/<%= item.ID %>"
+                            class="listing-img-box"
+                            aria-label="View <%= item.title %>"
+                            style="view-transition-name: stay-photo-<%= item.ID %>;"
+                        >
+                            <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy">
+                            <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
+                        </a>
+                        <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                            <button
+                                type="button"
+                                class="wishlist-card-btn <%= isSaved ? 'is-saved' : '' %>"
+                                data-wishlist-btn
+                                data-property-id="<%= item.ID %>"
+                                data-property-title="<%= item.title %>"
+                                aria-pressed="<%= isSaved ? 'true' : 'false' %>"
+                                aria-label="<%= isSaved ? 'Remove ' + item.title + ' from saved stays' : 'Save ' + item.title + ' to wishlist' %>"
+                            >
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                </svg>
+                            </button>
+                        <% } %>
+                    </div>
 
                     <div class="listing-info">
                         <h2 class="listing-title">
@@ -308,6 +360,60 @@
             <% } %>
         </div>
     <% } %>
+
+    <div class="listings-map-shell" id="listingsMapShell" hidden>
+        <div id="listingsExploreMap" class="stayora-map-canvas listings-map-canvas" aria-label="Interactive All-India map of stays"></div>
+
+        <div class="listings-map-topbar">
+            <button type="button" class="listings-map-back-btn" id="listingsMapBackBtn" hidden>
+                <span aria-hidden="true">&larr;</span>
+                <span id="listingsMapBackLabel">All India</span>
+            </button>
+            <div class="listings-map-count-pill" id="listingsMapCountPill" aria-live="polite"></div>
+            <a href="/listings" class="listings-map-browse-link" id="listingsMapBrowseLink" hidden></a>
+        </div>
+
+        <article class="listings-map-preview" id="listingsMapPreview" hidden aria-label="Selected stay preview">
+            <button type="button" class="listings-map-preview-close" id="listingsMapPreviewClose" aria-label="Close preview">&times;</button>
+            <a href="/listings" class="listings-map-preview-media" id="mapPreviewMediaLink">
+                <img src="" alt="" class="listings-map-preview-img" id="mapPreviewImg">
+                <span class="listings-map-preview-type" id="mapPreviewType"></span>
+            </a>
+            <div class="listings-map-preview-body">
+                <div class="listings-map-preview-top">
+                    <div class="listings-map-preview-copy">
+                        <p class="listings-map-preview-loc" id="mapPreviewLoc"></p>
+                        <h3 class="listings-map-preview-title">
+                            <a href="/listings" id="mapPreviewTitleLink"></a>
+                        </h3>
+                    </div>
+                    <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                        <button
+                            type="button"
+                            class="listings-map-preview-heart"
+                            id="mapPreviewHeart"
+                            data-wishlist-btn
+                            data-property-id=""
+                            data-property-title=""
+                            aria-pressed="false"
+                            aria-label="Save stay"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    <% } %>
+                </div>
+                <div class="listings-map-preview-foot">
+                    <p class="listings-map-preview-price">
+                        <strong id="mapPreviewPrice"></strong>
+                        <span>/ night</span>
+                    </p>
+                    <a href="/listings" class="listings-map-preview-cta" id="mapPreviewCta">Explore &rarr;</a>
+                </div>
+            </div>
+        </article>
+    </div>
 </section>
 
 <%
@@ -333,5 +439,9 @@
     <% } %>
 </nav>
 
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/css/apple-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
+<script src="/vendor/leaflet/leaflet.js" defer></script>
 <script src="/js/listingsFilter.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
+<script src="/js/listingsMap.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/recentStays.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

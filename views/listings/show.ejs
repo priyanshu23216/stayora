@@ -13,10 +13,29 @@
         <a href="/listings" class="back-link">&larr; Back to all stays</a>
     </div>
 
+    <% const isPropertySaved = typeof savedPropertyIds !== "undefined" && savedPropertyIds && savedPropertyIds.has(property.ID); %>
     <header class="show-header">
-        <div class="show-title-row">
-            <h1 class="show-title"><%= property.title %></h1>
-            <span class="show-type-badge"><%= property.PROPERTY_TYPE %></span>
+        <div class="show-title-row show-title-row-actions">
+            <div class="show-title-left">
+                <h1 class="show-title"><%= property.title %></h1>
+                <span class="show-type-badge"><%= property.PROPERTY_TYPE %></span>
+            </div>
+            <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                <button
+                    type="button"
+                    class="show-save-pill <%= isPropertySaved ? 'is-saved' : '' %>"
+                    data-wishlist-btn
+                    data-property-id="<%= property.ID %>"
+                    data-property-title="<%= property.title %>"
+                    aria-pressed="<%= isPropertySaved ? 'true' : 'false' %>"
+                    aria-label="<%= isPropertySaved ? 'Remove ' + property.title + ' from saved stays' : 'Save ' + property.title + ' to wishlist' %>"
+                >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="wishlist-btn-label"><%= isPropertySaved ? 'Saved' : 'Save' %></span>
+                </button>
+            <% } %>
         </div>
 
         <div class="show-meta-row">
@@ -386,11 +405,29 @@
 
             <div class="similar-stays-grid">
                 <% for (let rec of similarStays) { %>
+                    <% const isRecSaved = typeof savedPropertyIds !== "undefined" && savedPropertyIds && savedPropertyIds.has(rec.ID); %>
                     <article class="similar-stay-card">
-                        <a href="/listings/<%= rec.ID %>" class="similar-stay-media" aria-label="View <%= rec.title %>">
-                            <img src="<%= rec.image %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy">
-                            <span class="similar-stay-type"><%= rec.PROPERTY_TYPE %></span>
-                        </a>
+                        <div class="listing-media-wrap">
+                            <a href="/listings/<%= rec.ID %>" class="similar-stay-media" aria-label="View <%= rec.title %>">
+                                <img src="<%= rec.image %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy">
+                                <span class="similar-stay-type"><%= rec.PROPERTY_TYPE %></span>
+                            </a>
+                            <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
+                                <button
+                                    type="button"
+                                    class="wishlist-card-btn <%= isRecSaved ? 'is-saved' : '' %>"
+                                    data-wishlist-btn
+                                    data-property-id="<%= rec.ID %>"
+                                    data-property-title="<%= rec.title %>"
+                                    aria-pressed="<%= isRecSaved ? 'true' : 'false' %>"
+                                    aria-label="<%= isRecSaved ? 'Remove ' + rec.title + ' from saved stays' : 'Save ' + rec.title + ' to wishlist' %>"
+                                >
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                    </svg>
+                                </button>
+                            <% } %>
+                        </div>
 
                         <div class="similar-stay-body">
                             <div class="similar-stay-top-row">

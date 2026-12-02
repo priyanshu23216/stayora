@@ -154,6 +154,16 @@ CREATE TABLE review (
   FOREIGN KEY (BOOKING_ID) REFERENCES bookings(ID)
 );
 
+-- 12. Wishlists
+CREATE TABLE wishlists (
+  USER_ID VARCHAR(255) NOT NULL,
+  property_id VARCHAR(256) NOT NULL,
+  CREATED_AT TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (USER_ID, property_id),
+  FOREIGN KEY (USER_ID) REFERENCES users(ID) ON DELETE CASCADE,
+  FOREIGN KEY (property_id) REFERENCES properties(ID) ON DELETE CASCADE
+);
+
 -- Master Amenities (used in Host Listing & Room forms)
 INSERT INTO amenities (ID, NAME, CATEGORY) VALUES
   ('5c374590-4908-4e4a-bd38-ccd68d493d72', '24/7 Front Desk', 'property'),

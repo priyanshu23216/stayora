@@ -19,6 +19,15 @@ const FOUNDER_EMAIL = (process.env.FOUNDER_EMAIL || "").toLowerCase().trim();
 const TEN_MINUTES = 600;
 const MAX_OTP_TRIES = 5;
 
+function formatDisplayName(name) {
+    return String(name || "")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+        .join(" ");
+}
+
 // Helper 1: Normalize email for rate-limit keys only (blocks Gmail dot & +alias spam bypass)
 function normalizeEmailForRateLimit(email) {
     let [name, domain] = email.toLowerCase().trim().split("@");
@@ -168,10 +177,11 @@ router.post(
             }
         }
 
+        const displayName = formatDisplayName(req.user.NAME);
         if (FOUNDER_EMAIL && req.user.EMAIL === FOUNDER_EMAIL) {
-            req.flash("jarvis", `Access granted. Welcome back, ${req.user.NAME}.`);
+            req.flash("jarvis", `Access granted. Welcome back, ${displayName}.`);
         } else {
-            req.flash("success", `Welcome back, ${req.user.NAME}!`);
+            req.flash("success", `Welcome back, ${displayName}!`);
         }
         return res.redirect("/");
     }
@@ -347,7 +357,7 @@ router.post("/signup/verify-otp", otpVerifyIPlimiter, async (req, res, next) => 
         req.login(loggedInUser, (err) => {
             if (err) return next(err);
             ensureCsrfToken(req);
-            req.flash("success", `Welcome to Stayora, ${user.name}!`);
+            req.flash("success", `Welcome to Stayora, ${formatDisplayName(user.name)}!`);
             return res.redirect("/");
         });
     } catch (err) {
@@ -423,10 +433,11 @@ router.get(
     }),
     (req, res) => {
         ensureCsrfToken(req);
+        const displayName = formatDisplayName(req.user.NAME);
         if (FOUNDER_EMAIL && req.user.EMAIL === FOUNDER_EMAIL) {
-            req.flash("jarvis", `Access granted. Welcome back, ${req.user.NAME}.`);
+            req.flash("jarvis", `Access granted. Welcome back, ${displayName}.`);
         } else {
-            req.flash("success", `Welcome to Stayora, ${req.user.NAME}!`);
+            req.flash("success", `Welcome to Stayora, ${displayName}!`);
         }
         return res.redirect("/");
     }

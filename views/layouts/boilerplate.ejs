@@ -19,6 +19,8 @@
     <title><%= _pageTitle %></title>
     <meta name="description" content="<%= _pageDesc %>">
     <meta name="theme-color" content="#000000">
+    <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' && csrfToken ? csrfToken : '' %>">
+    <meta name="stayora-auth" content="<%= typeof currentUser !== 'undefined' && currentUser && currentUser.ROLE !== 'admin' ? '1' : '0' %>">
     <link rel="canonical" href="<%= _pageUrl %>">
 
     <meta property="og:type" content="<%= (typeof ogType !== 'undefined' && ogType) ? ogType : 'website' %>">
@@ -137,5 +139,6 @@
     <%- include('../partials/footer.ejs') %>
     <script src="/js/navbar.js<%= _v %>" defer></script>
     <script src="/js/stayoraMotion.js<%= _v %>" defer></script>
+    <script src="/js/wishlist.js<%= _v %>" defer></script>
 </body>
 </html>

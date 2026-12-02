@@ -346,10 +346,18 @@
             </svg>
         </button>
 
-        <div class="guest-confirmed-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <polyline class="guest-confirmed-check" points="5 12.5 10 17.5 19 7.5"></polyline>
+        <div class="guest-confirmed-stage" aria-hidden="true">
+            <span class="guest-confirmed-ripple guest-confirmed-ripple-1"></span>
+            <span class="guest-confirmed-ripple guest-confirmed-ripple-2"></span>
+            <svg class="guest-confirmed-ring-svg" viewBox="0 0 64 64" fill="none">
+                <circle class="guest-confirmed-ring-track" cx="32" cy="32" r="29" stroke-width="2"></circle>
+                <circle class="guest-confirmed-ring-arc" cx="32" cy="32" r="29" stroke-width="2.2" stroke-linecap="round"></circle>
             </svg>
+            <div class="guest-confirmed-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline class="guest-confirmed-check" points="5 12.5 10 17.5 19 7.5"></polyline>
+                </svg>
+            </div>
         </div>
 
         <h2 id="confirmedModalTitle" class="guest-cancel-title">Booking confirmed.</h2>

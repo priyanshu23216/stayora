@@ -1,19 +1,11 @@
 document.addEventListener("DOMContentLoaded", () => {
-
-    initExperienceSwitcher();
-
     const prefersReduced =
         window.matchMedia &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     initStandardShowcase(prefersReduced);
-
-    if (prefersReduced) return;
-
-    initHeroInteractiveAurora();
-    initHeroScrollDepth();
-    initHomeScrollReveals();
-    initBillboardParallax();
+    initDestinationFilterChips();
+    initExperienceSwitcher();
 });
 
 function initStandardShowcase(prefersReduced) {
@@ -21,58 +13,55 @@ function initStandardShowcase(prefersReduced) {
     const track = document.getElementById("standardShowcaseTrack");
     if (!frame || !track) return;
 
-    const slides = Array.from(track.querySelectorAll(".billboard-slide-item"));
+    const slides = Array.from(track.querySelectorAll(".ap-slide-item"));
     const captionEl = document.getElementById("standardShowcaseCaption");
     const eyebrowEl = document.getElementById("standardShowcaseEyebrow");
     const headlineEl = document.getElementById("standardShowcaseHeadline");
+    const linkEl = document.getElementById("standardShowcaseLink");
     const prevBtn = document.getElementById("standardShowcasePrev");
     const nextBtn = document.getElementById("standardShowcaseNext");
-    const coverLink = document.getElementById("standardShowcaseLink");
+    const dotsWrap = document.getElementById("standardShowcaseDots");
+    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".ap-stage-dot")) : [];
 
     const totalSlides = slides.length;
     if (totalSlides < 2) return;
 
-    const INTERVAL_MS = 4000;
-    const DISSOLVE_MS = 1180;
+    const INTERVAL_MS = 4600;
+    const DISSOLVE_MS = 720;
     let currentIndex = 0;
     let isInView = true;
     let timerId = null;
     let settleTimerId = null;
     let captionTimerId = null;
-    let controlsTimerId = null;
-    let lastSwipeAt = 0;
+
+    const syncDots = (idx) => {
+        dots.forEach((dot, i) => {
+            const active = i === idx;
+            dot.classList.toggle("is-active", active);
+            dot.setAttribute("aria-selected", String(active));
+        });
+    };
 
     track.classList.add("is-cinema-ready");
     slides.forEach((slide, idx) => {
-        slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting", "is-drifting");
-        if (idx === 0) {
-            slide.classList.add("is-settled");
-            if (!prefersReduced) {
-                slide.classList.add("is-drifting");
-            }
-        }
+        slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting");
+        if (idx === 0) slide.classList.add("is-settled");
     });
-
-    const revealControlsTemporarily = () => {
-        frame.classList.add("is-controls-visible");
-        if (controlsTimerId) window.clearTimeout(controlsTimerId);
-        controlsTimerId = window.setTimeout(() => {
-            frame.classList.remove("is-controls-visible");
-            controlsTimerId = null;
-        }, 2200);
-    };
+    syncDots(0);
 
     const updateCaption = (slideIndex) => {
         const slide = slides[slideIndex];
-        if (!captionEl || !eyebrowEl || !headlineEl || !slide) return;
+        if (!captionEl || !slide) return;
 
         if (captionTimerId) window.clearTimeout(captionTimerId);
         captionEl.classList.add("is-swapping");
+
         captionTimerId = window.setTimeout(() => {
-            eyebrowEl.textContent = slide.dataset.eyebrow || "";
-            headlineEl.textContent = slide.dataset.headline || "";
+            if (eyebrowEl) eyebrowEl.textContent = slide.dataset.eyebrow || "";
+            if (headlineEl) headlineEl.textContent = slide.dataset.headline || "";
+            if (linkEl && slide.dataset.href) linkEl.setAttribute("href", slide.dataset.href);
             captionEl.classList.remove("is-swapping");
-        }, 200);
+        }, prefersReduced ? 0 : 160);
     };
 
     const stopAuto = () => {
@@ -96,32 +85,28 @@ function initStandardShowcase(prefersReduced) {
 
         slides.forEach((slide) => {
             if (slide !== outgoing && slide !== incoming) {
-                slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting", "is-drifting");
+                slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting");
             }
         });
 
         outgoing.classList.remove("is-preparing", "is-active", "is-settled");
         outgoing.classList.add("is-exiting");
 
-        incoming.classList.remove("is-active", "is-settled", "is-exiting", "is-drifting");
+        incoming.classList.remove("is-active", "is-settled", "is-exiting");
         incoming.classList.add("is-preparing");
         void incoming.offsetWidth;
 
         incoming.classList.remove("is-preparing");
         incoming.classList.add("is-active");
-        if (!prefersReduced) {
-            incoming.classList.add("is-drifting");
-        }
 
         currentIndex = nextIndex;
+        syncDots(nextIndex);
         updateCaption(nextIndex);
 
-        if (resetAuto) {
-            startAuto();
-        }
+        if (resetAuto) startAuto();
 
         settleTimerId = window.setTimeout(() => {
-            outgoing.classList.remove("is-exiting", "is-drifting");
+            outgoing.classList.remove("is-exiting");
             incoming.classList.remove("is-active");
             incoming.classList.add("is-settled");
             settleTimerId = null;
@@ -139,29 +124,14 @@ function initStandardShowcase(prefersReduced) {
         }, INTERVAL_MS);
     };
 
-    if (prevBtn) {
-        prevBtn.addEventListener("click", (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            goToSlide(currentIndex - 1, true);
+    if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
+    if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
+    dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+            const idx = Number(dot.dataset.slide);
+            if (!Number.isNaN(idx)) goToSlide(idx, true);
         });
-    }
-
-    if (nextBtn) {
-        nextBtn.addEventListener("click", (event) => {
-            event.preventDefault();
-            event.stopPropagation();
-            goToSlide(currentIndex + 1, true);
-        });
-    }
-
-    if (coverLink) {
-        coverLink.addEventListener("click", (event) => {
-            if (Date.now() - lastSwipeAt < 350) {
-                event.preventDefault();
-            }
-        });
-    }
+    });
 
     let touchStartX = 0;
     let touchStartY = 0;
@@ -176,7 +146,6 @@ function initStandardShowcase(prefersReduced) {
             touchStartY = event.touches[0].clientY;
             touchDeltaX = 0;
             isHorizontalSwipe = false;
-            revealControlsTemporarily();
         },
         { passive: true }
     );
@@ -199,13 +168,7 @@ function initStandardShowcase(prefersReduced) {
         "touchend",
         () => {
             if (isHorizontalSwipe && Math.abs(touchDeltaX) >= 36) {
-                lastSwipeAt = Date.now();
-                if (touchDeltaX < 0) {
-                    goToSlide(currentIndex + 1, true);
-                } else {
-                    goToSlide(currentIndex - 1, true);
-                }
-                revealControlsTemporarily();
+                goToSlide(touchDeltaX < 0 ? currentIndex + 1 : currentIndex - 1, true);
             }
             touchDeltaX = 0;
             isHorizontalSwipe = false;
@@ -243,22 +206,50 @@ function initStandardShowcase(prefersReduced) {
     startAuto();
 }
 
+function initDestinationFilterChips() {
+    const tabList = document.getElementById("bmDestinationTabs");
+    const grid = document.getElementById("bmFeatureGrid");
+    if (!tabList || !grid) return;
+
+    const chips = Array.from(tabList.querySelectorAll(".ap-option-chip"));
+    const cards = Array.from(grid.querySelectorAll(".ap-utility-card"));
+
+    const applyFilter = (filterKey) => {
+        chips.forEach((chip) => {
+            const active = chip.dataset.filter === filterKey;
+            chip.classList.toggle("is-selected", active);
+            chip.setAttribute("aria-selected", String(active));
+        });
+
+        cards.forEach((card) => {
+            const match = filterKey === "all" || card.dataset.atmosphere === filterKey;
+            card.hidden = !match;
+        });
+    };
+
+    chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+            applyFilter(chip.dataset.filter || "all");
+        });
+    });
+}
+
 function initExperienceSwitcher() {
     const tabList = document.getElementById("homeExperienceTabs");
     if (!tabList) return;
 
-    const buttons = Array.from(tabList.querySelectorAll(".home-segment-btn"));
+    const chips = Array.from(tabList.querySelectorAll(".ap-option-chip"));
     const travelersPanel = document.getElementById("panel-travelers");
     const hostsPanel = document.getElementById("panel-hosts");
-    if (buttons.length === 0 || !travelersPanel || !hostsPanel) return;
+    if (chips.length === 0 || !travelersPanel || !hostsPanel) return;
 
     const activateTab = (tabName) => {
         tabList.setAttribute("data-active", tabName);
 
-        buttons.forEach((btn) => {
-            const isSelected = btn.dataset.tab === tabName;
-            btn.classList.toggle("is-active", isSelected);
-            btn.setAttribute("aria-selected", String(isSelected));
+        chips.forEach((chip) => {
+            const isSelected = chip.dataset.tab === tabName;
+            chip.classList.toggle("is-selected", isSelected);
+            chip.setAttribute("aria-selected", String(isSelected));
         });
 
         const showTravelers = tabName === "travelers";
@@ -269,10 +260,9 @@ function initExperienceSwitcher() {
         hostsPanel.classList.toggle("is-active", !showTravelers);
     };
 
-    buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const targetTab = btn.dataset.tab || "travelers";
-            activateTab(targetTab);
+    chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+            activateTab(chip.dataset.tab || "travelers");
         });
     });
 
@@ -282,197 +272,7 @@ function initExperienceSwitcher() {
         const current = tabList.getAttribute("data-active") || "travelers";
         const nextTab = current === "travelers" ? "hosts" : "travelers";
         activateTab(nextTab);
-        const nextBtn = buttons.find((b) => b.dataset.tab === nextTab);
-        if (nextBtn) nextBtn.focus();
+        const nextChip = chips.find((c) => c.dataset.tab === nextTab);
+        if (nextChip) nextChip.focus();
     });
-}
-
-function initHeroInteractiveAurora() {
-    const hero = document.getElementById("homeHero");
-    if (!hero) return;
-
-    const canHover =
-        window.matchMedia &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    if (!canHover) return;
-
-    let targetX = 50;
-    let targetY = 36;
-    let currentX = 50;
-    let currentY = 36;
-    let rafId = null;
-
-    const tick = () => {
-        currentX += (targetX - currentX) * 0.1;
-        currentY += (targetY - currentY) * 0.1;
-
-        hero.style.setProperty("--hero-x", `${currentX.toFixed(2)}%`);
-        hero.style.setProperty("--hero-y", `${currentY.toFixed(2)}%`);
-
-        const dx = Math.abs(targetX - currentX);
-        const dy = Math.abs(targetY - currentY);
-        if (dx > 0.08 || dy > 0.08) {
-            rafId = window.requestAnimationFrame(tick);
-        } else {
-            rafId = null;
-        }
-    };
-
-    const scheduleTick = () => {
-        if (!rafId) rafId = window.requestAnimationFrame(tick);
-    };
-
-    hero.addEventListener("pointermove", (event) => {
-        const rect = hero.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-
-        targetX = Math.max(10, Math.min(90, ((event.clientX - rect.left) / rect.width) * 100));
-        targetY = Math.max(10, Math.min(85, ((event.clientY - rect.top) / rect.height) * 100));
-        scheduleTick();
-    });
-
-    hero.addEventListener("pointerleave", () => {
-        targetX = 50;
-        targetY = 36;
-        scheduleTick();
-    });
-}
-
-function initHeroScrollDepth() {
-    const hero = document.getElementById("homeHero");
-    if (!hero) return;
-
-    const scrollCue = hero.querySelector(".hero-scroll-cue");
-    let rafId = null;
-
-    const updateHeroDepth = () => {
-        rafId = null;
-        const scrollY = window.scrollY || 0;
-        const heroHeight = hero.offsetHeight || 640;
-
-        if (scrollCue) {
-            scrollCue.classList.toggle("is-hidden", scrollY > 50);
-        }
-
-        const progress = Math.max(0, Math.min(1, scrollY / (heroHeight * 0.85)));
-        const liftPx = (progress * -34).toFixed(2);
-        const scale = (1 - progress * 0.065).toFixed(4);
-        const opacity = (1 - progress * 0.85).toFixed(3);
-
-        hero.style.setProperty("--hero-scroll-y", `${liftPx}px`);
-        hero.style.setProperty("--hero-scroll-scale", scale);
-        hero.style.setProperty("--hero-scroll-opacity", opacity);
-    };
-
-    const requestUpdate = () => {
-        if (rafId === null) {
-            rafId = window.requestAnimationFrame(updateHeroDepth);
-        }
-    };
-
-    updateHeroDepth();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate, { passive: true });
-}
-
-function initHomeScrollReveals() {
-    const revealSelectors = [
-        ".stayora-metric-cell",
-        ".billboard-copy",
-        ".billboard-stage",
-        ".promo-tile",
-        ".apple-spaces-head",
-        ".space-photo-card",
-        "#panel-travelers .vision-col",
-        ".founder-inner",
-    ];
-
-    const targets = Array.from(document.querySelectorAll(revealSelectors.join(", ")));
-
-    const assignStagger = (selector, stepMs) => {
-        const items = document.querySelectorAll(selector);
-        items.forEach((el, idx) => {
-            el.style.setProperty("--reveal-delay", `${idx * stepMs}ms`);
-        });
-    };
-
-    assignStagger(".stayora-metric-cell", 55);
-    assignStagger(".promo-tile", 75);
-    assignStagger(".space-photo-card", 60);
-    assignStagger("#panel-travelers .vision-col", 80);
-
-    const viewportH = window.innerHeight || document.documentElement.clientHeight;
-    const toObserve = [];
-
-    for (const el of targets) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top > viewportH * 0.92) {
-            el.classList.add("apple-reveal");
-            toObserve.push(el);
-        }
-    }
-
-    if ("IntersectionObserver" in window && toObserve.length > 0) {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("is-revealed");
-                        observer.unobserve(entry.target);
-                    }
-                }
-            },
-            {
-                threshold: 0.08,
-                rootMargin: "0px 0px -48px 0px",
-            }
-        );
-
-        for (const el of toObserve) {
-            observer.observe(el);
-        }
-    } else {
-        for (const el of toObserve) {
-            el.classList.add("is-revealed");
-        }
-    }
-}
-
-function initBillboardParallax() {
-    const parallaxFrames = Array.from(document.querySelectorAll(".billboard-media-frame"));
-    if (parallaxFrames.length === 0) return;
-
-    let rafId = null;
-
-    const updateParallax = () => {
-        rafId = null;
-        if (window.innerWidth < 768) {
-            for (const frame of parallaxFrames) {
-                frame.style.setProperty("--parallax-y", "0px");
-            }
-            return;
-        }
-
-        const vh = window.innerHeight || document.documentElement.clientHeight;
-        for (const frame of parallaxFrames) {
-            const rect = frame.getBoundingClientRect();
-            if (rect.bottom < -60 || rect.top > vh + 60) continue;
-
-            const centerOffset =
-                (rect.top + rect.height * 0.5 - vh * 0.5) / (vh * 0.5 + rect.height * 0.5);
-            const clamped = Math.max(-1, Math.min(1, centerOffset));
-            const shiftPx = (clamped * -18).toFixed(2);
-            frame.style.setProperty("--parallax-y", `${shiftPx}px`);
-        }
-    };
-
-    const requestParallax = () => {
-        if (rafId === null) {
-            rafId = window.requestAnimationFrame(updateParallax);
-        }
-    };
-
-    updateParallax();
-    window.addEventListener("scroll", requestParallax, { passive: true });
-    window.addEventListener("resize", requestParallax, { passive: true });
 }

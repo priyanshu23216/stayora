@@ -1017,16 +1017,118 @@ body:has(.guest-page) {
     .guest-modal-close-btn,
     .guest-confirmed-btn-done,
     .guest-confirmed-icon,
-    .guest-confirmed-check {
+    .guest-confirmed-check,
+    .guest-confirmed-ripple,
+    .guest-confirmed-ring-arc,
+    .guest-confirmed-modal .guest-cancel-title,
+    .guest-confirmed-modal .guest-cancel-subtitle,
+    .guest-confirmed-card {
         transition: none !important;
         animation: none !important;
     }
+
+    .guest-confirmed-ripple {
+        display: none !important;
+    }
+
+    .guest-confirmed-ring-arc,
+    .guest-confirmed-check {
+        stroke-dashoffset: 0 !important;
+    }
+
+    .guest-confirmed-modal .guest-cancel-title,
+    .guest-confirmed-modal .guest-cancel-subtitle,
+    .guest-confirmed-card,
+    .guest-confirmed-btn-done {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+@keyframes applePayRippleOuter {
+    0% {
+        transform: scale(0.86);
+        opacity: 0.42;
+    }
+    70% {
+        opacity: 0.14;
+    }
+    100% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
+@keyframes applePayRippleInner {
+    0% {
+        transform: scale(0.9);
+        opacity: 0.48;
+    }
+    100% {
+        transform: scale(1.65);
+        opacity: 0;
+    }
+}
+
+.guest-confirmed-stage {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    margin: 4px auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.guest-confirmed-ripple {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(40, 205, 65, 0.55);
+    background: radial-gradient(circle, rgba(52, 211, 105, 0.14) 0%, rgba(52, 211, 105, 0) 70%);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.86);
+}
+
+.guest-confirmed-backdrop.is-open .guest-confirmed-ripple-1 {
+    animation: applePayRippleOuter 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+}
+
+.guest-confirmed-backdrop.is-open .guest-confirmed-ripple-2 {
+    animation: applePayRippleInner 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+}
+
+.guest-confirmed-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 68px;
+    height: 68px;
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+.guest-confirmed-ring-track {
+    stroke: rgba(40, 205, 65, 0.14);
+}
+
+.guest-confirmed-ring-arc {
+    stroke: #28cd41;
+    stroke-dasharray: 183;
+    stroke-dashoffset: 183;
+    transition: stroke-dashoffset 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+}
+
+.guest-confirmed-backdrop.is-open .guest-confirmed-ring-arc {
+    stroke-dashoffset: 0;
 }
 
 .guest-confirmed-icon {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 16px;
+    position: relative;
+    z-index: 1;
+    width: 52px;
+    height: 52px;
+    margin: 0;
     border-radius: 50%;
     background: linear-gradient(180deg, #34d369 0%, #24b44f 100%);
     color: #ffffff;
@@ -1034,14 +1136,13 @@ body:has(.guest-page) {
     align-items: center;
     justify-content: center;
     box-shadow:
-        0 10px 26px -4px rgba(36, 180, 79, 0.42),
-        0 0 0 6px rgba(40, 205, 65, 0.12),
+        0 8px 22px -4px rgba(36, 180, 79, 0.38),
         inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    transform: scale(0.76);
+    transform: scale(0.72);
     opacity: 0;
     transition:
-        transform 0.48s cubic-bezier(0.22, 1.28, 0.36, 1) 0.08s,
-        opacity 0.28s ease 0.06s;
+        transform 0.52s cubic-bezier(0.22, 1.28, 0.36, 1) 0.1s,
+        opacity 0.28s ease 0.08s;
 }
 
 .guest-confirmed-backdrop.is-open .guest-confirmed-icon {
@@ -1050,18 +1151,47 @@ body:has(.guest-page) {
 }
 
 .guest-confirmed-icon svg {
-    width: 26px;
-    height: 26px;
+    width: 25px;
+    height: 25px;
 }
 
 .guest-confirmed-check {
     stroke-dasharray: 28;
     stroke-dashoffset: 28;
-    transition: stroke-dashoffset 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+    transition: stroke-dashoffset 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
 }
 
 .guest-confirmed-backdrop.is-open .guest-confirmed-check {
     stroke-dashoffset: 0;
+}
+
+/* Subtle Apple-paced staggered reveal inside the confirmation modal */
+.guest-confirmed-modal .guest-cancel-title,
+.guest-confirmed-modal .guest-cancel-subtitle,
+.guest-confirmed-card,
+.guest-confirmed-btn-done {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+.guest-confirmed-modal .guest-cancel-title {
+    transition: opacity 0.36s ease 0.22s, transform 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.22s;
+}
+
+.guest-confirmed-modal .guest-cancel-subtitle {
+    transition: opacity 0.36s ease 0.28s, transform 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.28s;
+}
+
+.guest-confirmed-card {
+    transition: opacity 0.4s ease 0.34s, transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.34s;
+}
+
+.guest-confirmed-backdrop.is-open .guest-confirmed-modal .guest-cancel-title,
+.guest-confirmed-backdrop.is-open .guest-confirmed-modal .guest-cancel-subtitle,
+.guest-confirmed-backdrop.is-open .guest-confirmed-card,
+.guest-confirmed-backdrop.is-open .guest-confirmed-btn-done {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .guest-confirmed-email {
@@ -1141,8 +1271,9 @@ body:has(.guest-page) {
         0 8px 20px -4px rgba(0, 113, 227, 0.36),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
+        opacity 0.4s ease 0.4s,
         background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.22s cubic-bezier(0.32, 1.24, 0.52, 1),
+        transform 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.4s,
         box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1156,6 +1287,7 @@ body:has(.guest-page) {
 .guest-confirmed-btn-done:active {
     transform: scale(0.975);
     transition-duration: 0.1s;
+    transition-delay: 0s;
 }
 
 .guest-confirmed-btn-done:focus-visible {

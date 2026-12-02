@@ -1,0 +1,79 @@
+<section class="listings-section wishlist-page">
+    <header class="listings-hero-head wishlist-hero-head">
+        <div>
+            <span class="listings-eyebrow"><%- include('../partials/brand-mark.ejs') %>Your Shortlist</span>
+            <h1 class="listings-heading">Saved Stays</h1>
+        </div>
+        <div class="wishlist-head-right">
+            <span class="wishlist-count-pill" id="wishlistCount">
+                <%= savedStays.length %> <%= savedStays.length === 1 ? "stay" : "stays" %> saved
+            </span>
+            <a href="/listings" class="back-link">Explore Stays &rarr;</a>
+        </div>
+    </header>
+
+    <div class="no-listings wishlist-empty" id="wishlistEmptyState" <%= savedStays.length > 0 ? "hidden" : "" %>>
+        <div class="wishlist-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+        </div>
+        <h2>No saved stays yet</h2>
+        <p>Tap the heart on any villa, resort, or boutique hotel to shortlist it for your next trip.</p>
+        <a href="/listings" class="view-more-btn">Explore Stays</a>
+    </div>
+
+    <% if (savedStays.length > 0) { %>
+        <div class="listings-grid" id="wishlistGrid">
+            <% for (let item of savedStays) { %>
+                <article class="listing-card wishlist-item-card" data-property-id="<%= item.ID %>">
+                    <div class="listing-media-wrap">
+                        <a
+                            href="/listings/<%= item.ID %>"
+                            class="listing-img-box"
+                            aria-label="View <%= item.title %>"
+                            style="view-transition-name: stay-photo-<%= item.ID %>;"
+                        >
+                            <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy">
+                            <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
+                        </a>
+                        <button
+                            type="button"
+                            class="wishlist-card-btn is-saved"
+                            data-wishlist-btn
+                            data-property-id="<%= item.ID %>"
+                            data-wishlist-remove-card="true"
+                            aria-pressed="true"
+                            aria-label="Remove <%= item.title %> from saved stays"
+                        >
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="listing-info">
+                        <h2 class="listing-title">
+                            <a href="/listings/<%= item.ID %>" class="listing-title-link"><%= item.title %></a>
+                        </h2>
+                        <p class="listing-location">
+                            <%= item.city %>, <%= item.state %>
+                            <% if (Number(item.review_count) > 0) { %>
+                                &middot; &#9733; <%= Number(item.avg_rating).toFixed(1) %>
+                            <% } %>
+                        </p>
+
+                        <div class="listing-card-footer">
+                            <p class="listing-price">
+                                <span class="listing-price-from">From</span>
+                                &#8377;<%= Number(item.price_per_night).toLocaleString("en-IN") %>
+                                <span class="listing-price-unit">/ night</span>
+                            </p>
+                            <a href="/listings/<%= item.ID %>" class="listing-explore-pill">Explore &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+            <% } %>
+        </div>
+    <% } %>
+</section>
