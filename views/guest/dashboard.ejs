@@ -120,6 +120,17 @@
                         <div class="guest-booking-actions">
                             <a href="/listings/<%= booking.property_id %>" class="guest-btn-secondary">View Stay</a>
 
+                            <% if (booking.STATUS === "confirmed" && booking.directionsUrl) { %>
+                                <a
+                                    href="<%= booking.directionsUrl %>"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="guest-btn-directions"
+                                >
+                                    Get Directions &rarr;
+                                </a>
+                            <% } %>
+
                             <% if (booking.cancellation.canCancel) { %>
                                 <button
                                     type="button"

@@ -49,7 +49,7 @@ app.use(
         contentSecurityPolicy: {
             useDefaults: true,
             directives: {
-                "img-src": ["'self'", "data:", "https://images.unsplash.com", "https://res.cloudinary.com"],
+                "img-src": ["'self'", "data:", "https://images.unsplash.com", "https://res.cloudinary.com", "https://tile.openstreetmap.org"],
                 "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
                 "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
                 "frame-ancestors": ["'self'"],

@@ -113,8 +113,12 @@ guestRouter.get("/dashboard", async (req, res, next) => {
                     properties.ID AS property_id,
                     properties.title AS property_title,
                     properties.image AS property_image,
+                    properties.location AS property_location,
                     properties.city AS property_city,
                     properties.state AS property_state,
+                    properties.pincode AS property_pincode,
+                    properties.latitude AS property_latitude,
+                    properties.longitude AS property_longitude,
                     properties.check_in_time,
                     properties.check_out_time,
                     COALESCE(bookings.cancellation_policy, properties.cancellation_policy) AS cancellation_policy,
@@ -138,6 +142,21 @@ guestRouter.get("/dashboard", async (req, res, next) => {
             const diffMs = new Date(`${item.CHECK_OUT_DATE}T00:00:00`) - new Date(`${item.CHECK_IN_DATE}T00:00:00`);
             const nights = Math.max(1, Math.round(diffMs / (1000 * 60 * 60 * 24)));
             const cancellation = calculateCancellationDetails(item);
+            const hasCoords =
+                item.property_latitude !== null &&
+                item.property_latitude !== undefined &&
+                item.property_longitude !== null &&
+                item.property_longitude !== undefined &&
+                Number.isFinite(Number(item.property_latitude)) &&
+                Number.isFinite(Number(item.property_longitude));
+            const mapsQuery = hasCoords
+                ? `${Number(item.property_latitude)},${Number(item.property_longitude)}`
+                : [item.property_title, item.property_location, item.property_city, item.property_state]
+                      .filter(Boolean)
+                      .join(", ");
+            const directionsUrl = mapsQuery
+                ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`
+                : "";
 
             return {
                 ...item,
@@ -145,6 +164,7 @@ guestRouter.get("/dashboard", async (req, res, next) => {
                 checkInDisplay: formatDisplayDate(item.CHECK_IN_DATE),
                 checkOutDisplay: formatDisplayDate(item.CHECK_OUT_DATE),
                 cancellation,
+                directionsUrl,
             };
         });
 

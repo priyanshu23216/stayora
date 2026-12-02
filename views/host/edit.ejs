@@ -161,6 +161,17 @@
                     >
                 </div>
             </div>
+
+            <div class="host-map-picker-wrap">
+                <div class="host-map-picker-bar">
+                    <div class="host-map-picker-copy">
+                        <span class="host-map-picker-title">Pin on Map</span>
+                        <span id="hostMapStatus" class="host-map-status">Click anywhere on the map to pin your stay&rsquo;s neighbourhood.</span>
+                    </div>
+                    <button type="button" id="hostMapClearBtn" class="host-map-clear-btn" hidden>Clear pin</button>
+                </div>
+                <div id="hostLocationPicker" class="stayora-map-canvas stayora-map-canvas-picker" aria-label="Update property location on map"></div>
+            </div>
         </div>
 
         <div class="host-card">
@@ -323,4 +334,8 @@
     </form>
 </section>
 
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/css/apple-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/js/hostMapPicker.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/hostNewListing.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

@@ -260,17 +260,20 @@ lists.get("/:id", async (req, res, next) => {
 
         if (cachedData) {
             const parsedData = JSON.parse(cachedData);
-            return res.render("listings/show", {
-                title: parsedData.property.title,
-                ...buildPropertyMeta(parsedData.property),
-                property: parsedData.property,
-                host: parsedData.host,
-                propertyImages: parsedData.propertyImages,
-                propertyAmenities: parsedData.propertyAmenities,
-                rooms: parsedData.rooms,
-                reviews: parsedData.reviews,
-                avgRating: parsedData.avgRating,
-            });
+            if (Array.isArray(parsedData.similarStays)) {
+                return res.render("listings/show", {
+                    title: parsedData.property.title,
+                    ...buildPropertyMeta(parsedData.property),
+                    property: parsedData.property,
+                    host: parsedData.host,
+                    propertyImages: parsedData.propertyImages,
+                    propertyAmenities: parsedData.propertyAmenities,
+                    rooms: parsedData.rooms,
+                    reviews: parsedData.reviews,
+                    avgRating: parsedData.avgRating,
+                    similarStays: parsedData.similarStays,
+                });
+            }
         }
 
         // Step 2: Fetch approved property from MySQL
@@ -372,7 +375,49 @@ lists.get("/:id", async (req, res, next) => {
             avgRating = (totalRating / reviews.length).toFixed(1);
         }
 
-        // Step 6: Save in Redis cache for 10 minutes
+        // Step 6: Fetch up to 4 similar approved stays ranked by relevance score
+        const basePrice = Number(property.price_per_night) || 0;
+        const [similarStays] = await db.execute(
+            `SELECT
+                 properties.ID,
+                 properties.title,
+                 properties.image,
+                 properties.city,
+                 properties.state,
+                 properties.PROPERTY_TYPE,
+                 properties.price_per_night,
+                 ROUND(COALESCE(AVG(review.RATING), 0), 1) AS avg_rating,
+                 COUNT(review.ID) AS review_count,
+                 (
+                     IF(properties.city = ?, 4, 0) +
+                     IF(properties.PROPERTY_TYPE = ?, 3, 0) +
+                     IF(properties.state = ?, 2, 0) +
+                     IF(properties.price_per_night BETWEEN ? AND ?, 2, 0) +
+                     IF(properties.AVAILABILITY_STATUS = 'available', 1, 0)
+                 ) AS relevance_score
+             FROM properties
+             LEFT JOIN review ON properties.ID = review.property_id
+             WHERE properties.verification_status = 'approved'
+               AND properties.ID != ?
+             GROUP BY properties.ID
+             ORDER BY
+                 relevance_score DESC,
+                 ABS(properties.price_per_night - ?) ASC,
+                 avg_rating DESC,
+                 properties.ID ASC
+             LIMIT 4`,
+            [
+                property.city,
+                property.PROPERTY_TYPE,
+                property.state,
+                Math.floor(basePrice * 0.65),
+                Math.ceil(basePrice * 1.35),
+                property.ID,
+                basePrice,
+            ]
+        );
+
+        // Step 7: Save in Redis cache for 10 minutes
         const dataToCache = {
             property: property,
             host: host,
@@ -381,6 +426,7 @@ lists.get("/:id", async (req, res, next) => {
             rooms: rooms,
             reviews: reviews,
             avgRating: avgRating,
+            similarStays: similarStays,
         };
         try {
             await redis.set(cacheKey, JSON.stringify(dataToCache), "EX", 600);
@@ -398,6 +444,7 @@ lists.get("/:id", async (req, res, next) => {
             rooms: rooms,
             reviews: reviews,
             avgRating: avgRating,
+            similarStays: similarStays,
         });
     } catch (err) {
         return next(err);

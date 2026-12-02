@@ -204,6 +204,12 @@ bookingRouter.post("/new/:roomId", bookingRateLimiter, async (req, res, next) =>
         const roomResult = await connection.execute(
             `SELECT rooms.*,
                     properties.title AS property_title,
+                    properties.location AS property_location,
+                    properties.city AS property_city,
+                    properties.state AS property_state,
+                    properties.pincode AS property_pincode,
+                    properties.latitude AS property_latitude,
+                    properties.longitude AS property_longitude,
                     properties.AVAILABILITY_STATUS,
                     properties.verification_status,
                     properties.HOST_ID,
@@ -332,9 +338,33 @@ bookingRouter.post("/new/:roomId", bookingRateLimiter, async (req, res, next) =>
                 if (hostRows.length > 0) {
                     host = hostRows[0];
                 }
+                const hasCoords =
+                    room.property_latitude !== null &&
+                    room.property_latitude !== undefined &&
+                    room.property_longitude !== null &&
+                    room.property_longitude !== undefined &&
+                    Number.isFinite(Number(room.property_latitude)) &&
+                    Number.isFinite(Number(room.property_longitude));
+                const fullAddress = [
+                    room.property_location,
+                    room.property_city,
+                    room.property_state,
+                    room.property_pincode,
+                ]
+                    .filter(Boolean)
+                    .join(", ");
+                const mapsQuery = hasCoords
+                    ? `${Number(room.property_latitude)},${Number(room.property_longitude)}`
+                    : [room.property_title, fullAddress].filter(Boolean).join(", ");
+                const directionsUrl = mapsQuery
+                    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`
+                    : "";
+
                 return sendBookingConfirmation(req.user.EMAIL, {
                     bookingId: bookingId,
                     hotelName: room.property_title,
+                    address: fullAddress,
+                    directionsUrl: directionsUrl,
                     roomType: room.ROOM_TYPE,
                     roomsCount: roomsCount,
                     checkIn: checkIn,

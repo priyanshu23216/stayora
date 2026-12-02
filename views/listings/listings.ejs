@@ -261,6 +261,14 @@
         </form>
     </div>
 
+    <section class="recent-stays-band" id="recentlyViewedSection" aria-label="Recently viewed stays" hidden>
+        <div class="recent-stays-head">
+            <h2 class="recent-stays-heading">Recently viewed</h2>
+            <button type="button" class="recent-stays-clear" id="recentlyViewedClear">Clear</button>
+        </div>
+        <div class="recent-stays-track" id="recentlyViewedTrack"></div>
+    </section>
+
     <% if (listings.length === 0) { %>
         <div class="no-listings">
             <h2>No stays found</h2>
@@ -326,3 +334,4 @@
 </nav>
 
 <script src="/js/listingsFilter.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
+<script src="/js/recentStays.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

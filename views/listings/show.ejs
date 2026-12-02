@@ -1,4 +1,13 @@
-<div class="show-page">
+<div
+    class="show-page"
+    data-stay-id="<%= property.ID %>"
+    data-stay-title="<%= property.title %>"
+    data-stay-image="<%= property.image %>"
+    data-stay-city="<%= property.city %>"
+    data-stay-state="<%= property.state %>"
+    data-stay-type="<%= property.PROPERTY_TYPE %>"
+    data-stay-price="<%= property.price_per_night %>"
+>
 
     <div class="show-breadcrumb">
         <a href="/listings" class="back-link">&larr; Back to all stays</a>
@@ -279,6 +288,40 @@
         </div>
     </section>
 
+    <section class="show-section show-location-section" id="location-section" aria-label="Property location">
+        <div class="show-location-head">
+            <div>
+                <h2 class="section-heading">Where you&rsquo;ll be</h2>
+                <p class="show-location-place">
+                    <%= property.location %><% if (property.city && !String(property.location || '').toLowerCase().includes(String(property.city).toLowerCase())) { %>, <%= property.city %><% } %>, <%= property.state %><% if (property.pincode) { %> &middot; <%= property.pincode %><% } %>
+                </p>
+            </div>
+            <span class="show-location-chip">
+                <span class="show-location-chip-dot" aria-hidden="true"></span>
+                <span id="locationMapChipLabel">Approximate area</span>
+            </span>
+        </div>
+
+        <div
+            id="propertyLocationMap"
+            class="stayora-map-canvas"
+            data-property-id="<%= property.ID %>"
+            data-lat="<%= property.latitude !== null && property.latitude !== undefined ? property.latitude : '' %>"
+            data-lng="<%= property.longitude !== null && property.longitude !== undefined ? property.longitude : '' %>"
+            data-city="<%= property.city %>"
+            data-state="<%= property.state %>"
+            aria-label="Approximate area map for <%= property.title %>"
+        ></div>
+
+        <p class="show-location-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span>Approximate neighbourhood shown for host privacy. Exact address and directions are shared after booking.</span>
+        </p>
+    </section>
+
     <section class="show-section reviews-section" id="reviews-section">
         <div class="reviews-header">
             <h2 class="section-heading reviews-big-score">
@@ -329,6 +372,57 @@
         <% } %>
     </section>
 
+    <% if (typeof similarStays !== "undefined" && similarStays && similarStays.length > 0) { %>
+        <section class="similar-stays-section" id="similar-stays-section" aria-label="Similar stays you may like">
+            <div class="similar-stays-head">
+                <div>
+                    <span class="similar-stays-eyebrow">Recommended for You</span>
+                    <h2 class="similar-stays-heading">Similar stays you may like</h2>
+                </div>
+                <a href="/listings?city=<%= encodeURIComponent(property.city) %>" class="similar-stays-all-link">
+                    Explore <%= property.city %> &rarr;
+                </a>
+            </div>
+
+            <div class="similar-stays-grid">
+                <% for (let rec of similarStays) { %>
+                    <article class="similar-stay-card">
+                        <a href="/listings/<%= rec.ID %>" class="similar-stay-media" aria-label="View <%= rec.title %>">
+                            <img src="<%= rec.image %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy">
+                            <span class="similar-stay-type"><%= rec.PROPERTY_TYPE %></span>
+                        </a>
+
+                        <div class="similar-stay-body">
+                            <div class="similar-stay-top-row">
+                                <p class="similar-stay-loc"><%= rec.city %>, <%= rec.state %></p>
+                                <span class="similar-stay-rating">
+                                    <span class="star-filled" aria-hidden="true">&#9733;</span>
+                                    <% if (Number(rec.review_count) > 0) { %>
+                                        <%= Number(rec.avg_rating).toFixed(1) %>
+                                    <% } else { %>
+                                        New
+                                    <% } %>
+                                </span>
+                            </div>
+
+                            <h3 class="similar-stay-title">
+                                <a href="/listings/<%= rec.ID %>" class="similar-stay-title-link"><%= rec.title %></a>
+                            </h3>
+
+                            <div class="similar-stay-footer">
+                                <p class="similar-stay-price">
+                                    &#8377;<%= Number(rec.price_per_night).toLocaleString("en-IN") %>
+                                    <span>/ night</span>
+                                </p>
+                                <a href="/listings/<%= rec.ID %>" class="similar-stay-link">View &rarr;</a>
+                            </div>
+                        </div>
+                    </article>
+                <% } %>
+            </div>
+        </section>
+    <% } %>
+
 </div>
 
 <div class="mobile-sticky-book-bar" id="mobileStickyBookBar" aria-hidden="true">
@@ -339,4 +433,9 @@
     <a href="#rooms-section" class="mobile-sticky-cta">Choose a Room</a>
 </div>
 
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/css/apple-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/js/showMap.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/showGallery.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
+<script src="/js/recentStays.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

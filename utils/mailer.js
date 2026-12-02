@@ -377,6 +377,8 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
     const safe = {
         bookingId: escapeHtml(booking.bookingId),
         hotelName: escapeHtml(booking.hotelName),
+        address: booking.address ? escapeHtml(booking.address) : "",
+        directionsUrl: booking.directionsUrl ? escapeHtml(booking.directionsUrl) : "",
         roomType: escapeHtml(booking.roomType),
         roomsCount: escapeHtml(booking.roomsCount || 1),
         checkIn: escapeHtml(booking.checkIn),
@@ -439,6 +441,7 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
                         rows: [
                             { label: "Booking Reference", value: `#${safe.bookingId}`, mono: true, valueWeight: "600" },
                             { label: "Property", value: safe.hotelName },
+                            safe.address ? { label: "Address", value: safe.address } : null,
                             { label: "Room Category", value: safe.roomType },
                             { label: "Rooms", value: safe.roomsCount },
                             { label: "Guests", value: safe.guests },
@@ -461,6 +464,11 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
                         },
                     ],
                 })}
+                ${safe.directionsUrl ? `
+                <div style="margin-top: 24px; text-align: center;">
+                    ${renderPrimaryPill(safe.directionsUrl, "Get Directions", "center")}
+                </div>
+                ` : ""}
             `,
         }),
     ].join("");
