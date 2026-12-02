@@ -26,7 +26,7 @@
                     class="host-delete-form"
                 >
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                    <button type="submit" class="admin-approve-btn">Approve Property</button>
+                    <button type="submit" class="admin-approve-btn">Approve property</button>
                 </form>
             <% } %>
 
@@ -37,9 +37,9 @@
                     id="openRejectModalBtn"
                 >
                     <% if (property.verification_status === "approved") { %>
-                        Reject / Unlist
+                        Reject / unlist
                     <% } else { %>
-                        Reject Property
+                        Reject property
                     <% } %>
                 </button>
             <% } %>
@@ -113,9 +113,9 @@
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                         <input type="hidden" name="propertyId" value="<%= property.ID %>">
                         <% if (host.is_host_verified === 1) { %>
-                            <button type="submit" class="admin-unverify-btn">Remove Verified Badge</button>
+                            <button type="submit" class="admin-unverify-btn">Remove verified badge</button>
                         <% } else { %>
-                            <button type="submit" class="admin-verify-btn">Mark as Verified Host</button>
+                            <button type="submit" class="admin-verify-btn">Mark as verified host</button>
                         <% } %>
                     </form>
                 </div>
@@ -235,7 +235,7 @@
             </svg>
         </div>
 
-        <h2 class="apple-modal-title" id="rejectModalTitle">Reject Property?</h2>
+        <h2 class="apple-modal-title" id="rejectModalTitle">Reject this property?</h2>
         <p class="apple-modal-desc" id="rejectModalDesc">
             Share a clear reason so the host knows what to fix before resubmitting.
         </p>
@@ -263,7 +263,7 @@
 
             <div class="apple-modal-actions">
                 <button type="button" class="apple-modal-cancel" id="rejectModalCancel">Cancel</button>
-                <button type="submit" class="apple-modal-confirm" id="rejectModalSubmit">Confirm Reject</button>
+                <button type="submit" class="apple-modal-confirm" id="rejectModalSubmit">Confirm reject</button>
             </div>
         </form>
     </div>

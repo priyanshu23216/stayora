@@ -1,407 +1,373 @@
-<main class="ap-home" id="apHome">
+<main class="us-home" id="usHome">
 
-    <!-- 1. FULL-BLEED PHOTOGRAPHY HERO TILE (Pure Black #000000 canvas, centered hero-display + lead + pill CTAs) -->
-    <section class="hero ap-hero" id="homeHero" aria-label="Stayora Hero">
+    <!-- 1. ASYMMETRIC SCENE HERO + LIVE BOOKING CLARITY CARD MOMENT -->
+    <section class="hero us-hero" id="homeHero" aria-label="Stayora introduction">
         <img
             src="/images/signature-retreat.jpg"
-            alt="Oceanfront cliffside glass pavilion glowing warmly over dark stone infinity pool at dusk"
-            class="ap-media-cover ap-hero-photo"
+            alt="Oceanfront cliffside glass pavilion glowing warmly over a dark stone infinity pool at dusk"
+            class="us-media-cover us-hero-photo"
             fetchpriority="high"
         >
-        <div class="ap-hero-tint" aria-hidden="true"></div>
+        <div class="us-hero-scrim" aria-hidden="true"></div>
 
-        <div class="ap-hero-inner">
-            <h1 class="ap-hero-display">Stay somewhere extraordinary.</h1>
-            <p class="ap-lead ap-hero-lead">
-                Curated villas, resorts, and boutique hotels across India. Verified by hand, priced honestly.
-            </p>
-            <div class="ap-cta-row">
-                <a href="/listings" class="ap-btn ap-btn-store-hero">Explore Stays</a>
-                <a href="/destinations" class="ap-btn ap-btn-secondary-dark">Destinations</a>
+        <div class="us-container us-hero-grid">
+            <div class="us-hero-copy">
+                <p class="us-mono-meta us-hero-kicker">
+                    <span class="us-status-dot" aria-hidden="true"></span>
+                    <span>24 Indian cities &middot; ₹0 platform fee &middot; Admin verified</span>
+                </p>
+
+                <h1 class="us-hero-title">Verified villas and boutique hotels across India</h1>
+
+                <p class="us-hero-sub">
+                    Hand-checked before listing, priced upfront with no checkout fees, and confirmed in real time.
+                </p>
+
+                <div class="us-actions">
+                    <a href="/listings" class="us-btn us-btn-light">Explore stays</a>
+                    <a href="/destinations" class="us-btn us-btn-ghost-dark">Browse 24 cities</a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- 2. PRODUCT TILE LIGHT (#ffffff, 0px edge-to-edge, centered stack + 4K Carousel with signature product shadow) -->
-    <section class="ap-tile ap-tile-light" id="standard" aria-label="The Stayora Standard">
-        <div class="ap-tile-copy">
-            <h2 class="ap-display-lg">The Stayora Standard.</h2>
-            <p class="ap-lead">Thoughtful spaces. Honest nightly rates.</p>
-            <div class="ap-cta-row">
-                <a href="/categories" class="ap-btn ap-btn-primary">Browse Categories</a>
-                <a href="/about" class="ap-btn ap-btn-secondary">Learn more</a>
-            </div>
-        </div>
+    <!-- 2. THE STAYORA STANDARD: UNOBSTRUCTED 10-PHOTO ARCHITECTURAL SHOWCASE -->
+    <section class="us-section us-surface-light" id="standard" aria-label="The Stayora standard">
+        <div class="us-container">
+            <header class="us-split-head">
+                <div class="us-head-left">
+                    <span class="us-mono-meta us-muted">The Stayora standard</span>
+                    <h2 class="us-section-title">Spaces chosen for light, material, and quiet</h2>
+                </div>
+                <div class="us-head-right">
+                    <p class="us-body us-secondary">
+                        Every stay is reviewed for photo accuracy, honest room specs, and calm hospitality before a guest checks in.
+                    </p>
+                    <div class="us-actions">
+                        <a href="/categories" class="us-btn us-btn-primary">Browse categories</a>
+                        <a href="/about" class="us-btn us-btn-secondary">How we vet stays</a>
+                    </div>
+                </div>
+            </header>
 
-        <div class="ap-stage-shell">
             <div
-                class="ap-product-stage"
+                class="us-showcase-card"
                 id="standardShowcase"
                 role="region"
                 aria-roledescription="carousel"
-                aria-label="Featured Stayora architectural residences"
+                aria-label="Featured architectural showcase"
                 tabindex="0"
             >
-                <div class="ap-slider-track" id="standardShowcaseTrack">
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Lake Brienz &middot; Switzerland"
-                        data-headline="Timber and glass chalets above turquoise alpine waters."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-swiss-lake-4k.jpg"
-                            alt="Modern luxury timber and glass chalet perched above turquoise Lake Brienz and snow-dusted Swiss Alps"
-                            class="ap-media-cover"
+                <div class="us-showcase-frame">
+                    <div class="us-slider-track" id="standardShowcaseTrack">
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Lake Brienz · Switzerland"
+                            data-headline="Timber and glass chalets above turquoise alpine waters"
+                            data-href="/listings?type=villa"
                         >
-                    </div>
+                            <img src="/images/showcase-swiss-lake-4k.jpg" alt="Modern luxury timber and glass chalet perched above turquoise Lake Brienz and snow-dusted Swiss Alps" class="us-media-cover">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Kauai &middot; Hawaii"
-                        data-headline="Teak beachfront villas facing the emerald Na Pali coast."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-hawaii-kauai-4k.jpg"
-                            alt="Modern luxury teak and glass beachfront villa in Kauai overlooking emerald Na Pali cliffs and turquoise Pacific waves"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Kauai · Hawaii"
+                            data-headline="Teak beachfront villas facing the emerald Na Pali coast"
+                            data-href="/listings?type=villa"
                         >
-                    </div>
+                            <img src="/images/showcase-hawaii-kauai-4k.jpg" alt="Modern luxury teak and glass beachfront villa in Kauai overlooking emerald Na Pali cliffs and turquoise Pacific waves" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Zermatt &middot; Switzerland"
-                        data-headline="Heated stone infinity pools beneath alpine twilight peaks."
-                        data-href="/listings?type=resort"
-                    >
-                        <img
-                            src="/images/showcase-swiss-zermatt-4k.jpg"
-                            alt="Minimalist alpine-stone and glass luxury villa in Zermatt with steaming infinity pool and Matterhorn twilight glow"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Zermatt · Switzerland"
+                            data-headline="Heated stone infinity pools beneath alpine twilight peaks"
+                            data-href="/listings?type=resort"
                         >
-                    </div>
+                            <img src="/images/showcase-swiss-zermatt-4k.jpg" alt="Minimalist alpine-stone and glass luxury villa in Zermatt with steaming infinity pool and Matterhorn twilight glow" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Maui &middot; Hawaii"
-                        data-headline="Lava-stone pools stepping directly onto white Pacific sands."
-                        data-href="/listings?type=resort"
-                    >
-                        <img
-                            src="/images/showcase-hawaii-maui-4k.jpg"
-                            alt="Ultra-luxury minimalist Maui beachfront resort pavilion with lava-stone infinity pool, palms, and white sand"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Maui · Hawaii"
+                            data-headline="Lava-stone pools stepping directly onto white Pacific sands"
+                            data-href="/listings?type=resort"
                         >
-                    </div>
+                            <img src="/images/showcase-hawaii-maui-4k.jpg" alt="Ultra-luxury minimalist Maui beachfront resort pavilion with lava-stone infinity pool, palms, and white sand" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Lauterbrunnen &middot; Switzerland"
-                        data-headline="Cantilevered mountain glass above misty alpine waterfalls."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-swiss-valley-4k.jpg"
-                            alt="Luxury cedar and glass mountain sanctuary cantilevered over the emerald cliffs and waterfalls of Lauterbrunnen Valley"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Lauterbrunnen · Switzerland"
+                            data-headline="Cantilevered mountain glass above misty alpine waterfalls"
+                            data-href="/listings?type=villa"
                         >
-                    </div>
+                            <img src="/images/showcase-swiss-valley-4k.jpg" alt="Luxury cedar and glass mountain sanctuary cantilevered over the emerald cliffs and waterfalls of Lauterbrunnen Valley" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Oahu &middot; Hawaii"
-                        data-headline="Sunset limestone sanctuaries along tranquil ocean surf."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-hawaii-oahu-4k.jpg"
-                            alt="Luxury modern glass and limestone coastal house on Oahu North Shore with mirror infinity pool at golden-blue sunset"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Oahu · Hawaii"
+                            data-headline="Sunset limestone sanctuaries along tranquil ocean surf"
+                            data-href="/listings?type=villa"
                         >
-                    </div>
+                            <img src="/images/showcase-hawaii-oahu-4k.jpg" alt="Luxury modern glass and limestone coastal house on Oahu North Shore with mirror infinity pool at golden-blue sunset" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Lake Lucerne &middot; Switzerland"
-                        data-headline="Minimalist lakeside glass reflecting snow-capped peaks."
-                        data-href="/listings?type=hotel"
-                    >
-                        <img
-                            src="/images/showcase-swiss-lucerne-4k.jpg"
-                            alt="Minimalist concrete and glass lakeside pavilion on Lake Lucerne reflecting snow-capped Swiss Alps at blue hour"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Lake Lucerne · Switzerland"
+                            data-headline="Minimalist lakeside glass reflecting snow-capped peaks"
+                            data-href="/listings?type=hotel"
                         >
-                    </div>
+                            <img src="/images/showcase-swiss-lucerne-4k.jpg" alt="Minimalist concrete and glass lakeside pavilion on Lake Lucerne reflecting snow-capped Swiss Alps at blue hour" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Big Island &middot; Hawaii"
-                        data-headline="Dark volcanic coves and warm teak horizon villas."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-hawaii-bigisland-4k.jpg"
-                            alt="Modern dark lava-stone and warm teak beachfront villa on the Big Island of Hawaii overlooking a turquoise Pacific cove"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Big Island · Hawaii"
+                            data-headline="Dark volcanic coves and warm teak horizon villas"
+                            data-href="/listings?type=villa"
                         >
-                    </div>
+                            <img src="/images/showcase-hawaii-bigisland-4k.jpg" alt="Modern dark lava-stone and warm teak beachfront villa on the Big Island of Hawaii overlooking a turquoise Pacific cove" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Stormy Sea Cliffs &middot; Oceanfront"
-                        data-headline="Cantilevered concrete above dark coastal swells."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-dark-rainsea-4k.jpg"
-                            alt="Dark matte-black concrete and glass oceanfront villa perched above stormy rainy sea cliffs at twilight"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Stormy Sea Cliffs · Oceanfront"
+                            data-headline="Cantilevered concrete above dark coastal swells"
+                            data-href="/listings?type=villa"
                         >
-                    </div>
+                            <img src="/images/showcase-dark-rainsea-4k.jpg" alt="Dark matte-black concrete and glass oceanfront villa perched above stormy rainy sea cliffs at twilight" class="us-media-cover" decoding="async">
+                        </div>
 
-                    <div
-                        class="ap-slide-item"
-                        data-eyebrow="Glass Pavilions &middot; Rainy Evening"
-                        data-headline="Black steel and warm light after the rain."
-                        data-href="/listings?type=villa"
-                    >
-                        <img
-                            src="/images/showcase-dark-pavilion-4k.jpg"
-                            alt="Matte-black steel and glass architectural residence glowing warmly at twilight after rain"
-                            class="ap-media-cover"
-                            decoding="async"
+                        <div
+                            class="us-slide-item"
+                            data-eyebrow="Glass Pavilions · Rainy Evening"
+                            data-headline="Black steel and warm light after the rain"
+                            data-href="/listings?type=villa"
                         >
+                            <img src="/images/showcase-dark-pavilion-4k.jpg" alt="Matte-black steel and glass architectural residence glowing warmly at twilight after rain" class="us-media-cover" decoding="async">
+                        </div>
                     </div>
                 </div>
 
-                <div class="ap-stage-tint" aria-hidden="true"></div>
-
-                <!-- 44x44 Translucent Chip Circular Controls -->
-                <button
-                    type="button"
-                    class="ap-icon-chip ap-chip-prev"
-                    id="standardShowcasePrev"
-                    aria-label="Previous featured property"
-                >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="15 18 9 12 15 6"></polyline>
-                    </svg>
-                </button>
-
-                <button
-                    type="button"
-                    class="ap-icon-chip ap-chip-next"
-                    id="standardShowcaseNext"
-                    aria-label="Next featured property"
-                >
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                </button>
-
-                <div class="ap-stage-footer">
-                    <div class="ap-stage-caption" id="standardShowcaseCaption">
-                        <span class="ap-caption-strong ap-stage-eyebrow" id="standardShowcaseEyebrow">Lake Brienz &middot; Switzerland</span>
-                        <h3 class="ap-tagline ap-stage-title" id="standardShowcaseHeadline">Timber and glass chalets above turquoise alpine waters.</h3>
+                <!-- Quiet Metadata & Controls Rail Below Photo (Zero Blurred Bar Covering the Image) -->
+                <div class="us-showcase-bar">
+                    <div class="us-showcase-meta" id="standardShowcaseCaption">
+                        <span class="us-mono-meta us-muted" id="standardShowcaseEyebrow">Lake Brienz · Switzerland</span>
+                        <h3 class="us-showcase-headline" id="standardShowcaseHeadline">Timber and glass chalets above turquoise alpine waters</h3>
                     </div>
-                    <div class="ap-stage-footer-right">
-                        <div class="ap-stage-dots" id="standardShowcaseDots" role="tablist" aria-label="Choose slide">
-                            <button type="button" class="ap-stage-dot is-active" data-slide="0" aria-label="Slide 1 of 10" aria-selected="true"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="1" aria-label="Slide 2 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="2" aria-label="Slide 3 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="3" aria-label="Slide 4 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="4" aria-label="Slide 5 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="5" aria-label="Slide 6 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="6" aria-label="Slide 7 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="7" aria-label="Slide 8 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="8" aria-label="Slide 9 of 10" aria-selected="false"></button>
-                            <button type="button" class="ap-stage-dot" data-slide="9" aria-label="Slide 10 of 10" aria-selected="false"></button>
+
+                    <div class="us-showcase-controls">
+                        <div class="us-slide-ticks" id="standardShowcaseDots" role="tablist" aria-label="Select featured photo">
+                            <% for (let i = 0; i < 10; i++) { %>
+                                <button
+                                    type="button"
+                                    class="us-slide-tick <%= i === 0 ? 'is-active' : '' %>"
+                                    data-slide="<%= i %>"
+                                    aria-label="Photo <%= i + 1 %> of 10"
+                                    aria-selected="<%= i === 0 ? 'true' : 'false' %>"
+                                ></button>
+                            <% } %>
                         </div>
-                        <a href="/listings?type=villa" class="ap-link-on-dark ap-stage-link" id="standardShowcaseLink">Explore &rsaquo;</a>
+
+                        <span class="us-mono-meta us-muted us-tabular" id="standardShowcaseCounter" aria-live="polite">01 / 10</span>
+
+                        <div class="us-nav-pair">
+                            <button type="button" class="us-icon-btn" id="standardShowcasePrev" aria-label="Previous photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="15 18 9 12 15 6"></polyline>
+                                </svg>
+                            </button>
+                            <button type="button" class="us-icon-btn" id="standardShowcaseNext" aria-label="Next photo">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"></polyline>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <a href="/listings?type=villa" class="us-inline-link" id="standardShowcaseLink">Explore stays</a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 3. PRODUCT TILE DARK (#272729, 0px edge-to-edge, Sky Link Blue #2997ff on dark) -->
-    <section class="ap-tile ap-tile-dark" aria-label="Coastal villas and quiet luxury">
-        <div class="ap-tile-copy">
-            <h2 class="ap-display-lg">Coastal villas. Quiet luxury.</h2>
-            <p class="ap-lead ap-lead-on-dark">Handpicked estates and oceanfront retreats designed for unhurried escapes.</p>
-            <div class="ap-cta-row">
-                <a href="/destinations" class="ap-btn ap-btn-primary">Explore Destinations</a>
-                <a href="/listings?type=villa" class="ap-link-on-dark">Browse villas &rsaquo;</a>
+    <!-- 3. ASYMMETRIC DARK STONE SPOTLIGHT (Coastal Estates) -->
+    <section class="us-section us-surface-dark" aria-label="Coastal villas">
+        <div class="us-container us-spotlight-grid">
+            <div class="us-spotlight-copy">
+                <span class="us-mono-meta us-dark-muted">Goa &middot; Alibaug &middot; Kochi</span>
+                <h2 class="us-section-title us-dark-title">Coastal estates for unhurried escapes</h2>
+                <p class="us-body us-dark-secondary">
+                    Cantilevered cliffside villas and private pool homes verified directly with property owners, with transparent cancellation rules shown before you book.
+                </p>
+                <div class="us-actions">
+                    <a href="/destinations" class="us-btn us-btn-light">Explore destinations</a>
+                    <a href="/listings?type=villa" class="us-btn us-btn-ghost-dark">Browse villas</a>
+                </div>
             </div>
-        </div>
 
-        <div class="ap-stage-shell">
-            <a href="/listings?type=villa" class="ap-product-figure" aria-label="Explore coastal cliffside villas">
+            <a href="/listings?type=villa" class="us-spotlight-media" aria-label="Browse coastal villas">
                 <img
                     src="/images/hero-villa.jpg"
                     alt="Cantilevered dark concrete and glass cliffside villa glowing warmly over a twilight ocean"
-                    class="ap-media-cover"
+                    class="us-media-cover"
                     loading="lazy"
                 >
             </a>
         </div>
     </section>
 
-    <!-- 4. TWO-UP MATCHED PROMO TILES (Same Dark #272729 Surface for Visual Symmetry) -->
-    <section class="ap-duo-grid" aria-label="Featured stay collections">
-        <article class="ap-tile ap-tile-dark ap-duo-tile">
-            <div class="ap-tile-copy">
-                <h2 class="ap-display-lg">Private Retreats</h2>
-                <p class="ap-tagline ap-tagline-muted">Quiet villas. Tranquil pools.</p>
-                <div class="ap-cta-row">
-                    <a href="/listings?type=villa" class="ap-btn ap-btn-primary">Explore Villas</a>
-                    <a href="/destinations" class="ap-link-on-dark">View cities &rsaquo;</a>
+    <!-- 4. PRIVATE RETREATS & CURATED INTERIORS (Matched Warm Dark Stone Cards, Asymmetric 1.2fr / 1fr Rhythm) -->
+    <section class="us-section us-surface-dark us-section-tight-top" aria-label="Featured collections">
+        <div class="us-container us-duo-asymmetric">
+            <article class="us-dark-card">
+                <div class="us-dark-card-head">
+                    <div>
+                        <span class="us-mono-meta us-dark-muted">Villas &amp; retreats</span>
+                        <h2 class="us-card-heading us-dark-title">Private Retreats</h2>
+                        <p class="us-body-sm us-dark-secondary">Quiet villas with private pools and direct host contact</p>
+                    </div>
+                    <a href="/listings?type=villa" class="us-inline-link us-link-dark">Explore villas</a>
                 </div>
-            </div>
-            <div class="ap-duo-media">
-                <img
-                    src="/images/private-retreats-4k.jpg"
-                    alt="Sculptural white travertine cliffside villa colonnade with mirror turquoise infinity pool"
-                    class="ap-media-cover"
-                    loading="lazy"
-                >
-            </div>
-        </article>
+                <a href="/listings?type=villa" class="us-dark-card-media" aria-label="Explore Private Retreats">
+                    <img
+                        src="/images/private-retreats-4k.jpg"
+                        alt="Sculptural white travertine cliffside villa colonnade with mirror turquoise infinity pool"
+                        class="us-media-cover"
+                        loading="lazy"
+                    >
+                </a>
+            </article>
 
-        <article class="ap-tile ap-tile-dark ap-duo-tile">
-            <div class="ap-tile-copy">
-                <h2 class="ap-display-lg">Curated Interiors</h2>
-                <p class="ap-tagline ap-tagline-muted">Design-led rooms across India.</p>
-                <div class="ap-cta-row">
-                    <a href="/listings?type=hotel" class="ap-btn ap-btn-primary">Explore Hotels</a>
-                    <a href="/categories" class="ap-link-on-dark">Browse all &rsaquo;</a>
+            <article class="us-dark-card">
+                <div class="us-dark-card-head">
+                    <div>
+                        <span class="us-mono-meta us-dark-muted">Boutique hotels</span>
+                        <h2 class="us-card-heading us-dark-title">Curated Interiors</h2>
+                        <p class="us-body-sm us-dark-secondary">Design-led city rooms and suites across India</p>
+                    </div>
+                    <a href="/listings?type=hotel" class="us-inline-link us-link-dark">Explore hotels</a>
                 </div>
-            </div>
-            <div class="ap-duo-media">
-                <img
-                    src="/images/curated-interiors-4k.jpg"
-                    alt="Double-height minimalist luxury suite with smoked walnut wood slats and blue-hour ocean panorama"
-                    class="ap-media-cover"
-                    loading="lazy"
-                >
-            </div>
-        </article>
+                <a href="/listings?type=hotel" class="us-dark-card-media" aria-label="Explore Curated Interiors">
+                    <img
+                        src="/images/curated-interiors-4k.jpg"
+                        alt="Double-height minimalist luxury suite with smoked walnut wood slats and blue-hour ocean panorama"
+                        class="us-media-cover"
+                        loading="lazy"
+                    >
+                </a>
+            </article>
+        </div>
     </section>
 
-    <!-- 5. STORE UTILITY CARD GRID (#f5f5f7 parchment canvas, 18px white utility cards, pill configurator chips) -->
-    <section class="ap-store-band" aria-label="Explore stays by architectural style">
-        <div class="ap-store-shell">
-            <header class="ap-store-head">
-                <h2 class="ap-display-md">Explore stays by atmosphere.</h2>
-                <p class="ap-body ap-store-sub">
-                    Every property is admin-verified for photo accuracy, safety essentials, and exact upfront pricing.
-                </p>
+    <!-- 5. STAYS BY SETTING (Warm Limestone Floor, 8px Control Tabs, Varied-Width Card Rhythm) -->
+    <section class="us-section us-surface-light" aria-label="Explore stays by setting">
+        <div class="us-container">
+            <header class="us-split-head us-split-head-bottom">
+                <div class="us-head-left">
+                    <span class="us-mono-meta us-muted">Curated regions</span>
+                    <h2 class="us-section-title">Stays by setting</h2>
+                </div>
 
-                <div class="ap-chip-strip" id="bmDestinationTabs" role="tablist" aria-label="Filter curated destinations">
-                    <button type="button" class="ap-option-chip is-selected" role="tab" aria-selected="true" data-filter="all">All Stays</button>
-                    <button type="button" class="ap-option-chip" role="tab" aria-selected="false" data-filter="coastal">Coastal</button>
-                    <button type="button" class="ap-option-chip" role="tab" aria-selected="false" data-filter="heritage">Heritage</button>
-                    <button type="button" class="ap-option-chip" role="tab" aria-selected="false" data-filter="highlands">Highlands</button>
-                    <button type="button" class="ap-option-chip" role="tab" aria-selected="false" data-filter="urban">Urban</button>
+                <div class="us-segmented" id="bmDestinationTabs" role="tablist" aria-label="Filter curated destinations">
+                    <button type="button" class="us-seg-btn is-selected" role="tab" aria-selected="true" data-filter="all">All stays</button>
+                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="coastal">Coastal</button>
+                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="heritage">Heritage</button>
+                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="highlands">Highlands</button>
+                    <button type="button" class="us-seg-btn" role="tab" aria-selected="false" data-filter="urban">Urban</button>
                 </div>
             </header>
 
-            <div class="ap-utility-grid" id="bmFeatureGrid">
-                <article class="ap-utility-card" data-atmosphere="coastal">
-                    <a href="/listings?type=villa" class="ap-utility-img-wrap" aria-label="Explore Poolside Villas">
-                        <img src="/images/style-poolside-villa-4k.jpg" alt="Cantilevered concrete and teak coastal poolside villa" class="ap-media-cover" loading="lazy">
+            <div class="us-places-grid" id="bmFeatureGrid">
+                <article class="us-place-card us-place-featured" data-atmosphere="coastal">
+                    <a href="/listings?type=villa" class="us-place-media" aria-label="Explore Poolside Villas">
+                        <img src="/images/style-poolside-villa-4k.jpg" alt="Cantilevered concrete and teak coastal poolside villa" class="us-media-cover" loading="lazy">
                     </a>
-                    <div class="ap-utility-body">
-                        <span class="ap-caption ap-muted-48">Goa &middot; Alibaug</span>
-                        <h3 class="ap-body-strong">Poolside Villas</h3>
-                        <p class="ap-caption ap-muted-80">Private horizon pools with exact nightly pricing.</p>
-                        <div class="ap-utility-actions">
-                            <a href="/listings?type=villa" class="ap-link">Explore &rsaquo;</a>
-                            <a href="/listings?city=Goa" class="ap-btn-pearl">View Goa</a>
+                    <div class="us-place-body">
+                        <span class="us-mono-meta us-muted">Goa &middot; Alibaug</span>
+                        <h3 class="us-place-title">Poolside Villas</h3>
+                        <p class="us-body-sm us-secondary">Private horizon pools with exact nightly pricing upfront</p>
+                        <div class="us-place-foot">
+                            <a href="/listings?type=villa" class="us-inline-link">Explore villas</a>
+                            <a href="/listings?city=Goa" class="us-btn us-btn-compact">View Goa</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="ap-utility-card" data-atmosphere="coastal">
-                    <a href="/listings?type=resort" class="ap-utility-img-wrap" aria-label="Explore Luxury Resorts">
-                        <img src="/images/style-luxury-resort-4k.jpg" alt="Symmetrical timber and glass lagoon resort pavilions" class="ap-media-cover" loading="lazy">
+                <article class="us-place-card" data-atmosphere="heritage">
+                    <a href="/listings?city=Udaipur" class="us-place-media" aria-label="Explore Udaipur Heritage Suites">
+                        <img src="/images/showcase-udaipur.jpg" alt="Udaipur lakefront sandstone heritage residence at dusk" class="us-media-cover" loading="lazy">
                     </a>
-                    <div class="ap-utility-body">
-                        <span class="ap-caption ap-muted-48">Kochi &middot; Goa</span>
-                        <h3 class="ap-body-strong">Luxury Resorts</h3>
-                        <p class="ap-caption ap-muted-80">Waterfront pavilions crafted for tranquil stays.</p>
-                        <div class="ap-utility-actions">
-                            <a href="/listings?type=resort" class="ap-link">Explore &rsaquo;</a>
-                            <a href="/listings?city=Kochi" class="ap-btn-pearl">View Kochi</a>
+                    <div class="us-place-body">
+                        <span class="us-mono-meta us-muted">Udaipur &middot; Jaipur</span>
+                        <h3 class="us-place-title">Heritage Lake Suites</h3>
+                        <p class="us-body-sm us-secondary">Restored Rajasthan courtyards overlooking calm water</p>
+                        <div class="us-place-foot">
+                            <a href="/listings?city=Udaipur" class="us-inline-link">Explore Udaipur</a>
+                            <a href="/listings?city=Jaipur" class="us-btn us-btn-compact">View Jaipur</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="ap-utility-card" data-atmosphere="heritage">
-                    <a href="/listings?city=Udaipur" class="ap-utility-img-wrap" aria-label="Explore Udaipur Heritage Stays">
-                        <img src="/images/showcase-udaipur.jpg" alt="Udaipur lakefront sandstone heritage residence at dusk" class="ap-media-cover" loading="lazy">
+                <article class="us-place-card" data-atmosphere="coastal">
+                    <a href="/listings?type=resort" class="us-place-media" aria-label="Explore Luxury Resorts">
+                        <img src="/images/style-luxury-resort-4k.jpg" alt="Symmetrical timber and glass lagoon resort pavilions" class="us-media-cover" loading="lazy">
                     </a>
-                    <div class="ap-utility-body">
-                        <span class="ap-caption ap-muted-48">Udaipur &middot; Jaipur</span>
-                        <h3 class="ap-body-strong">Heritage Lake Suites</h3>
-                        <p class="ap-caption ap-muted-80">Restored Rajasthan courtyards overlooking calm water.</p>
-                        <div class="ap-utility-actions">
-                            <a href="/listings?city=Udaipur" class="ap-link">Explore &rsaquo;</a>
-                            <a href="/listings?city=Jaipur" class="ap-btn-pearl">View Jaipur</a>
+                    <div class="us-place-body">
+                        <span class="us-mono-meta us-muted">Kochi &middot; Goa</span>
+                        <h3 class="us-place-title">Lagoon Resorts</h3>
+                        <p class="us-body-sm us-secondary">Waterfront pavilions crafted for quiet coastal stays</p>
+                        <div class="us-place-foot">
+                            <a href="/listings?type=resort" class="us-inline-link">Explore resorts</a>
+                            <a href="/listings?city=Kochi" class="us-btn us-btn-compact">View Kochi</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="ap-utility-card" data-atmosphere="urban">
-                    <a href="/listings?type=apartment" class="ap-utility-img-wrap" aria-label="Explore City Residences">
-                        <img src="/images/style-city-residence-4k.jpg" alt="Double-height minimalist penthouse with golden-hour skyline" class="ap-media-cover" loading="lazy">
+                <article class="us-place-card" data-atmosphere="highlands">
+                    <a href="/listings?city=Coorg" class="us-place-media" aria-label="Explore Coorg Estate Cabins">
+                        <img src="/images/showcase-coorg.jpg" alt="Misty Coorg highland coffee estate glass cabin" class="us-media-cover" loading="lazy">
                     </a>
-                    <div class="ap-utility-body">
-                        <span class="ap-caption ap-muted-48">Mumbai &middot; Bengaluru</span>
-                        <h3 class="ap-body-strong">City Residences</h3>
-                        <p class="ap-caption ap-muted-80">Sunlit designer lofts in prime metro neighborhoods.</p>
-                        <div class="ap-utility-actions">
-                            <a href="/listings?type=apartment" class="ap-link">Explore &rsaquo;</a>
-                            <a href="/listings?city=Mumbai" class="ap-btn-pearl">View Mumbai</a>
+                    <div class="us-place-body">
+                        <span class="us-mono-meta us-muted">Coorg &middot; Munnar</span>
+                        <h3 class="us-place-title">Coffee Estate Cabins</h3>
+                        <p class="us-body-sm us-secondary">Timber and glass retreats tucked into misty hills</p>
+                        <div class="us-place-foot">
+                            <a href="/listings?city=Coorg" class="us-inline-link">Explore Coorg</a>
+                            <a href="/listings?city=Munnar" class="us-btn us-btn-compact">View Munnar</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="ap-utility-card" data-atmosphere="highlands">
-                    <a href="/listings?city=Coorg" class="ap-utility-img-wrap" aria-label="Explore Coorg Estate Stays">
-                        <img src="/images/showcase-coorg.jpg" alt="Misty Coorg highland coffee estate glass cabin" class="ap-media-cover" loading="lazy">
+                <article class="us-place-card" data-atmosphere="urban">
+                    <a href="/listings?type=apartment" class="us-place-media" aria-label="Explore City Residences">
+                        <img src="/images/style-city-residence-4k.jpg" alt="Double-height minimalist penthouse with golden-hour skyline" class="us-media-cover" loading="lazy">
                     </a>
-                    <div class="ap-utility-body">
-                        <span class="ap-caption ap-muted-48">Coorg &middot; Munnar</span>
-                        <h3 class="ap-body-strong">Coffee Estate Cabins</h3>
-                        <p class="ap-caption ap-muted-80">Timber and glass retreats tucked in quiet mist hills.</p>
-                        <div class="ap-utility-actions">
-                            <a href="/listings?city=Coorg" class="ap-link">Explore &rsaquo;</a>
-                            <a href="/listings?city=Munnar" class="ap-btn-pearl">View Munnar</a>
+                    <div class="us-place-body">
+                        <span class="us-mono-meta us-muted">Mumbai &middot; Bengaluru</span>
+                        <h3 class="us-place-title">City Residences</h3>
+                        <p class="us-body-sm us-secondary">Sunlit designer lofts in prime metro neighborhoods</p>
+                        <div class="us-place-foot">
+                            <a href="/listings?type=apartment" class="us-inline-link">Explore lofts</a>
+                            <a href="/listings?city=Mumbai" class="us-btn us-btn-compact">View Mumbai</a>
                         </div>
                     </div>
                 </article>
 
-                <article class="ap-utility-card" data-atmosphere="highlands">
-                    <a href="/listings?city=Manali" class="ap-utility-img-wrap" aria-label="Explore Himalayan Chalets">
-                        <img src="/images/showcase-himalayas.jpg" alt="Himalayan alpine chalet surrounded by cedar forest" class="ap-media-cover" loading="lazy">
+                <article class="us-place-card" data-atmosphere="highlands">
+                    <a href="/listings?city=Manali" class="us-place-media" aria-label="Explore Himalayan Chalets">
+                        <img src="/images/showcase-himalayas.jpg" alt="Himalayan alpine chalet surrounded by cedar forest" class="us-media-cover" loading="lazy">
                     </a>
-                    <div class="ap-utility-body">
-                        <span class="ap-caption ap-muted-48">Manali &middot; Leh</span>
-                        <h3 class="ap-body-strong">Alpine Chalets</h3>
-                        <p class="ap-caption ap-muted-80">High-elevation stays vetted for warmth and views.</p>
-                        <div class="ap-utility-actions">
-                            <a href="/listings?city=Manali" class="ap-link">Explore &rsaquo;</a>
-                            <a href="/listings?city=Leh" class="ap-btn-pearl">View Leh</a>
+                    <div class="us-place-body">
+                        <span class="us-mono-meta us-muted">Manali &middot; Leh</span>
+                        <h3 class="us-place-title">Alpine Chalets</h3>
+                        <p class="us-body-sm us-secondary">High-elevation stays vetted for winter heating and views</p>
+                        <div class="us-place-foot">
+                            <a href="/listings?city=Manali" class="us-inline-link">Explore Manali</a>
+                            <a href="/listings?city=Leh" class="us-btn us-btn-compact">View Leh</a>
                         </div>
                     </div>
                 </article>
@@ -409,144 +375,135 @@
         </div>
     </section>
 
-    <!-- 6. EDITORIAL CLARITY BAND (#ffffff white canvas, 980px max-width, highlights + Traveller/Host chip switcher) -->
-    <section class="ap-editorial-band" id="experience" aria-label="Built for travellers and hosts">
-        <div class="ap-editorial-shell">
-            <div class="ap-highlights-row" id="highlights">
-                <div class="ap-highlight-item">
-                    <span class="ap-display-lg ap-stat-num">24</span>
-                    <span class="ap-caption-strong">Indian Destinations</span>
-                    <span class="ap-caption ap-muted-48">Coast, hills, and heritage</span>
+    <!-- 6. PLATFORM FIGURES & TRAVELLERS / HOSTS DISCIPLINES -->
+    <section class="us-section us-surface-paper" id="experience" aria-label="Platform highlights for travellers and hosts">
+        <div class="us-container">
+            <div class="us-stats-grid" id="highlights">
+                <div class="us-stat-cell">
+                    <span class="us-stat-label">Indian destinations</span>
+                    <span class="us-stat-figure us-tabular">24</span>
+                    <span class="us-mono-meta us-muted">Coast, hills, and heritage</span>
                 </div>
-                <div class="ap-highlight-item">
-                    <span class="ap-display-lg ap-stat-num">100%</span>
-                    <span class="ap-caption-strong">Admin Verified</span>
-                    <span class="ap-caption ap-muted-48">Audited before going live</span>
+                <div class="us-stat-cell">
+                    <span class="us-stat-label">Admin verified</span>
+                    <span class="us-stat-figure us-tabular">100%</span>
+                    <span class="us-mono-meta us-muted">Reviewed before publishing</span>
                 </div>
-                <div class="ap-highlight-item">
-                    <span class="ap-display-lg ap-stat-num">&#8377;0</span>
-                    <span class="ap-caption-strong">Platform Fee</span>
-                    <span class="ap-caption ap-muted-48">Exact nightly total upfront</span>
+                <div class="us-stat-cell">
+                    <span class="us-stat-label">Hidden platform fee</span>
+                    <span class="us-stat-figure us-tabular">₹0</span>
+                    <span class="us-mono-meta us-muted">Exact nightly rate upfront</span>
                 </div>
-                <div class="ap-highlight-item">
-                    <span class="ap-display-lg ap-stat-num">Instant</span>
-                    <span class="ap-caption-strong">Room Lock</span>
-                    <span class="ap-caption ap-muted-48">Real-time confirmation</span>
+                <div class="us-stat-cell">
+                    <span class="us-stat-label">Room confirmation</span>
+                    <span class="us-stat-figure">Instant</span>
+                    <span class="us-mono-meta us-muted">Real-time inventory lock</span>
                 </div>
             </div>
 
-            <div class="ap-switcher-head">
-                <h2 class="ap-display-lg">One platform. Two seamless worlds.</h2>
-                <p class="ap-body ap-muted-80">Clean design. Honest hospitality for both guests and independent hosts.</p>
+            <div class="us-split-head us-split-head-bottom us-exp-head">
+                <div class="us-head-left">
+                    <span class="us-mono-meta us-muted">How Stayora works</span>
+                    <h2 class="us-section-title">Built for travellers and independent hosts</h2>
+                </div>
 
-                <div class="ap-chip-strip ap-chip-strip-center" id="homeExperienceTabs" role="tablist" aria-label="Switch between traveller and host experience" data-active="travelers">
+                <div class="us-segmented" id="homeExperienceTabs" role="tablist" aria-label="Switch between traveller and host experience" data-active="travelers">
                     <button
                         type="button"
-                        class="ap-option-chip is-selected"
+                        class="us-seg-btn is-selected"
                         role="tab"
                         aria-selected="true"
                         aria-controls="panel-travelers"
                         data-tab="travelers"
                     >
-                        For Travellers
+                        For travellers
                     </button>
                     <button
                         type="button"
-                        class="ap-option-chip"
+                        class="us-seg-btn"
                         role="tab"
                         aria-selected="false"
                         aria-controls="panel-hosts"
                         data-tab="hosts"
                     >
-                        For Hosts
+                        For hosts
                     </button>
                 </div>
             </div>
 
-            <div class="ap-pillars-grid is-active" id="panel-travelers" role="tabpanel">
-                <div class="ap-pillar-card">
-                    <span class="ap-caption-strong ap-accent-text">01</span>
-                    <h3 class="ap-body-strong">Discover Verified Spaces</h3>
-                    <p class="ap-body ap-muted-80">
-                        Filter by city, stay style, and budget across admin-reviewed villas, resorts, and boutique rooms.
-                    </p>
+            <div class="us-steps-list is-active" id="panel-travelers" role="tabpanel">
+                <div class="us-step-row">
+                    <span class="us-mono-meta us-step-index">01</span>
+                    <h3 class="us-step-title">Discover verified spaces</h3>
+                    <p class="us-body-sm us-secondary">Filter by city, stay style, and budget across admin-reviewed villas, resorts, and boutique rooms.</p>
                 </div>
-
-                <div class="ap-pillar-card">
-                    <span class="ap-caption-strong ap-accent-text">02</span>
-                    <h3 class="ap-body-strong">Book with Complete Clarity</h3>
-                    <p class="ap-body ap-muted-80">
-                        Real-time room locks, clear cancellation policies, and exact totals with &#8377;0 hidden service fees.
-                    </p>
+                <div class="us-step-row">
+                    <span class="us-mono-meta us-step-index">02</span>
+                    <h3 class="us-step-title">Book with upfront totals</h3>
+                    <p class="us-body-sm us-secondary">Real-time room locks, clear cancellation policies, and exact nightly totals with ₹0 platform fees.</p>
                 </div>
-
-                <div class="ap-pillar-card">
-                    <span class="ap-caption-strong ap-accent-text">03</span>
-                    <h3 class="ap-body-strong">Manage Trips Smoothly</h3>
-                    <p class="ap-body ap-muted-80">
-                        Track upcoming check-ins, save favorites, contact hosts directly, or cancel transparently from your dashboard.
-                    </p>
+                <div class="us-step-row">
+                    <span class="us-mono-meta us-step-index">03</span>
+                    <h3 class="us-step-title">Manage every trip in one place</h3>
+                    <p class="us-body-sm us-secondary">Track upcoming check-ins, shortlist favorites, message hosts directly, or cancel cleanly from your dashboard.</p>
                 </div>
             </div>
 
-            <div class="ap-pillars-grid" id="panel-hosts" role="tabpanel" hidden>
-                <div class="ap-pillar-card">
-                    <span class="ap-caption-strong ap-accent-text">01</span>
-                    <h3 class="ap-body-strong">List Properties Fast</h3>
-                    <p class="ap-body ap-muted-80">
-                        Upload high-res galleries, set room categories and capacities, and pick your preferred cancellation policy.
-                    </p>
+            <div class="us-steps-list" id="panel-hosts" role="tabpanel" hidden>
+                <div class="us-step-row">
+                    <span class="us-mono-meta us-step-index">01</span>
+                    <h3 class="us-step-title">List properties and rooms fast</h3>
+                    <p class="us-body-sm us-secondary">Upload high-res galleries, set room categories and capacities, and pick your preferred cancellation policy.</p>
                 </div>
-
-                <div class="ap-pillar-card">
-                    <span class="ap-caption-strong ap-accent-text">02</span>
-                    <h3 class="ap-body-strong">Earn the Verified Badge</h3>
-                    <p class="ap-body ap-muted-80">
-                        Admin quality review protects both guests and hosts, helping trusted properties stand out right away.
-                    </p>
+                <div class="us-step-row">
+                    <span class="us-mono-meta us-step-index">02</span>
+                    <h3 class="us-step-title">Earn the Verified Host badge</h3>
+                    <p class="us-body-sm us-secondary">Admin quality review protects both guests and property owners so trusted stays stand out immediately.</p>
                 </div>
-
-                <div class="ap-pillar-card">
-                    <span class="ap-caption-strong ap-accent-text">03</span>
-                    <h3 class="ap-body-strong">Full Pricing Control</h3>
-                    <p class="ap-body ap-muted-80">
-                        Filter reservations by property, monitor upcoming check-ins, and track live revenue from one clean dashboard.
-                    </p>
+                <div class="us-step-row">
+                    <span class="us-mono-meta us-step-index">03</span>
+                    <h3 class="us-step-title">Keep full pricing control</h3>
+                    <p class="us-body-sm us-secondary">Filter reservations by property, monitor upcoming check-ins, and track live revenue from one console.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 7. ENVIRONMENT / FOUNDER QUOTE CARD (#272729 fallback + photographic vista, lead-airy 24px/300, transitions cleanly to #f5f5f7 footer) -->
-    <section class="ap-env-card" aria-label="Founder note and hosting on Stayora">
-        <img
-            src="/images/spotlight-interior.jpg"
-            alt="Minimalist warm travertine suite overlooking a quiet coastal horizon"
-            class="ap-media-cover ap-env-photo"
-            loading="lazy"
-        >
-        <div class="ap-env-tint" aria-hidden="true"></div>
+    <!-- 7. FOUNDER NOTE & HOSTING INVITATION (Asymmetric Warm Dark Stone Band) -->
+    <section class="us-section us-surface-dark us-founder-band" aria-label="Note from the founder">
+        <div class="us-container us-founder-grid">
+            <div class="us-founder-copy">
+                <span class="us-mono-meta us-dark-muted">Note from the founder</span>
+                <blockquote class="us-founder-quote">
+                    &ldquo;I started Stayora because booking a stay should feel as calm and thoughtful as the trip itself. Every detail, from honest pricing to verified hosts, is built to earn your trust one stay at a time.&rdquo;
+                </blockquote>
+                <div class="us-founder-byline">
+                    <span class="us-founder-name">Priyanshu Singh</span>
+                    <span class="us-mono-meta us-dark-muted">Founder &amp; Owner, Stayora</span>
+                </div>
 
-        <div class="ap-env-inner">
-            <span class="ap-caption-strong ap-env-kicker">A note from the founder</span>
-            <h2 class="ap-display-lg ap-env-title">Built to earn your trust, one stay at a time.</h2>
-            <blockquote class="ap-lead-airy ap-env-quote">
-                &ldquo;I started Stayora because booking a stay should feel as calm and thoughtful as the trip itself. Every detail, from honest pricing to verified hosts, is built around clarity.&rdquo;
-            </blockquote>
-            <p class="ap-caption ap-env-author">Priyanshu Singh, Founder &amp; Owner of Stayora</p>
+                <div class="us-actions us-founder-actions">
+                    <% if (currentUser && currentUser.ROLE === 'host') { %>
+                        <a href="/host/dashboard" class="us-btn us-btn-light">Host dashboard</a>
+                    <% } else if (currentUser && currentUser.ROLE !== 'admin') { %>
+                        <form action="/listings/update/host" method="POST" class="us-inline-form">
+                            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                            <button type="submit" class="us-btn us-btn-light">Start hosting</button>
+                        </form>
+                    <% } else { %>
+                        <a href="/listings/update/host" class="us-btn us-btn-light">Start hosting</a>
+                    <% } %>
+                    <a href="/help#hosting-guide" class="us-btn us-btn-ghost-dark">Hosting guide</a>
+                </div>
+            </div>
 
-            <div class="ap-cta-row ap-env-actions">
-                <% if (currentUser && currentUser.ROLE === 'host') { %>
-                    <a href="/host/dashboard" class="ap-btn ap-btn-primary">Host Dashboard</a>
-                <% } else if (currentUser && currentUser.ROLE !== 'admin') { %>
-                    <form action="/listings/update/host" method="POST" class="ap-inline-form">
-                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                        <button type="submit" class="ap-btn ap-btn-primary">Start Hosting</button>
-                    </form>
-                <% } else { %>
-                    <a href="/listings/update/host" class="ap-btn ap-btn-primary">Start Hosting</a>
-                <% } %>
-                <a href="/help#hosting-guide" class="ap-link-on-dark">Read the hosting guide &rsaquo;</a>
+            <div class="us-founder-media">
+                <img
+                    src="/images/spotlight-interior.jpg"
+                    alt="Minimalist warm travertine suite overlooking a quiet coastal horizon"
+                    class="us-media-cover"
+                    loading="lazy"
+                >
             </div>
         </div>
     </section>

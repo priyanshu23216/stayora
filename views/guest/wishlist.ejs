@@ -1,14 +1,14 @@
 <section class="listings-section wishlist-page">
     <header class="listings-hero-head wishlist-hero-head">
         <div>
-            <span class="listings-eyebrow"><%- include('../partials/brand-mark.ejs') %>Your Shortlist</span>
+            <span class="listings-eyebrow"><%- include('../partials/brand-mark.ejs') %>Shortlist</span>
             <h1 class="listings-heading">Saved Stays</h1>
         </div>
         <div class="wishlist-head-right">
             <span class="wishlist-count-pill" id="wishlistCount">
                 <%= savedStays.length %> <%= savedStays.length === 1 ? "stay" : "stays" %> saved
             </span>
-            <a href="/listings" class="back-link">Explore Stays &rarr;</a>
+            <a href="/listings" class="back-link">Explore stays &rarr;</a>
         </div>
     </header>
 
@@ -20,7 +20,7 @@
         </div>
         <h2>No saved stays yet</h2>
         <p>Tap the heart on any villa, resort, or boutique hotel to shortlist it for your next trip.</p>
-        <a href="/listings" class="view-more-btn">Explore Stays</a>
+        <a href="/listings" class="view-more-btn">Explore stays</a>
     </div>
 
     <% if (savedStays.length > 0) { %>

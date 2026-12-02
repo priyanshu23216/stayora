@@ -559,4 +559,76 @@ document.addEventListener("DOMContentLoaded", () => {
             loadListingsWithSkeleton(url, { pushState: false, fromApply: false, scrollTop: false });
         }
     });
+
+    /* Magnetic pointer-follow & cursor sheen for every button on the listings page */
+    const finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (finePointer && !reduceMotion && listingsSection) {
+        const MAGNETIC_SELECTOR = [
+            ".listings-section .filter-btn",
+            ".listings-section .filter-reset",
+            ".listings-section .listings-view-btn",
+            ".listings-section .listing-explore-pill",
+            ".listings-section .wishlist-card-btn",
+            ".listings-section .view-more-btn",
+            ".listings-section .recent-stays-clear",
+            ".listings-section .listings-map-back-btn",
+            ".listings-section .listings-map-browse-link",
+            ".listings-section .listings-map-preview-cta",
+            ".listings-section .listings-map-preview-heart",
+            ".listings-section .listings-map-preview-close",
+            "nav.pagination .pagination-btn",
+        ].join(", ");
+
+        let activeMagneticEl = null;
+
+        const resetMagnetic = (el) => {
+            if (!el) return;
+            el.style.setProperty("--btn-tx", "0px");
+            el.style.setProperty("--btn-ty", "0px");
+        };
+
+        document.addEventListener("pointermove", (event) => {
+            if (event.target instanceof Element) {
+                const card = event.target.closest(".listings-section .listing-card");
+                if (card) {
+                    const cardRect = card.getBoundingClientRect();
+                    if (cardRect.width > 0 && cardRect.height > 0) {
+                        card.style.setProperty("--card-mx", `${(event.clientX - cardRect.left).toFixed(1)}px`);
+                        card.style.setProperty("--card-my", `${(event.clientY - cardRect.top).toFixed(1)}px`);
+                    }
+                }
+            }
+
+            const btn = event.target instanceof Element ? event.target.closest(MAGNETIC_SELECTOR) : null;
+            if (activeMagneticEl && activeMagneticEl !== btn) {
+                resetMagnetic(activeMagneticEl);
+                activeMagneticEl = null;
+            }
+            if (!btn) return;
+            activeMagneticEl = btn;
+            const rect = btn.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const relX = event.clientX - rect.left;
+            const relY = event.clientY - rect.top;
+            const normX = (relX / rect.width - 0.5) * 2;
+            const normY = (relY / rect.height - 0.5) * 2;
+            const strength = btn.classList.contains("wishlist-card-btn") ? 3.5 : 4;
+
+            btn.style.setProperty("--btn-mx", `${relX.toFixed(1)}px`);
+            btn.style.setProperty("--btn-my", `${relY.toFixed(1)}px`);
+            btn.style.setProperty("--btn-tx", `${(normX * strength).toFixed(2)}px`);
+            btn.style.setProperty("--btn-ty", `${(normY * strength * 0.7).toFixed(2)}px`);
+        });
+
+        document.addEventListener("pointerout", (event) => {
+            if (!activeMagneticEl) return;
+            const next = event.relatedTarget instanceof Element ? event.relatedTarget.closest(MAGNETIC_SELECTOR) : null;
+            if (next !== activeMagneticEl) {
+                resetMagnetic(activeMagneticEl);
+                activeMagneticEl = null;
+            }
+        });
+    }
 });

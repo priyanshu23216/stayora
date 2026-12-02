@@ -4,7 +4,7 @@
         <div class="admin-header-text">
             <span class="admin-eyebrow">Admin Panel</span>
             <h1 class="admin-title">Property Moderation</h1>
-            <p class="admin-subtitle">Review, approve, or reject host listings across Stayora.</p>
+            <p class="admin-subtitle">Review, approve, or reject host listings across Stayora</p>
         </div>
     </header>
 
@@ -67,7 +67,7 @@
             <h2>No properties in this tab</h2>
             <p>There are currently no listings matching this verification status.</p>
             <% if (status !== "all") { %>
-                <a href="/admin/dashboard" class="admin-primary-btn">View All Properties</a>
+                <a href="/admin/dashboard" class="admin-primary-btn">View all properties</a>
             <% } %>
         </div>
     <% } else { %>
@@ -87,7 +87,7 @@
                         <p class="listing-location"><%= item.city %>, <%= item.state %></p>
                         <p class="admin-card-host">Host: <strong><%= item.host_name %></strong></p>
                         <p class="listing-price">From &#8377;<%= item.price_per_night %> <span>/ night</span></p>
-                        <a href="/admin/listings/<%= item.ID %>" class="view-more-btn">Review Property</a>
+                        <a href="/admin/listings/<%= item.ID %>" class="view-more-btn">Review property</a>
                     </div>
                 </article>
             <% } %>

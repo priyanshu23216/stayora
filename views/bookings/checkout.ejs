@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <% const _v = (typeof assetVersion !== "undefined" && assetVersion) ? `?v=${assetVersion}` : ""; %>
-    <title>Stayora Checkout | Secure Payment Gateway</title>
+    <title>Stayora Checkout | Secure Payment</title>
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/checkout.css<%= _v %>">
 </head>
 <body>
@@ -28,9 +28,10 @@
                 </div>
 
                 <div class="st-top-meta">
-                    <div class="st-timer-box tabular">
-                        <svg width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" clip-rule="evenodd" />
+                    <div class="st-timer-box tabular" title="Session hold timer">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <polyline points="12 7 12 12 15.5 14"></polyline>
                         </svg>
                         <span
                             id="sessionTimer"
@@ -40,8 +41,9 @@
                     </div>
 
                     <span class="st-ssl">
-                        <svg class="st-icon-green" width="13" height="13" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+                        <svg class="st-icon-green" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                            <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                         </svg>
                         256-bit SSL
                     </span>
@@ -61,35 +63,35 @@
             <!-- Horizontal 44 / 56 Split Gateway -->
             <main class="st-split">
 
-                <!-- LEFT PANE: Obsidian Order Ledger -->
-                <aside class="st-left">
-                    <div class="st-pay-label">Pay Stayora (INR)</div>
+                <!-- LEFT PANE: Warm Stone Order Folio -->
+                <aside class="st-left" aria-label="Booking summary">
+                    <div class="st-pay-label mono">Pay Stayora (INR)</div>
                     <div class="st-price tabular">&#8377;<%= formattedTotal %></div>
 
                     <div class="st-due-bar">
-                        <span class="st-due-pill is-zero tabular">Due Online: &#8377;0.00</span>
-                        <span class="st-due-pill tabular">At Check-in: &#8377;<%= formattedTotal %></span>
+                        <span class="st-due-pill is-zero tabular">Due online: &#8377;0.00</span>
+                        <span class="st-due-pill tabular">At check-in: &#8377;<%= formattedTotal %></span>
                     </div>
 
                     <div class="st-stay-block">
                         <div class="st-prop-title"><%= checkout.propertyTitle %></div>
                         <div class="st-prop-sub">
                             <%= checkout.roomType %> &middot; <%= checkout.propertyLocation %> &middot;
-                            <%= checkout.roomsCount %> <%= checkout.roomsCount === 1 ? "Room" : "Rooms" %> &middot;
-                            <%= checkout.guests %> <%= checkout.guests === 1 ? "Guest" : "Guests" %>
+                            <%= checkout.roomsCount %> <%= checkout.roomsCount === 1 ? "room" : "rooms" %> &middot;
+                            <%= checkout.guests %> <%= checkout.guests === 1 ? "guest" : "guests" %>
                         </div>
 
                         <div class="st-dates-strip">
                             <div>
-                                <div class="st-date-label">CHECK-IN</div>
+                                <div class="st-date-label mono">Check-in</div>
                                 <div class="st-date-val"><%= checkInDisplay %></div>
-                                <div class="st-date-time"><%= checkInTimeDisplay %></div>
+                                <div class="st-date-time mono"><%= checkInTimeDisplay %></div>
                             </div>
                             <span class="st-arrow" aria-hidden="true">&rarr;</span>
                             <div class="st-date-right">
-                                <div class="st-date-label">CHECK-OUT</div>
+                                <div class="st-date-label mono">Check-out</div>
                                 <div class="st-date-val"><%= checkOutDisplay %></div>
-                                <div class="st-date-time"><%= checkOutTimeDisplay %></div>
+                                <div class="st-date-time mono"><%= checkOutTimeDisplay %></div>
                             </div>
                         </div>
                     </div>
@@ -116,15 +118,15 @@
                     </div>
 
                     <div class="st-policy">
-                        <strong>Policy:</strong> <%= checkout.cancellationPolicy %>
+                        <strong>Cancellation policy:</strong> <%= checkout.cancellationPolicy %>
                     </div>
                 </aside>
 
                 <!-- RIGHT PANE: Payment Terminal -->
-                <section class="st-right">
+                <section class="st-right" aria-label="Payment method">
                     <div>
                         <div class="st-section-head">
-                            <h1>Payment Method</h1>
+                            <h1>Payment method</h1>
                             <span class="st-guest-line"><%= currentUser.NAME %> &middot; <span class="mono"><%= currentUser.EMAIL %></span></span>
                         </div>
 
@@ -142,20 +144,20 @@
                                 <div class="st-radio-wrap">
                                     <span class="st-radio" aria-hidden="true"></span>
                                     <div>
-                                        <div class="st-poa-title">Pay on Arrival</div>
-                                        <div class="st-poa-sub">Settle directly at property front desk on check-in</div>
+                                        <div class="st-poa-title">Pay on arrival</div>
+                                        <div class="st-poa-sub">Settle directly at the property front desk on check-in</div>
                                     </div>
                                 </div>
-                                <span class="st-badge-active">Active</span>
+                                <span class="st-badge-active mono">Active</span>
                             </div>
 
                             <div class="st-specs-grid">
                                 <div class="st-spec">
-                                    <div class="st-spec-k">CHARGED NOW</div>
+                                    <div class="st-spec-k mono">Charged now</div>
                                     <div class="st-spec-v is-green tabular">&#8377;0.00</div>
                                 </div>
                                 <div class="st-spec">
-                                    <div class="st-spec-k">DUE AT FRONT DESK</div>
+                                    <div class="st-spec-k mono">Due at front desk</div>
                                     <div class="st-spec-v tabular">&#8377;<%= formattedTotal %> (Cash / UPI / Card)</div>
                                 </div>
                             </div>
@@ -172,29 +174,30 @@
                             </p>
 
                             <button type="submit" id="confirmPoaBtn" class="st-cta">
-                                <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                    <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd" />
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+                                    <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                                 </svg>
-                                <span>Confirm Booking (Pay &#8377;<%= formattedTotal %> on Arrival)</span>
+                                <span>Confirm booking &middot; Pay &#8377;<%= formattedTotal %> on arrival</span>
                             </button>
 
                             <div class="st-voucher-note">
-                                Instant confirmation voucher will be emailed to <%= currentUser.EMAIL %>
+                                Instant confirmation voucher will be emailed to <span class="mono"><%= currentUser.EMAIL %></span>
                             </div>
                         </form>
 
-                        <!-- Disabled Online Payment Methods (Horizontal 3-column grid on tablet/desktop) -->
+                        <!-- Disabled Online Payment Methods -->
                         <div class="st-upcoming-wrap">
-                            <div class="st-upcoming-label">
-                                <span>Online Payment Methods</span>
-                                <span>Available Soon</span>
+                            <div class="st-upcoming-label mono">
+                                <span>Online methods</span>
+                                <span>Coming soon</span>
                             </div>
 
                             <div class="st-disabled-grid">
                                 <button type="button" disabled aria-disabled="true" class="st-disabled-tile">
                                     <div class="st-dt-top">
                                         <span class="st-dt-name">UPI</span>
-                                        <span class="st-soon">Soon</span>
+                                        <span class="st-soon mono">Soon</span>
                                     </div>
                                     <div class="st-dt-sub">GPay, PhonePe, Paytm</div>
                                 </button>
@@ -202,15 +205,15 @@
                                 <button type="button" disabled aria-disabled="true" class="st-disabled-tile">
                                     <div class="st-dt-top">
                                         <span class="st-dt-name">Cards</span>
-                                        <span class="st-soon">Soon</span>
+                                        <span class="st-soon mono">Soon</span>
                                     </div>
                                     <div class="st-dt-sub">Visa, Mastercard, RuPay</div>
                                 </button>
 
                                 <button type="button" disabled aria-disabled="true" class="st-disabled-tile">
                                     <div class="st-dt-top">
-                                        <span class="st-dt-name">Net Banking</span>
-                                        <span class="st-soon">Soon</span>
+                                        <span class="st-dt-name">Net banking</span>
+                                        <span class="st-soon mono">Soon</span>
                                     </div>
                                     <div class="st-dt-sub">HDFC, SBI, ICICI +40</div>
                                 </button>
@@ -220,10 +223,11 @@
 
                     <footer class="st-foot">
                         <span class="st-foot-trust">
-                            <svg class="st-icon-green" width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                                <path fill-rule="evenodd" d="M9.661 2.237a.531.531 0 01.678 0 11.947 11.947 0 007.078 2.749.5.5 0 01.479.425c.069.52.104 1.05.104 1.59 0 5.162-3.26 9.563-7.834 11.256a.48.48 0 01-.332 0C5.26 16.564 2 12.163 2 7c0-.538.035-1.069.104-1.589a.5.5 0 01.48-.425 11.947 11.947 0 007.077-2.75zm4.196 5.954a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+                            <svg class="st-icon-green" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11.2 14.2 15.5 9.8"></polyline>
                             </svg>
-                            Secured by Stayora Checkout &middot; PCI-DSS Ready
+                            Stayora Checkout &middot; PCI-DSS Ready
                         </span>
                         <span class="mono">support@bookstayora.in</span>
                     </footer>
@@ -237,8 +241,8 @@
     <div id="processingOverlay" class="st-modal-backdrop is-hidden" role="status" aria-live="polite">
         <div class="st-modal st-processing-card">
             <div class="st-spinner" aria-hidden="true"></div>
-            <div class="st-processing-title">Confirming your reservation...</div>
-            <p class="st-processing-sub">Please do not close or refresh this window while Stayora locks your room.</p>
+            <div class="st-processing-title">Confirming your reservation</div>
+            <p class="st-processing-sub">Please keep this window open while Stayora locks your room.</p>
             <div class="st-processing-order mono">Order #<%= checkout.orderId %></div>
         </div>
     </div>
@@ -247,17 +251,17 @@
     <div id="cancelModal" class="st-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
         <div class="st-modal">
             <div class="st-modal-head">
-                <h3 id="cancelModalTitle">Cancel Payment Session?</h3>
+                <h3 id="cancelModalTitle">Cancel checkout?</h3>
             </div>
             <div class="st-modal-body">
                 <p>
-                    If you cancel now, your checkout session for <strong><%= checkout.roomType %></strong> will be cleared and you will return to the booking details page.
+                    Your checkout hold for <strong><%= checkout.roomType %></strong> will be cleared and you will return to the booking details page.
                 </p>
                 <div class="st-modal-actions">
-                    <button type="button" id="stayOnCheckoutBtn" class="st-btn-primary-sm">Continue Checkout</button>
+                    <button type="button" id="stayOnCheckoutBtn" class="st-btn-primary-sm">Continue checkout</button>
                     <form id="cancelCheckoutForm" action="/bookings/checkout/<%= checkout.token %>/cancel" method="POST">
                         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                        <button type="submit" class="st-btn-ghost-sm">Yes, Cancel</button>
+                        <button type="submit" class="st-btn-ghost-sm">Yes, cancel</button>
                     </form>
                 </div>
             </div>

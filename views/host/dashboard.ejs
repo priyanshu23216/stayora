@@ -5,21 +5,21 @@
             <h1 class="host-title">My Listings</h1>
             <p class="host-subtitle">
                 <% if (listings.length === 1) { %>
-                    You have 1 property listed on Stayora.
+                    1 property listed on Stayora
                 <% } else { %>
-                    You have <%= listings.length %> properties listed on Stayora.
+                    <%= listings.length %> properties listed on Stayora
                 <% } %>
             </p>
         </div>
 
         <div class="host-header-actions">
             <a href="/host/bookings" class="host-bookings-btn">
-                Guest Bookings
+                Guest bookings
                 <% if (typeof upcomingBookingsCount !== "undefined" && upcomingBookingsCount > 0) { %>
                     <span class="host-bookings-badge"><%= upcomingBookingsCount %></span>
                 <% } %>
             </a>
-            <a href="/host/listings/new" class="host-new-btn">+ New Listing</a>
+            <a href="/host/listings/new" class="host-new-btn">+ New listing</a>
         </div>
     </header>
 
@@ -27,7 +27,7 @@
         <div class="host-empty">
             <h2>No listings yet</h2>
             <p>Start hosting on Stayora by creating your first property listing.</p>
-            <a href="/host/listings/new" class="host-new-btn">+ New Listing</a>
+            <a href="/host/listings/new" class="host-new-btn">+ New listing</a>
         </div>
     <% } else { %>
         <div class="listings-grid host-listings-grid">
@@ -50,7 +50,7 @@
                                 <%= item.AVAILABILITY_STATUS %>
                             </span>
                         </div>
-                        <a href="/host/listings/<%= item.ID %>" class="view-more-btn">View More</a>
+                        <a href="/host/listings/<%= item.ID %>" class="view-more-btn">Manage listing</a>
                     </div>
                 </article>
             <% } %>
@@ -92,8 +92,8 @@
                 </svg>
             </div>
 
-            <span class="host-welcome-eyebrow">Host Account Activated</span>
-            <h2 id="hostWelcomeTitle" class="host-welcome-title">Welcome to Stayora Hosting.</h2>
+            <span class="host-welcome-eyebrow">Host account active</span>
+            <h2 id="hostWelcomeTitle" class="host-welcome-title">Welcome to Stayora Hosting</h2>
             <p id="hostWelcomeSubtitle" class="host-welcome-subtitle">
                 <% if (welcomeFirstName) { %>
                     Hi <strong><%= welcomeFirstName %></strong>, you&rsquo;re all set to list properties and welcome guests while keeping full access to your personal trips.
@@ -148,10 +148,10 @@
 
             <div class="host-welcome-actions">
                 <button type="button" id="hostWelcomeExploreBtn" class="host-welcome-btn-secondary">
-                    Explore Dashboard
+                    Explore dashboard
                 </button>
                 <a href="/host/listings/new" id="hostWelcomeStartBtn" class="host-welcome-btn-primary">
-                    List Your First Stay
+                    List your first stay
                 </a>
             </div>
         </div>

@@ -219,8 +219,8 @@
                     </div>
                 </div>
 
-                <a href="#rooms-section" class="summary-cta-btn">Choose a Room</a>
-                <p class="summary-note">Select a room below to view exact pricing and book.</p>
+                <a href="#rooms-section" class="summary-cta-btn">Choose a room</a>
+                <p class="summary-note">Select a room below to view pricing and book</p>
             </div>
         </aside>
 
@@ -284,11 +284,11 @@
 
                             <div class="room-actions">
                                 <% if (currentUser && currentUser.ROLE === 'admin') { %>
-                                    <span class="room-book-btn room-book-disabled">Admin View Only</span>
+                                    <span class="room-book-btn room-book-disabled">Admin view only</span>
                                 <% } else if (property.AVAILABILITY_STATUS === 'available' && room.TOTAL_ROOMS > 0) { %>
-                                    <a href="/bookings/new/<%= room.ID %>" class="room-book-btn">Book This Room</a>
+                                    <a href="/bookings/new/<%= room.ID %>" class="room-book-btn">Book this room</a>
                                 <% } else { %>
-                                    <span class="room-book-btn room-book-disabled">Not Available</span>
+                                    <span class="room-book-btn room-book-disabled">Not available</span>
                                 <% } %>
                             </div>
                         </div>
@@ -297,14 +297,6 @@
                 <% } %>
             </div>
         <% } %>
-    </section>
-
-    <section class="show-section">
-        <h2 class="section-heading">Where you'll be</h2>
-        <div class="location-card">
-            <p class="location-main"><%= property.location %></p>
-            <p class="location-sub"><%= property.city %>, <%= property.state %> - <%= property.pincode %></p>
-        </div>
     </section>
 
     <section class="show-section show-location-section" id="location-section" aria-label="Property location">
@@ -395,7 +387,7 @@
         <section class="similar-stays-section" id="similar-stays-section" aria-label="Similar stays you may like">
             <div class="similar-stays-head">
                 <div>
-                    <span class="similar-stays-eyebrow">Recommended for You</span>
+                    <span class="similar-stays-eyebrow">More stays</span>
                     <h2 class="similar-stays-heading">Similar stays you may like</h2>
                 </div>
                 <a href="/listings?city=<%= encodeURIComponent(property.city) %>" class="similar-stays-all-link">
@@ -467,7 +459,7 @@
         <span class="mobile-sticky-from">Starting from</span>
         <strong>&#8377;<%= Number(property.price_per_night).toLocaleString("en-IN") %> <span>/ night</span></strong>
     </div>
-    <a href="#rooms-section" class="mobile-sticky-cta">Choose a Room</a>
+    <a href="#rooms-section" class="mobile-sticky-cta">Choose a room</a>
 </div>
 
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">

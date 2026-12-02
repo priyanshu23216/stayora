@@ -123,10 +123,10 @@
 
         window.L.circle(center, {
             radius: radiusMeters,
-            color: "#0066cc",
+            color: "#1b4d7e",
             weight: 1.5,
             opacity: 0.55,
-            fillColor: "#0066cc",
+            fillColor: "#1b4d7e",
             fillOpacity: 0.12,
             interactive: false,
         }).addTo(map);

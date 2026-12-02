@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     initStandardShowcase(prefersReduced);
-    initDestinationFilterChips();
+    initDestinationFilterTabs();
     initExperienceSwitcher();
 });
 
@@ -13,32 +13,37 @@ function initStandardShowcase(prefersReduced) {
     const track = document.getElementById("standardShowcaseTrack");
     if (!frame || !track) return;
 
-    const slides = Array.from(track.querySelectorAll(".ap-slide-item"));
+    const slides = Array.from(track.querySelectorAll(".us-slide-item"));
     const captionEl = document.getElementById("standardShowcaseCaption");
     const eyebrowEl = document.getElementById("standardShowcaseEyebrow");
     const headlineEl = document.getElementById("standardShowcaseHeadline");
     const linkEl = document.getElementById("standardShowcaseLink");
+    const counterEl = document.getElementById("standardShowcaseCounter");
     const prevBtn = document.getElementById("standardShowcasePrev");
     const nextBtn = document.getElementById("standardShowcaseNext");
     const dotsWrap = document.getElementById("standardShowcaseDots");
-    const dots = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".ap-stage-dot")) : [];
+    const ticks = dotsWrap ? Array.from(dotsWrap.querySelectorAll(".us-slide-tick")) : [];
 
     const totalSlides = slides.length;
     if (totalSlides < 2) return;
 
-    const INTERVAL_MS = 4600;
-    const DISSOLVE_MS = 720;
+    const INTERVAL_MS = 5000;
+    const DISSOLVE_MS = 500;
     let currentIndex = 0;
     let isInView = true;
     let timerId = null;
     let settleTimerId = null;
     let captionTimerId = null;
 
-    const syncDots = (idx) => {
-        dots.forEach((dot, i) => {
+    const formatCounter = (idx) =>
+        `${String(idx + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+
+    const syncControls = (idx) => {
+        if (counterEl) counterEl.textContent = formatCounter(idx);
+        ticks.forEach((tick, i) => {
             const active = i === idx;
-            dot.classList.toggle("is-active", active);
-            dot.setAttribute("aria-selected", String(active));
+            tick.classList.toggle("is-active", active);
+            tick.setAttribute("aria-selected", String(active));
         });
     };
 
@@ -47,7 +52,7 @@ function initStandardShowcase(prefersReduced) {
         slide.classList.remove("is-preparing", "is-active", "is-settled", "is-exiting");
         if (idx === 0) slide.classList.add("is-settled");
     });
-    syncDots(0);
+    syncControls(0);
 
     const updateCaption = (slideIndex) => {
         const slide = slides[slideIndex];
@@ -61,7 +66,7 @@ function initStandardShowcase(prefersReduced) {
             if (headlineEl) headlineEl.textContent = slide.dataset.headline || "";
             if (linkEl && slide.dataset.href) linkEl.setAttribute("href", slide.dataset.href);
             captionEl.classList.remove("is-swapping");
-        }, prefersReduced ? 0 : 160);
+        }, prefersReduced ? 0 : 140);
     };
 
     const stopAuto = () => {
@@ -100,7 +105,7 @@ function initStandardShowcase(prefersReduced) {
         incoming.classList.add("is-active");
 
         currentIndex = nextIndex;
-        syncDots(nextIndex);
+        syncControls(nextIndex);
         updateCaption(nextIndex);
 
         if (resetAuto) startAuto();
@@ -126,9 +131,9 @@ function initStandardShowcase(prefersReduced) {
 
     if (prevBtn) prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
     if (nextBtn) nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
-    dots.forEach((dot) => {
-        dot.addEventListener("click", () => {
-            const idx = Number(dot.dataset.slide);
+    ticks.forEach((tick) => {
+        tick.addEventListener("click", () => {
+            const idx = Number(tick.dataset.slide);
             if (!Number.isNaN(idx)) goToSlide(idx, true);
         });
     });
@@ -206,19 +211,21 @@ function initStandardShowcase(prefersReduced) {
     startAuto();
 }
 
-function initDestinationFilterChips() {
+function initDestinationFilterTabs() {
     const tabList = document.getElementById("bmDestinationTabs");
     const grid = document.getElementById("bmFeatureGrid");
     if (!tabList || !grid) return;
 
-    const chips = Array.from(tabList.querySelectorAll(".ap-option-chip"));
-    const cards = Array.from(grid.querySelectorAll(".ap-utility-card"));
+    const buttons = Array.from(tabList.querySelectorAll(".us-seg-btn"));
+    const cards = Array.from(grid.querySelectorAll(".us-place-card"));
 
     const applyFilter = (filterKey) => {
-        chips.forEach((chip) => {
-            const active = chip.dataset.filter === filterKey;
-            chip.classList.toggle("is-selected", active);
-            chip.setAttribute("aria-selected", String(active));
+        grid.classList.toggle("is-filtered", filterKey !== "all");
+
+        buttons.forEach((btn) => {
+            const active = btn.dataset.filter === filterKey;
+            btn.classList.toggle("is-selected", active);
+            btn.setAttribute("aria-selected", String(active));
         });
 
         cards.forEach((card) => {
@@ -227,9 +234,9 @@ function initDestinationFilterChips() {
         });
     };
 
-    chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-            applyFilter(chip.dataset.filter || "all");
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            applyFilter(btn.dataset.filter || "all");
         });
     });
 }
@@ -238,18 +245,18 @@ function initExperienceSwitcher() {
     const tabList = document.getElementById("homeExperienceTabs");
     if (!tabList) return;
 
-    const chips = Array.from(tabList.querySelectorAll(".ap-option-chip"));
+    const buttons = Array.from(tabList.querySelectorAll(".us-seg-btn"));
     const travelersPanel = document.getElementById("panel-travelers");
     const hostsPanel = document.getElementById("panel-hosts");
-    if (chips.length === 0 || !travelersPanel || !hostsPanel) return;
+    if (buttons.length === 0 || !travelersPanel || !hostsPanel) return;
 
     const activateTab = (tabName) => {
         tabList.setAttribute("data-active", tabName);
 
-        chips.forEach((chip) => {
-            const isSelected = chip.dataset.tab === tabName;
-            chip.classList.toggle("is-selected", isSelected);
-            chip.setAttribute("aria-selected", String(isSelected));
+        buttons.forEach((btn) => {
+            const isSelected = btn.dataset.tab === tabName;
+            btn.classList.toggle("is-selected", isSelected);
+            btn.setAttribute("aria-selected", String(isSelected));
         });
 
         const showTravelers = tabName === "travelers";
@@ -260,9 +267,9 @@ function initExperienceSwitcher() {
         hostsPanel.classList.toggle("is-active", !showTravelers);
     };
 
-    chips.forEach((chip) => {
-        chip.addEventListener("click", () => {
-            activateTab(chip.dataset.tab || "travelers");
+    buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            activateTab(btn.dataset.tab || "travelers");
         });
     });
 
@@ -272,7 +279,7 @@ function initExperienceSwitcher() {
         const current = tabList.getAttribute("data-active") || "travelers";
         const nextTab = current === "travelers" ? "hosts" : "travelers";
         activateTab(nextTab);
-        const nextChip = chips.find((c) => c.dataset.tab === nextTab);
-        if (nextChip) nextChip.focus();
+        const nextBtn = buttons.find((b) => b.dataset.tab === nextTab);
+        if (nextBtn) nextBtn.focus();
     });
 }

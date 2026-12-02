@@ -1,15 +1,250 @@
+/* ==========================================================================
+   STAYORA APP SYSTEM — UNSLOPPED (WARM LIMESTONE + DEEP COASTAL BLUE)
+   Applies consistently across Listings, Property Detail, Booking, Guest
+   Dashboard, Saved Stays, Host Portal, and Admin Moderation.
+   Navbar (.site-header / .navbar), Footer (.footer), and Booking Confirmed
+   Apple Pay ripple (.guest-confirmed-stage) remain strictly untouched.
+   ========================================================================== */
+
+:root {
+    --us-bg: #f7f4ee;
+    --us-card: #fdfbf7;
+    --us-raised: #efe9df;
+    --us-raised-hover: #e6dfd2;
+    --us-hairline: rgba(31, 27, 22, 0.1);
+    --us-hairline-strong: rgba(31, 27, 22, 0.18);
+    --us-text-primary: #1f1b16;
+    --us-text-secondary: #5e554a;
+    --us-text-muted: #7b7266;
+
+    /* Single Brand Accent (Deep Coastal Blue — 8.5:1 on white) */
+    --us-accent: #1b4d7e;
+    --us-accent-hover: #153e66;
+    --us-accent-soft: rgba(27, 77, 126, 0.08);
+    --us-accent-border: rgba(27, 77, 126, 0.24);
+
+    /* Toned Semantic Palette */
+    --us-positive: #15803d;
+    --us-positive-bg: #eef7f1;
+    --us-positive-border: rgba(21, 128, 61, 0.22);
+    --us-warning: #9a6700;
+    --us-warning-bg: #fbf6e8;
+    --us-warning-border: rgba(154, 103, 0, 0.24);
+    --us-danger: #b91c1c;
+    --us-danger-bg: #fdf1f1;
+    --us-danger-border: rgba(185, 28, 28, 0.24);
+
+    /* Typography */
+    --us-font-ui: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --us-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --us-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Nested Radii & Motion */
+    --us-radius-sm: 6px;
+    --us-radius-control: 8px;
+    --us-radius-panel: 12px;
+    --us-radius-card: 16px;
+    --us-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --us-shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.04);
+    --us-shadow-float: 0 8px 24px rgba(31, 27, 22, 0.08);
+}
+
+/* ==========================================================================
+   1. WARM LIMESTONE PAGE FLOOR (Removes Cold Radial Washes & Blobs)
+   ========================================================================== */
+
+body:has(.listings-section),
 body:has(.listings-filters),
 body:has(.show-page),
 body:has(.booking-page),
 body:has(.guest-page),
 body:has(.host-page),
 body:has(.admin-page),
+body:has(.wishlist-page),
 body:has(.info-page),
 body:has(.categories-page),
-body:has(.destinations-page),
-body:has(.auth-page) {
-    background: var(--apple-surface, #f5f5f7);
+body:has(.destinations-page) {
+    background: var(--us-bg) !important;
+    background-image: none !important;
+    color: var(--us-text-primary);
+    font-family: var(--us-font-ui);
 }
+
+.listings-section,
+.show-page,
+.booking-page,
+.guest-page,
+.host-page,
+.admin-page,
+.wishlist-page {
+    font-family: var(--us-font-ui);
+    color: var(--us-text-primary);
+}
+
+/* Remove decorative ambient washes inside pages & empty states */
+.listings-section::before,
+.show-page::before,
+.booking-page::before,
+.guest-page::before,
+.filter-form::before,
+.no-listings::before,
+.guest-empty::before {
+    display: none !important;
+    background: none !important;
+}
+
+/* ==========================================================================
+   2. TYPOGRAPHY HIERARCHY (Newsreader Page Titles · Instrument Sans · IBM Plex Mono)
+   Zero Negative Tracking on Small Text · Sentence Case Everywhere
+   ========================================================================== */
+
+.listings-heading,
+.show-title,
+.booking-title,
+.guest-title,
+.host-title,
+.admin-title,
+.info-title {
+    font-family: var(--us-font-serif) !important;
+    font-weight: 400 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--us-text-primary) !important;
+}
+
+.listings-eyebrow,
+.show-type-badge,
+.booking-eyebrow,
+.guest-eyebrow,
+.host-eyebrow,
+.admin-eyebrow,
+.info-eyebrow {
+    font-family: var(--us-font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 16px !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    color: var(--us-text-muted) !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+}
+
+.listings-subheading,
+.guest-subtitle,
+.host-subtitle,
+.admin-subtitle,
+.show-meta-row,
+.host-submeta,
+.booking-field-hint,
+.booking-terms-note,
+.summary-note,
+.summary-availability-note {
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 20px !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-secondary) !important;
+}
+
+.section-heading,
+.booking-card-heading,
+.host-card-title,
+.guest-booking-title,
+.listing-title,
+.room-title,
+.summary-room-name {
+    font-family: var(--us-font-ui) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-primary) !important;
+}
+
+.show-description,
+.host-description,
+.info-text {
+    font-family: var(--us-font-ui) !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 24px !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-secondary) !important;
+}
+
+/* Remove shouting uppercase tracked micro-labels across all app screens */
+.filter-label,
+.apple-menu-kicker,
+.guest-kpi-label,
+.admin-kpi-label,
+.guest-meta-label,
+.guest-booking-price-label,
+.policy-label,
+.fact-label,
+.host-spec-key,
+.summary-from,
+.listing-price-from,
+.listing-type,
+.host-status-badge,
+.host-inline-status,
+.host-avail-pill,
+.guest-status-badge,
+.admin-verified-pill,
+.admin-unverified-pill {
+    font-family: var(--us-font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 16px !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+}
+
+.guest-kpi-label,
+.admin-kpi-label,
+.guest-meta-label,
+.guest-booking-price-label,
+.policy-label,
+.fact-label,
+.host-spec-key,
+.filter-label {
+    color: var(--us-text-muted) !important;
+}
+
+/* Tabular numeric alignment for every price, KPI, ref, and count */
+.listing-price,
+.summary-price,
+.room-price,
+.guest-kpi-value,
+.admin-kpi-value,
+.guest-booking-price,
+.guest-ref,
+.price-row,
+.price-total-row,
+.pagination-info,
+.wishlist-count-pill {
+    font-variant-numeric: tabular-nums !important;
+}
+
+.guest-kpi-value,
+.admin-kpi-value {
+    font-family: var(--us-font-ui) !important;
+    font-size: 28px !important;
+    font-weight: 500 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--us-text-primary) !important;
+}
+
+.guest-ref {
+    font-family: var(--us-font-mono) !important;
+    font-size: 13px !important;
+    color: var(--us-text-secondary) !important;
+}
+
+/* ==========================================================================
+   3. WARM LINEN CARDS & PANELS (16px Outer, Quiet Hairline, Zero Card Jump)
+   ========================================================================== */
 
 .listing-card,
 .destination-card,
@@ -18,23 +253,28 @@ body:has(.auth-page) {
 .admin-kpi-card,
 .admin-empty,
 .host-empty,
+.guest-empty,
 .show-host-bar,
 .show-section,
 .show-page .booking-summary-card,
 .booking-form-card,
 .booking-confirm-box,
 .booking-page .booking-summary-card,
+.host-card,
+.room-card,
 .info-card,
 .info-card-white,
 .feature-tile,
 .contact-tile,
-.auth-card,
-.no-listings,
-.filter-form {
-    background: var(--apple-neutral, #ffffff);
-    border: 1px solid var(--apple-hairline, #e0e0e0);
-    border-radius: 18px;
-    box-shadow: none;
+.no-listings {
+    background: var(--us-card) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-card) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+    transition:
+        border-color 160ms var(--us-ease),
+        background-color 160ms var(--us-ease) !important;
 }
 
 .listing-card:hover,
@@ -44,33 +284,211 @@ body:has(.auth-page) {
 a.admin-kpi-card:hover,
 .admin-listing-card:hover,
 .host-listing-card:hover,
-.feature-tile:hover,
-.contact-tile:hover,
 .room-card:hover,
-.filter-form:hover {
-    border-color: var(--apple-border, #d2d2d7);
-    box-shadow: none;
+.host-card:hover {
+    border-color: var(--us-hairline-strong) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+    transform: none !important;
 }
 
-.filter-form::before {
-    display: none;
-}
-
+/* Nested media radii (16px outer card -> 8px inner photo) */
 .show-gallery {
-    background-color: var(--apple-neutral, #ffffff);
-    border: 1px solid var(--apple-hairline, #e0e0e0);
-    border-radius: 18px;
-    box-shadow: var(--apple-product-shadow, 3px 5px 30px 0 rgba(0, 0, 0, 0.22));
+    background-color: var(--us-card) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-card) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+    padding: 8px !important;
 }
 
 .gallery-main,
 .gallery-side-item,
 .room-main-img,
 .room-thumb-img,
-.summary-room-img {
-    border-radius: 8px;
-    box-shadow: none;
+.summary-room-img,
+.host-cover-wrap,
+.host-gallery-thumb,
+.guest-booking-media {
+    border-radius: var(--us-radius-control) !important;
+    box-shadow: none !important;
 }
+
+.listing-card .listing-img-box {
+    border-radius: var(--us-radius-card) var(--us-radius-card) 0 0 !important;
+}
+
+.listing-card:hover .listing-img,
+.guest-booking-card:hover .guest-booking-img {
+    transform: none !important;
+}
+
+/* Policy, fact, and inset sub-boxes inside cards */
+.policy-card,
+.booking-policies-box,
+.guest-booking-meta-grid,
+.summary-facts,
+.host-spec-list,
+.host-amenity-tag,
+.amenity-item {
+    border-color: var(--us-hairline) !important;
+}
+
+.policy-card,
+.booking-policies-box,
+.guest-booking-meta-grid {
+    background-color: var(--us-bg) !important;
+    border-radius: var(--us-radius-control) !important;
+}
+
+/* ==========================================================================
+   4. FILTER BAR, DROPDOWNS & INPUTS (12px Toolbar · 8px Controls — No Giant Pills)
+   ========================================================================== */
+
+.filter-form {
+    background: var(--us-card) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-panel) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+}
+
+.filter-form:hover {
+    border-color: var(--us-hairline-strong) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+}
+
+.filter-group .apple-select-trigger {
+    border-radius: var(--us-radius-control) !important;
+    transition: background-color 160ms var(--us-ease) !important;
+}
+
+.filter-group .apple-select-trigger:hover {
+    background-color: var(--us-raised) !important;
+}
+
+.filter-icon {
+    color: var(--us-text-muted) !important;
+    background: transparent !important;
+}
+
+.filter-group.has-active-filter .apple-select-value {
+    color: var(--us-accent) !important;
+}
+
+/* Apple Dark Frosted Dropdown Menu for Listings Filter Bar */
+.apple-select-menu {
+    background: linear-gradient(
+        180deg,
+        rgba(38, 38, 44, 0.92) 0%,
+        rgba(20, 20, 24, 0.96) 100%
+    ) !important;
+    backdrop-filter: saturate(220%) blur(28px) !important;
+    -webkit-backdrop-filter: saturate(220%) blur(28px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 16px !important;
+    box-shadow:
+        0 24px 56px -12px rgba(0, 0, 0, 0.52),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.apple-menu-kicker {
+    color: rgba(255, 255, 255, 0.56) !important;
+    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.apple-menu-search-input {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 10px !important;
+    color: #ffffff !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 13.5px !important;
+}
+
+.apple-menu-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.apple-menu-search-input:focus {
+    background: rgba(255, 255, 255, 0.14) !important;
+    border-color: rgba(143, 192, 234, 0.72) !important;
+    outline: none !important;
+}
+
+.apple-select-option {
+    border-radius: 10px !important;
+    background: transparent !important;
+    color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.apple-select-option .apple-option-title {
+    color: rgba(255, 255, 255, 0.94) !important;
+}
+
+.apple-select-option .apple-option-sub {
+    color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.apple-select-option:hover {
+    background-color: transparent !important;
+    color: #ffffff !important;
+}
+
+.apple-select-option.is-selected {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+}
+
+.apple-select-option.is-selected .apple-option-check {
+    color: #8fc0ea !important;
+}
+
+.filter-bar-liquid-pill {
+    border-radius: var(--us-radius-control) !important;
+    background: linear-gradient(
+        180deg,
+        rgba(27, 77, 126, 0.09) 0%,
+        rgba(27, 77, 126, 0.04) 100%
+    ) !important;
+    border: 1px solid rgba(27, 77, 126, 0.2) !important;
+    box-shadow: 0 4px 14px -4px rgba(27, 77, 126, 0.16) !important;
+}
+
+/* Inputs, date pickers, selects, textareas */
+.booking-field input,
+.booking-field select,
+.host-filter-select,
+.review-comment-textarea,
+.host-form input,
+.host-form select,
+.host-form textarea {
+    background-color: var(--us-card) !important;
+    border: 1px solid var(--us-hairline-strong) !important;
+    border-radius: var(--us-radius-control) !important;
+    color: var(--us-text-primary) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+    transition: border-color 160ms var(--us-ease), background-color 160ms var(--us-ease) !important;
+}
+
+.booking-field input:focus,
+.booking-field select:focus,
+.host-filter-select:focus,
+.review-comment-textarea:focus,
+.host-form input:focus,
+.host-form select:focus,
+.host-form textarea:focus {
+    outline: 2px solid var(--us-accent) !important;
+    outline-offset: 1px !important;
+    border-color: var(--us-accent) !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   5. BUTTONS & CONTROLS (8px Radius · Single Accent #1b4d7e · No Glossy Gradients)
+   ========================================================================== */
 
 .filter-btn,
 .summary-cta-btn,
@@ -80,16 +498,24 @@ a.admin-kpi-card:hover,
 .guest-primary-btn,
 .host-new-btn,
 .admin-primary-btn,
-.auth-submit,
+.admin-verify-btn,
 .mobile-sticky-cta,
-.no-listings .view-more-btn {
-    background: var(--apple-primary, #0066cc);
-    background-image: none;
-    color: #ffffff;
-    border: 1px solid transparent;
-    border-radius: 9999px;
-    font-weight: 400;
-    box-shadow: none;
+.no-listings .view-more-btn,
+.host-welcome-btn-primary,
+.guest-review-submit-btn {
+    background: var(--us-accent) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+    transition:
+        background-color 160ms var(--us-ease),
+        transform 140ms var(--us-ease) !important;
 }
 
 .filter-btn:hover,
@@ -100,16 +526,114 @@ a.admin-kpi-card:hover,
 .guest-primary-btn:hover,
 .host-new-btn:hover,
 .admin-primary-btn:hover,
-.auth-submit:hover,
+.admin-verify-btn:hover,
 .mobile-sticky-cta:hover,
-.no-listings .view-more-btn:hover {
-    background: var(--apple-primary-focus, #0071e3);
-    background-image: none;
-    color: #ffffff;
-    box-shadow: none;
-    transform: none;
+.no-listings .view-more-btn:hover,
+.host-welcome-btn-primary:hover,
+.guest-review-submit-btn:hover {
+    background: var(--us-accent-hover) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    transform: none !important;
 }
 
+/* Secondary / Outline Controls (Raised Warm Surface + Quiet Hairline, 8px Radius) */
+.listing-explore-pill,
+.view-more-btn,
+.back-link,
+.booking-back-link,
+.host-back-link,
+.host-bookings-btn,
+.guest-btn-secondary,
+.guest-btn-directions,
+.pagination-btn,
+.show-save-pill,
+.admin-unverify-btn,
+.host-welcome-btn-secondary,
+.gallery-view-all-btn {
+    background: var(--us-raised) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-control) !important;
+    color: var(--us-text-primary) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition:
+        background-color 160ms var(--us-ease),
+        border-color 160ms var(--us-ease),
+        color 160ms var(--us-ease),
+        transform 140ms var(--us-ease) !important;
+}
+
+.listing-card:hover .listing-explore-pill,
+.listing-explore-pill:hover,
+.view-more-btn:hover,
+.back-link:hover,
+.booking-back-link:hover,
+.host-back-link:hover,
+.host-bookings-btn:hover,
+.guest-btn-secondary:hover,
+.guest-btn-directions:hover,
+.pagination-btn:hover,
+.show-save-pill:hover,
+.admin-unverify-btn:hover,
+.host-welcome-btn-secondary:hover,
+.gallery-view-all-btn:hover {
+    background: var(--us-raised-hover) !important;
+    border-color: var(--us-hairline-strong) !important;
+    color: var(--us-text-primary) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.gallery-view-all-btn {
+    background: rgba(253, 251, 247, 0.92) !important;
+}
+
+/* Approve & Destructive Actions (Toned Semantic, 8px Radius) */
+.admin-approve-btn {
+    background: var(--us-positive) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.admin-approve-btn:hover {
+    background: #126a32 !important;
+    transform: none !important;
+}
+
+.host-delete-btn,
+.guest-cancel-btn {
+    background: var(--us-danger-bg) !important;
+    background-image: none !important;
+    color: var(--us-danger) !important;
+    border: 1px solid var(--us-danger-border) !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.host-delete-btn:hover,
+.guest-cancel-btn:hover {
+    background: #fae2e2 !important;
+    transform: none !important;
+}
+
+/* Subtle 0.98 press feedback across controls */
 .filter-btn:active,
 .summary-cta-btn:active,
 .room-book-btn:active,
@@ -118,199 +642,171 @@ a.admin-kpi-card:hover,
 .guest-primary-btn:active,
 .host-new-btn:active,
 .admin-primary-btn:active,
-.auth-submit:active,
-.mobile-sticky-cta:active,
+.admin-approve-btn:active,
+.host-delete-btn:active,
 .listing-explore-pill:active,
 .view-more-btn:active,
 .pagination-btn:active,
 .back-link:active,
 .booking-back-link:active,
 .host-back-link:active,
-.guest-tab:active,
-.admin-tab:active {
-    transform: scale(0.95);
+.guest-btn-directions:active,
+.show-save-pill:active {
+    transform: scale(0.98) !important;
 }
 
-.listing-explore-pill,
-.view-more-btn,
-.back-link,
-.booking-back-link,
-.host-back-link {
-    background-color: transparent;
-    border: 1px solid var(--apple-primary, #0066cc);
-    color: var(--apple-primary, #0066cc);
-    font-weight: 400;
-    border-radius: 9999px;
-    box-shadow: none;
-}
-
-.listing-card:hover .listing-explore-pill,
-.listing-explore-pill:hover,
-.view-more-btn:hover,
-.back-link:hover,
-.booking-back-link:hover,
-.host-back-link:hover {
-    background-color: var(--apple-primary, #0066cc);
-    border-color: var(--apple-primary, #0066cc);
-    color: #ffffff;
-    box-shadow: none;
-    transform: none;
-}
-
-.pagination-btn {
-    background-color: var(--apple-neutral, #ffffff);
-    border: 1px solid var(--apple-hairline, #e0e0e0);
-    color: var(--apple-ink, #1d1d1f);
-    font-weight: 400;
-    box-shadow: none;
-}
-
-.pagination-btn:hover {
-    background-color: var(--apple-primary, #0066cc);
-    border-color: var(--apple-primary, #0066cc);
-    color: #ffffff;
-    box-shadow: none;
-    transform: none;
-}
-
-.listings-heading,
-.show-title,
-.booking-title,
-.guest-title,
-.host-title,
-.admin-title,
-.info-title {
-    font-family: var(--apple-font-display);
-    font-weight: 600;
-    letter-spacing: -0.28px;
-    color: var(--apple-ink, #1d1d1f);
-}
-
-.show-description,
-.info-text {
-    font-family: var(--apple-font-text);
-    font-size: 17px;
-    font-weight: 400;
-    line-height: 1.47;
-    letter-spacing: -0.374px;
-    color: var(--apple-ink, #1d1d1f);
-}
-
-.listings-eyebrow,
-.show-type-badge,
-.booking-eyebrow,
-.guest-eyebrow,
-.host-eyebrow,
-.admin-eyebrow,
-.info-eyebrow {
-    color: var(--apple-primary, #0066cc);
-    background-color: transparent;
-    border: none;
-    padding: 0;
-    font-weight: 600;
-    letter-spacing: -0.224px;
-    text-transform: none;
-    font-size: 14px;
-}
-
-.gallery-view-all-btn {
-    background-color: rgba(210, 210, 215, 0.64);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border: none;
-    box-shadow: none;
-    color: var(--apple-ink, #1d1d1f);
-    font-weight: 600;
-}
-
-.gallery-view-all-btn:hover {
-    background-color: #ffffff;
-    box-shadow: none;
-    transform: none;
-}
-
-.mobile-sticky-book-bar {
-    background: rgba(245, 245, 247, 0.86);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 18px;
-    box-shadow: none;
-}
+/* ==========================================================================
+   6. SEGMENTED TABS & VIEW TOGGLES (10px Warm Tray · 6px Active Surface Step)
+   ========================================================================== */
 
 .guest-tabs,
-.admin-tabs {
-    background-color: var(--apple-neutral, #ffffff);
-    border: 1px solid var(--apple-hairline, #e0e0e0);
+.admin-tabs,
+.listings-view-toggle {
+    background-color: var(--us-raised) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: 10px !important;
+    padding: 4px !important;
+    box-shadow: none !important;
 }
 
-.has-sliding-thumb .segmented-thumb {
-    background-color: var(--apple-primary, #0066cc);
-    border-color: var(--apple-primary, #0066cc);
+.guest-tab,
+.admin-tab,
+.listings-view-btn {
+    border-radius: var(--us-radius-sm) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-secondary) !important;
+    transition: background-color 160ms var(--us-ease), color 160ms var(--us-ease) !important;
+}
+
+.guest-tab.is-active,
+.admin-tab.is-active,
+.listings-view-btn.is-active {
+    background-color: var(--us-card) !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+}
+
+.has-sliding-thumb .segmented-thumb,
+.listings-view-toggle .listings-view-thumb {
+    background-color: var(--us-card) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-sm) !important;
+    box-shadow: var(--us-shadow-sm) !important;
 }
 
 .has-sliding-thumb > a.is-active {
-    color: #ffffff !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--us-text-primary) !important;
 }
 
-.has-sliding-thumb > a.is-active span {
-    background-color: rgba(255, 255, 255, 0.22) !important;
-    color: #ffffff !important;
+.has-sliding-thumb > a.is-active span,
+.guest-tab span,
+.admin-tab span,
+.host-bookings-badge {
+    font-family: var(--us-font-mono) !important;
+    font-size: 11px !important;
+    background-color: var(--us-bg) !important;
+    color: var(--us-text-secondary) !important;
+    border-radius: 4px !important;
 }
 
-.booking-grid:focus-within .booking-summary-card {
-    border-color: var(--apple-primary-focus, #0071e3);
-    box-shadow: none;
+/* ==========================================================================
+   7. QUIET BADGES, AVATARS & WISHLIST CONTROLS (6px Tags — No Neon Pills)
+   ========================================================================== */
+
+.listing-type,
+.host-status-badge,
+.host-inline-status,
+.host-avail-pill,
+.guest-status-badge,
+.status-badge,
+.verified-badge,
+.admin-verified-pill,
+.admin-unverified-pill,
+.summary-rating-pill,
+.wishlist-count-pill,
+.host-amenity-tag {
+    border-radius: var(--us-radius-sm) !important;
+    box-shadow: none !important;
 }
 
-.founder-card {
-    background-color: var(--apple-tile-1, #272729);
-    border-radius: 18px;
+.listing-type {
+    background-color: rgba(253, 251, 247, 0.92) !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    backdrop-filter: none !important;
 }
 
-.guest-btn-directions {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-family: var(--apple-font-text);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.29;
-    letter-spacing: -0.224px;
-    color: var(--apple-primary, #0066cc);
-    background-color: transparent;
-    border: 1px solid var(--apple-primary, #0066cc);
-    text-decoration: none;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
+.host-status-approved,
+.host-avail-available,
+.guest-status-confirmed,
+.guest-status-completed,
+.status-available,
+.verified-badge,
+.admin-verified-pill {
+    background-color: var(--us-positive-bg) !important;
+    color: var(--us-positive) !important;
+    border: 1px solid var(--us-positive-border) !important;
 }
 
-.guest-btn-directions:hover {
-    background-color: var(--apple-primary, #0066cc);
-    color: #ffffff;
+.host-status-pending,
+.host-avail-reserved,
+.guest-status-pending,
+.guest-status-ongoing,
+.status-reserved {
+    background-color: var(--us-warning-bg) !important;
+    color: var(--us-warning) !important;
+    border: 1px solid var(--us-warning-border) !important;
 }
 
-.guest-btn-directions:active {
-    transform: scale(0.95);
+.host-status-rejected,
+.host-avail-unavailable,
+.guest-status-cancelled,
+.status-unavailable {
+    background-color: var(--us-danger-bg) !important;
+    color: var(--us-danger) !important;
+    border: 1px solid var(--us-danger-border) !important;
 }
 
-@media (min-width: 768px) {
-    .filter-form {
-        border-radius: 9999px;
-    }
-
-    .listing-card {
-        border-radius: 18px;
-    }
+.admin-unverified-pill,
+.summary-rating-pill,
+.wishlist-count-pill,
+.host-amenity-tag {
+    background-color: var(--us-raised) !important;
+    color: var(--us-text-secondary) !important;
+    border: 1px solid var(--us-hairline) !important;
 }
 
-
-body:has(.wishlist-page) {
-    background: var(--apple-surface, #f5f5f7);
+/* Remove bright blue-gradient avatar & indigo/green rainbow icon boxes in Host Welcome modal */
+.host-avatar-fallback {
+    background: var(--us-raised) !important;
+    background-image: none !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    box-shadow: none !important;
 }
 
+.host-welcome-icon,
+.host-welcome-step-icon,
+.host-welcome-step-icon.is-blue,
+.host-welcome-step-icon.is-green,
+.host-welcome-step-icon.is-indigo {
+    background: var(--us-raised) !important;
+    background-image: none !important;
+    color: var(--us-accent) !important;
+    border: 1px solid var(--us-hairline) !important;
+    box-shadow: none !important;
+}
+
+/* Wishlist Heart & Saved State (Preserved functional feedback, cleaner surface) */
 .listing-media-wrap {
     position: relative;
 }
@@ -320,62 +816,45 @@ body:has(.wishlist-page) {
     top: 12px;
     right: 12px;
     z-index: 3;
-    width: 38px;
-    height: 38px;
-    border-radius: 9999px;
-    border: none;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--us-radius-control);
+    border: 1px solid var(--us-hairline);
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(210, 210, 215, 0.68);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
-    color: var(--apple-ink, #1d1d1f);
+    background-color: rgba(253, 251, 247, 0.92);
+    color: var(--us-text-primary);
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+    transition: background-color 160ms var(--us-ease), color 160ms var(--us-ease), transform 140ms var(--us-ease);
 }
 
 .wishlist-card-btn svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     display: block;
-    transition: fill 0.18s ease, stroke 0.18s ease;
 }
 
 .wishlist-card-btn:hover {
-    background-color: rgba(255, 255, 255, 0.92);
+    background-color: var(--us-card);
 }
 
 .wishlist-card-btn:active {
-    transform: scale(0.95);
+    transform: scale(0.96);
 }
 
-.wishlist-card-btn.is-saved {
-    background-color: rgba(255, 255, 255, 0.94);
-    color: var(--apple-error, #d70015);
+.wishlist-card-btn.is-saved,
+.show-save-pill.is-saved {
+    background-color: var(--us-danger-bg) !important;
+    border-color: var(--us-danger-border) !important;
+    color: var(--us-danger) !important;
 }
 
-.wishlist-card-btn.is-saved svg {
-    fill: var(--apple-error, #d70015);
-    stroke: var(--apple-error, #d70015);
-}
-
-@keyframes appleHeartPop {
-    0% {
-        transform: scale(1);
-    }
-    45% {
-        transform: scale(1.22);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-.wishlist-card-btn.is-heart-pop svg,
-.show-save-pill.is-heart-pop svg {
-    animation: appleHeartPop 0.34s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+.wishlist-card-btn.is-saved svg,
+.show-save-pill.is-saved svg {
+    fill: var(--us-danger);
+    stroke: var(--us-danger);
 }
 
 .show-title-row-actions {
@@ -390,7 +869,7 @@ body:has(.wishlist-page) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     min-width: 0;
 }
 
@@ -400,19 +879,9 @@ body:has(.wishlist-page) {
     justify-content: center;
     gap: 8px;
     min-height: 40px;
-    padding: 8px 18px;
-    border-radius: 9999px;
-    border: 1px solid var(--apple-hairline, #e0e0e0);
-    background-color: var(--apple-neutral, #ffffff);
-    color: var(--apple-ink, #1d1d1f);
-    font-family: var(--apple-font-text);
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.29;
-    letter-spacing: -0.224px;
+    padding: 8px 16px;
     cursor: pointer;
     flex-shrink: 0;
-    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.14s ease;
 }
 
 .show-save-pill svg {
@@ -421,28 +890,9 @@ body:has(.wishlist-page) {
     display: block;
 }
 
-.show-save-pill:hover {
-    border-color: var(--apple-border, #d2d2d7);
-    background-color: var(--apple-pearl, #fafafc);
-}
-
-.show-save-pill:active {
-    transform: scale(0.95);
-}
-
-.show-save-pill.is-saved {
-    border-color: rgba(215, 0, 21, 0.28);
-    color: var(--apple-error, #d70015);
-}
-
-.show-save-pill.is-saved svg {
-    fill: var(--apple-error, #d70015);
-    stroke: var(--apple-error, #d70015);
-}
-
 .wishlist-hero-head {
     align-items: flex-end;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .wishlist-head-right {
@@ -455,16 +905,8 @@ body:has(.wishlist-page) {
 .wishlist-count-pill {
     display: inline-flex;
     align-items: center;
-    padding: 7px 14px;
-    border-radius: 9999px;
-    background-color: var(--apple-neutral, #ffffff);
-    border: 1px solid var(--apple-hairline, #e0e0e0);
-    font-family: var(--apple-font-text);
-    font-size: 14px;
-    font-weight: 400;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.224px;
-    color: var(--apple-ink-80, #333333);
+    padding: 8px 12px;
+    font-size: 12px;
 }
 
 .wishlist-empty[hidden] {
@@ -472,26 +914,654 @@ body:has(.wishlist-page) {
 }
 
 .wishlist-empty-icon {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 18px;
-    border-radius: 9999px;
-    background-color: var(--apple-surface, #f5f5f7);
-    border: 1px solid var(--apple-hairline, #e0e0e0);
-    color: var(--apple-error, #d70015);
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: var(--us-radius-panel);
+    background-color: var(--us-raised);
+    border: 1px solid var(--us-hairline);
+    color: var(--us-text-secondary);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .wishlist-empty-icon svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 }
 
 .wishlist-item-card.is-removing {
     opacity: 0;
-    transform: scale(0.95);
+    transform: scale(0.98);
     pointer-events: none;
-    transition: opacity 0.24s ease, transform 0.24s ease;
+    transition: opacity 220ms var(--us-ease), transform 220ms var(--us-ease);
+}
+
+/* Mobile Sticky Book Bar on Show Page */
+.mobile-sticky-book-bar {
+    background: rgba(253, 251, 247, 0.94) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--us-hairline-strong) !important;
+    border-radius: var(--us-radius-panel) !important;
+    box-shadow: var(--us-shadow-float) !important;
+}
+
+/* Booking grid focus highlight without glow */
+.booking-grid:focus-within .booking-summary-card {
+    border-color: var(--us-accent-border) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+}
+
+/* Links inside app pages */
+.guest-host-link,
+.booking-terms-note a,
+.host-booking-title-link:hover,
+.listing-title-link:hover {
+    color: var(--us-accent) !important;
+}
+
+/* Accessible focus ring for interactive elements */
+.listings-section :is(a, button, input, select):focus-visible,
+.show-page :is(a, button, input, select):focus-visible,
+.booking-page :is(a, button, input, select):focus-visible,
+.guest-page :is(a, button, input, select):focus-visible,
+.host-page :is(a, button, input, select):focus-visible,
+.admin-page :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--us-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* Keep Booking Confirmed modal Done button aligned with Warm Coastal Blue accent */
+.guest-confirmed-btn-done {
+    background-color: var(--us-accent) !important;
+    background-image: none !important;
+    border-radius: var(--us-radius-control) !important;
+    box-shadow: none !important;
+}
+
+.guest-confirmed-btn-done:hover {
+    background-color: var(--us-accent-hover) !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   8. DETAIL CARDS, REVIEWS, SIMILAR STAYS, HOST PORTAL & MODALS
+   ========================================================================== */
+
+/* Kill decorative pulsing status dot & image shimmer animations */
+.status-available .status-dot {
+    background-color: var(--us-positive) !important;
+    box-shadow: none !important;
+    animation: none !important;
+}
+
+.room-main-img,
+.gallery-img,
+.listing-img {
+    animation: none !important;
+    background-color: var(--us-raised) !important;
+}
+
+/* Property detail rooms, reviews & similar stays */
+.room-price-box {
+    background-color: var(--us-bg) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-control) !important;
+}
+
+.room-amenity-chip {
+    background-color: var(--us-raised) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-sm) !important;
+    color: var(--us-text-secondary) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+
+.room-book-btn.room-book-disabled,
+.room-book-btn.room-book-disabled:hover {
+    background: var(--us-raised) !important;
+    color: var(--us-text-muted) !important;
+    border: 1px solid var(--us-hairline) !important;
+    cursor: not-allowed !important;
+}
+
+.review-card,
+.similar-stay-card,
+.host-room-card {
+    background: var(--us-card) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-card) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+    transition: border-color 160ms var(--us-ease) !important;
+}
+
+.review-card:hover,
+.similar-stay-card:hover,
+.host-room-card:hover {
+    border-color: var(--us-hairline-strong) !important;
+    box-shadow: var(--us-shadow-sm) !important;
+    transform: none !important;
+}
+
+.reviewer-avatar-fallback {
+    background: var(--us-raised) !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    font-family: var(--us-font-ui) !important;
+    font-weight: 500 !important;
+}
+
+.similar-stays-eyebrow,
+.host-welcome-eyebrow,
+.guest-modal-policy-label {
+    font-family: var(--us-font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.01em !important;
+    text-transform: none !important;
+    color: var(--us-text-muted) !important;
+}
+
+.similar-stays-heading,
+.recent-stays-heading {
+    font-family: var(--us-font-ui) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-primary) !important;
+}
+
+.similar-stay-type,
+.host-room-badge {
+    background-color: rgba(253, 251, 247, 0.92) !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-sm) !important;
+    font-family: var(--us-font-mono) !important;
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
+}
+
+.host-room-badge {
+    background-color: var(--us-raised) !important;
+    color: var(--us-text-secondary) !important;
+}
+
+.similar-stays-all-link,
+.similar-stay-link {
+    color: var(--us-accent) !important;
+    font-family: var(--us-font-ui) !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+}
+
+.similar-stays-all-link:hover,
+.similar-stay-link:hover {
+    color: var(--us-accent-hover) !important;
+}
+
+.recent-stays-clear {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    border: 1px solid #b91c1c !important;
+    border-radius: var(--us-radius-control) !important;
+    padding: 7px 16px !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow: 0 4px 12px -3px rgba(220, 38, 38, 0.36) !important;
+}
+
+.recent-stays-clear:hover {
+    background: #ef4444 !important;
+    border-color: #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 18px -4px rgba(220, 38, 38, 0.48) !important;
+}
+
+/* Guest dashboard action buttons */
+.guest-btn-danger,
+.host-room-delete-btn {
+    background: var(--us-danger-bg) !important;
+    background-image: none !important;
+    color: var(--us-danger) !important;
+    border: 1px solid var(--us-danger-border) !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+}
+
+.guest-btn-danger:hover,
+.host-room-delete-btn:hover {
+    background: #fae2e2 !important;
+    color: var(--us-danger) !important;
+    border-color: var(--us-danger-border) !important;
+    transform: none !important;
+}
+
+.guest-btn-review,
+.host-edit-btn,
+.host-submit-btn,
+.host-contact-guest-btn {
+    background: var(--us-accent) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+}
+
+.guest-btn-review:hover,
+.host-edit-btn:hover,
+.host-submit-btn:hover,
+.host-contact-guest-btn:hover {
+    background: var(--us-accent-hover) !important;
+    color: #ffffff !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+.guest-reviewed-badge {
+    background-color: var(--us-positive-bg) !important;
+    color: var(--us-positive) !important;
+    border: 1px solid var(--us-positive-border) !important;
+    border-radius: var(--us-radius-sm) !important;
+    font-family: var(--us-font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+}
+
+/* Host secondary buttons, room cards, amenity checkboxes */
+.host-cancel-btn,
+.host-room-edit-btn {
+    background: var(--us-raised) !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0 !important;
+    box-shadow: none !important;
+}
+
+.host-cancel-btn:hover,
+.host-room-edit-btn:hover {
+    background: var(--us-raised-hover) !important;
+    border-color: var(--us-hairline-strong) !important;
+    transform: none !important;
+}
+
+.host-room-img {
+    border-radius: var(--us-radius-control) !important;
+}
+
+.host-amenity-chip {
+    background-color: var(--us-bg) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-control) !important;
+    color: var(--us-text-primary) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+}
+
+.host-amenity-chip:has(input:checked) {
+    background-color: var(--us-accent-soft) !important;
+    border-color: var(--us-accent-border) !important;
+    color: var(--us-accent) !important;
+}
+
+.admin-rejection-banner {
+    background-color: var(--us-danger-bg) !important;
+    border: 1px solid var(--us-danger-border) !important;
+    border-radius: var(--us-radius-panel) !important;
+    color: var(--us-danger) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+}
+
+/* Shared App Modals (Warm Linen Surface · Preserves .guest-confirmed-stage Apple Pay Ripple) */
+.apple-modal,
+.guest-cancel-modal,
+.guest-review-modal,
+.host-welcome-modal,
+.admin-reject-modal {
+    background-color: var(--us-card) !important;
+    border: 1px solid var(--us-hairline-strong) !important;
+    border-radius: var(--us-radius-card) !important;
+    box-shadow: 0 24px 48px rgba(31, 27, 22, 0.16) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.guest-cancel-summary-card {
+    background-color: var(--us-bg) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-panel) !important;
+}
+
+.guest-cancel-icon,
+.apple-modal-icon {
+    background: var(--us-danger-bg) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-danger-border) !important;
+    border-radius: var(--us-radius-panel) !important;
+    color: var(--us-danger) !important;
+    box-shadow: none !important;
+}
+
+.guest-review-icon {
+    background: var(--us-warning-bg) !important;
+    background-image: none !important;
+    border: 1px solid var(--us-warning-border) !important;
+    border-radius: var(--us-radius-panel) !important;
+    color: var(--us-warning) !important;
+    box-shadow: none !important;
+}
+
+.guest-cancel-btn-keep,
+.apple-modal-cancel {
+    background-color: var(--us-raised) !important;
+    color: var(--us-text-primary) !important;
+    border: 1px solid var(--us-hairline) !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.guest-cancel-btn-keep:hover,
+.apple-modal-cancel:hover {
+    background-color: var(--us-raised-hover) !important;
+}
+
+.guest-cancel-btn-confirm,
+.apple-modal-confirm {
+    background-color: var(--us-danger) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--us-radius-control) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    box-shadow: none !important;
+}
+
+.guest-cancel-btn-confirm:hover,
+.apple-modal-confirm:hover {
+    background-color: #991b1b !important;
+    box-shadow: none !important;
+}
+
+.admin-reject-field textarea {
+    background-color: var(--us-card) !important;
+    border: 1px solid var(--us-hairline-strong) !important;
+    border-radius: var(--us-radius-control) !important;
+    color: var(--us-text-primary) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    box-shadow: none !important;
+}
+
+.admin-reject-field textarea:focus {
+    outline: 2px solid var(--us-accent) !important;
+    outline-offset: 1px !important;
+    border-color: var(--us-accent) !important;
+}
+
+.admin-char-count {
+    font-family: var(--us-font-mono) !important;
+    font-size: 12px !important;
+    font-variant-numeric: tabular-nums !important;
+    color: var(--us-text-muted) !important;
+}
+
+/* ==========================================================================
+   9. LISTINGS PAGE MAGNETIC & CURSOR-REACTIVE BUTTON ANIMATIONS
+   Scoped to .listings-section and its pagination (Navbar & Footer untouched)
+   ========================================================================== */
+
+.listings-section .filter-btn,
+.listings-section .filter-reset,
+.listings-section .listings-view-btn,
+.listings-section .listing-explore-pill,
+.listings-section .wishlist-card-btn,
+.listings-section .view-more-btn,
+.listings-section .recent-stays-clear,
+.listings-section .listings-map-back-btn,
+.listings-section .listings-map-browse-link,
+.listings-section .listings-map-preview-cta,
+.listings-section .listings-map-preview-heart,
+.listings-section .listings-map-preview-close,
+.listings-section ~ .pagination .pagination-btn {
+    position: relative;
+    overflow: hidden;
+    --btn-mx: 50%;
+    --btn-my: 50%;
+    --btn-tx: 0px;
+    --btn-ty: 0px;
+    transform: translate3d(var(--btn-tx), var(--btn-ty), 0);
+    transition:
+        transform 240ms cubic-bezier(0.22, 1.24, 0.36, 1),
+        background-color 180ms var(--us-ease),
+        border-color 180ms var(--us-ease),
+        color 180ms var(--us-ease),
+        box-shadow 220ms var(--us-ease) !important;
+    will-change: transform;
+}
+
+.listings-section .filter-btn::after,
+.listings-section .filter-reset::after,
+.listings-section .listing-explore-pill::after,
+.listings-section .wishlist-card-btn::after,
+.listings-section .view-more-btn::after,
+.listings-section .recent-stays-clear::after,
+.listings-section .listings-map-back-btn::after,
+.listings-section .listings-map-browse-link::after,
+.listings-section .listings-map-preview-cta::after,
+.listings-section ~ .pagination .pagination-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+        92px circle at var(--btn-mx) var(--btn-my),
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.1) 42%,
+        rgba(255, 255, 255, 0) 72%
+    );
+    opacity: 0;
+    transition: opacity 200ms var(--us-ease);
+}
+
+.listings-section .listing-explore-pill::after,
+.listings-section .filter-reset::after,
+.listings-section .wishlist-card-btn::after,
+.listings-section ~ .pagination .pagination-btn::after {
+    background: radial-gradient(
+        92px circle at var(--btn-mx) var(--btn-my),
+        rgba(27, 77, 126, 0.18) 0%,
+        rgba(27, 77, 126, 0.06) 45%,
+        rgba(27, 77, 126, 0) 74%
+    );
+}
+
+.listings-section .filter-btn:hover::after,
+.listings-section .filter-reset:hover::after,
+.listings-section .listing-explore-pill:hover::after,
+.listings-section .wishlist-card-btn:hover::after,
+.listings-section .view-more-btn:hover::after,
+.listings-section .recent-stays-clear:hover::after,
+.listings-section .listings-map-back-btn:hover::after,
+.listings-section .listings-map-browse-link:hover::after,
+.listings-section .listings-map-preview-cta:hover::after,
+.listings-section ~ .pagination .pagination-btn:hover::after {
+    opacity: 1;
+}
+
+.listings-section .filter-btn:hover,
+.listings-section .view-more-btn:hover,
+.listings-section .recent-stays-clear:hover,
+.listings-section .listings-map-browse-link:hover,
+.listings-section .listings-map-preview-cta:hover {
+    transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.03) !important;
+}
+
+.listings-section .filter-btn:hover,
+.listings-section .view-more-btn:hover,
+.listings-section .listings-map-browse-link:hover,
+.listings-section .listings-map-preview-cta:hover {
+    box-shadow: 0 8px 20px -6px rgba(27, 77, 126, 0.42) !important;
+}
+
+.listings-section .filter-reset:hover,
+.listings-section .listing-explore-pill:hover,
+.listings-section .listings-map-back-btn:hover,
+.listings-section ~ .pagination .pagination-btn:hover {
+    transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.02) !important;
+    box-shadow: 0 6px 16px -6px rgba(31, 27, 22, 0.16) !important;
+}
+
+.listings-section .wishlist-card-btn:hover,
+.listings-section .listings-map-preview-heart:hover {
+    transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 1px), 0) scale(1.09) !important;
+    box-shadow: 0 6px 16px -4px rgba(31, 27, 22, 0.18) !important;
+}
+
+.listings-section .wishlist-card-btn:hover svg,
+.listings-section .listings-map-preview-heart:hover svg {
+    transform: scale(1.12);
+    transition: transform 220ms cubic-bezier(0.22, 1.32, 0.36, 1);
+}
+
+.listings-section .listings-view-btn:hover {
+    transform: translate3d(var(--btn-tx), var(--btn-ty), 0) scale(1.03) !important;
+}
+
+.listings-section .filter-group .apple-select-trigger {
+    transition:
+        background-color 180ms var(--us-ease),
+        transform 240ms cubic-bezier(0.22, 1.24, 0.36, 1) !important;
+}
+
+.listings-section .filter-group .apple-select-trigger:hover {
+    background-color: transparent !important;
+    transform: translateY(-1px);
+}
+
+.listings-section .filter-group .apple-select-trigger:hover .filter-icon {
+    color: var(--us-accent) !important;
+    transform: scale(1.08);
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.listings-section .filter-btn:active,
+.listings-section .filter-reset:active,
+.listings-section .listings-view-btn:active,
+.listings-section .listing-explore-pill:active,
+.listings-section .wishlist-card-btn:active,
+.listings-section .view-more-btn:active,
+.listings-section .listings-map-back-btn:active,
+.listings-section .listings-map-browse-link:active,
+.listings-section .listings-map-preview-cta:active,
+.listings-section ~ .pagination .pagination-btn:active {
+    transform: scale(0.96) !important;
+    transition-duration: 100ms !important;
+}
+
+/* Hotel / Stay Listing Card Hover & Cursor-Tracking Animation on /listings */
+.listings-section .listing-card {
+    position: relative;
+    overflow: hidden;
+    --card-mx: 50%;
+    --card-my: 50%;
+    transition:
+        transform 340ms cubic-bezier(0.22, 1.12, 0.36, 1),
+        border-color 220ms var(--us-ease),
+        box-shadow 300ms var(--us-ease) !important;
+    will-change: transform;
+}
+
+.listings-section .listing-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    background: radial-gradient(
+        260px circle at var(--card-mx) var(--card-my),
+        rgba(27, 77, 126, 0.09) 0%,
+        rgba(27, 77, 126, 0.03) 44%,
+        rgba(27, 77, 126, 0) 72%
+    );
+    opacity: 0;
+    transition: opacity 240ms var(--us-ease);
+}
+
+.listings-section .listing-card:hover {
+    transform: translate3d(0, -6px, 0) !important;
+    border-color: rgba(27, 77, 126, 0.28) !important;
+    box-shadow:
+        0 18px 38px -14px rgba(31, 27, 22, 0.16),
+        0 4px 12px -4px rgba(27, 77, 126, 0.1) !important;
+}
+
+.listings-section .listing-card:hover::after {
+    opacity: 1;
+}
+
+.listings-section .listing-card:active {
+    transform: translate3d(0, -2px, 0) scale(0.992) !important;
+    transition-duration: 120ms !important;
+}
+
+.listings-section .listing-card .listing-img-box {
+    overflow: hidden;
+}
+
+.listings-section .listing-card .listing-img {
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+}
+
+.listings-section .listing-card:hover .listing-img {
+    transform: scale(1.06) !important;
+}
+
+.listings-section .listing-card:hover .listing-title-link {
+    color: var(--us-accent) !important;
+}
+
+.listings-section .listing-card:hover .listing-explore-pill {
+    background: var(--us-accent) !important;
+    border-color: var(--us-accent) !important;
+    color: #ffffff !important;
+    transform: translate3d(2px, 0, 0) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .listings-section :is(button, a, .listing-card, .listing-img),
+    .listings-section ~ .pagination .pagination-btn {
+        transform: none !important;
+        transition: none !important;
+    }
 }

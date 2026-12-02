@@ -4,9 +4,9 @@
         <div>
             <span class="guest-eyebrow">My Bookings</span>
             <h1 class="guest-title">Your Trips &amp; Stays</h1>
-            <p class="guest-subtitle">View upcoming reservations, past stays, and manage cancellations.</p>
+            <p class="guest-subtitle">Manage upcoming reservations, past stays, and cancellations</p>
         </div>
-        <a href="/listings" class="guest-explore-btn">Explore Stays</a>
+        <a href="/listings" class="guest-explore-btn">Explore stays</a>
     </header>
 
     <div class="guest-kpi-grid">
@@ -56,9 +56,9 @@
             <h2>No bookings in this tab</h2>
             <p>When you reserve a stay on Stayora, your trip details will appear here.</p>
             <% if (status !== "all") { %>
-                <a href="/guest/dashboard" class="guest-primary-btn">View All Bookings</a>
+                <a href="/guest/dashboard" class="guest-primary-btn">View all bookings</a>
             <% } else { %>
-                <a href="/listings" class="guest-primary-btn">Browse Stays</a>
+                <a href="/listings" class="guest-primary-btn">Browse stays</a>
             <% } %>
         </div>
     <% } else { %>
@@ -87,7 +87,7 @@
                                 </p>
                             </div>
                             <div class="guest-booking-price-box">
-                                <span class="guest-booking-price-label">Total Paid</span>
+                                <span class="guest-booking-price-label">Total</span>
                                 <span class="guest-booking-price">&#8377;<%= booking.TOTAL_AMOUNT %></span>
                             </div>
                         </div>
@@ -118,7 +118,7 @@
                         </p>
 
                         <div class="guest-booking-actions">
-                            <a href="/listings/<%= booking.property_id %>" class="guest-btn-secondary">View Stay</a>
+                            <a href="/listings/<%= booking.property_id %>" class="guest-btn-secondary">View stay</a>
 
                             <% if (booking.STATUS === "confirmed" && booking.directionsUrl) { %>
                                 <a
@@ -127,7 +127,7 @@
                                     rel="noopener noreferrer"
                                     class="guest-btn-directions"
                                 >
-                                    Get Directions &rarr;
+                                    Directions &rarr;
                                 </a>
                             <% } %>
 
@@ -145,7 +145,7 @@
                                     data-refund-percent="<%= booking.cancellation.refundPercent %>"
                                     data-refund-amount="<%= booking.cancellation.refundAmount %>"
                                 >
-                                    Cancel Booking
+                                    Cancel booking
                                 </button>
                             <% } else if (booking.cancellation.isOngoing) { %>
                                 <span class="guest-action-note">Check-in has started. Cancellation unavailable.</span>
@@ -158,7 +158,7 @@
                                     data-booking-id="<%= booking.ID %>"
                                     data-property-title="<%= booking.property_title %>"
                                 >
-                                    &#9733; Write a Review
+                                    Write a review
                                 </button>
                             <% } else if (booking.STATUS === "completed" && booking.review_id) { %>
                                 <span class="guest-reviewed-badge">&#9733; Reviewed (<%= booking.review_rating %>/5)</span>
@@ -258,10 +258,10 @@
         <form id="cancelBookingForm" method="POST" action="">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
             <div class="guest-cancel-actions">
-                <button type="button" id="cancelModalBackBtn" class="guest-cancel-btn-keep">Keep Booking</button>
+                <button type="button" id="cancelModalBackBtn" class="guest-cancel-btn-keep">Keep booking</button>
                 <button type="submit" id="cancelModalConfirmBtn" class="guest-cancel-btn-confirm">
                     <span class="guest-btn-spinner" aria-hidden="true"></span>
-                    <span class="guest-btn-label">Cancel Booking</span>
+                    <span class="guest-btn-label">Cancel booking</span>
                 </button>
             </div>
         </form>
