@@ -1,30 +1,30 @@
 :root {
-    --apple-primary: #0066cc;
-    --apple-primary-focus: #0071e3;
-    --apple-primary-on-dark: #2997ff;
-    --apple-secondary: #0066cc;
-    --apple-tertiary: #1d1d1f;
-    --apple-neutral: #ffffff;
-    --apple-surface: #f5f5f7;
-    --apple-pearl: #fafafc;
-    --apple-tile-1: #272729;
-    --apple-tile-2: #2a2a2c;
-    --apple-tile-3: #252527;
-    --apple-black: #000000;
-    --apple-on-surface: #1d1d1f;
-    --apple-ink-80: #333333;
-    --apple-ink-48: #7a7a7a;
-    --apple-body-muted: #cccccc;
-    --apple-muted: #e5e7eb;
-    --apple-divider-soft: #f0f0f0;
-    --apple-hairline: #e0e0e0;
-    --apple-border: #d2d2d7;
-    --apple-error: #d70015;
+    --apple-primary: #1b4d7e;
+    --apple-primary-focus: #1b4d7e;
+    --apple-primary-on-dark: #d7bd8f;
+    --apple-secondary: #153e66;
+    --apple-tertiary: #1f1b16;
+    --apple-neutral: #fdfbf7;
+    --apple-surface: #f7f4ee;
+    --apple-pearl: #fdfbf7;
+    --apple-tile-1: #25201b;
+    --apple-tile-2: #2a241e;
+    --apple-tile-3: #1e1a16;
+    --apple-black: #120f0d;
+    --apple-on-surface: #1f1b16;
+    --apple-ink-80: #3a332b;
+    --apple-ink-48: #7b7266;
+    --apple-body-muted: #c7c0b5;
+    --apple-muted: #efe9df;
+    --apple-divider-soft: rgba(31, 27, 22, 0.08);
+    --apple-hairline: rgba(31, 27, 22, 0.12);
+    --apple-border: rgba(31, 27, 22, 0.16);
+    --apple-error: #b91c1c;
     --apple-font-display: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --apple-font-text: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --stayora-font-serif: "Newsreader", Georgia, "Times New Roman", serif;
     --stayora-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --apple-product-shadow: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+    --apple-product-shadow: 3px 5px 30px 0 rgba(20, 17, 15, 0.22);
     --ease-apple-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-apple-in: cubic-bezier(0.4, 0, 1, 1);
     --ease-apple-spring: cubic-bezier(0.32, 1.24, 0.52, 1);
@@ -43,15 +43,15 @@ body {
     font-optical-sizing: auto;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     color: var(--apple-on-surface);
-    background-color: var(--apple-neutral);
+    background-color: var(--apple-surface);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
-    background-color: rgba(0, 113, 227, 0.16);
-    color: #1d1d1f;
+    background-color: rgba(215, 189, 143, 0.32);
+    color: #1f1b16;
 }
 
 a:focus-visible,
@@ -144,7 +144,7 @@ textarea:focus-visible {
     transform-origin: left center;
     transform: scaleX(0);
     opacity: 0;
-    background-color: var(--apple-primary, #0066cc);
+    background: linear-gradient(90deg, #bba070 0%, #ecdbb7 100%);
     transition:
         transform 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
         opacity 0.22s ease;
@@ -227,14 +227,14 @@ body:has(.hero) .site-header {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 42%),
-        linear-gradient(180deg, rgba(12, 12, 14, 0.94) 0%, rgba(6, 6, 8, 0.98) 100%);
-    backdrop-filter: blur(22px) saturate(180%);
-    -webkit-backdrop-filter: blur(22px) saturate(180%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 44%),
+        linear-gradient(180deg, rgba(27, 77, 126, 0.94) 0%, rgba(18, 52, 88, 0.98) 100%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-bottom: 1px solid rgba(235, 217, 180, 0.18);
     box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        0 10px 30px rgba(12, 32, 56, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
     pointer-events: none;
     z-index: 0;
     transition:
@@ -246,38 +246,38 @@ body:has(.hero) .site-header {
 
 .site-header.is-scrolled::before {
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 40%),
-        linear-gradient(180deg, rgba(10, 10, 12, 0.96) 0%, rgba(4, 4, 6, 0.99) 100%);
-    backdrop-filter: blur(26px) saturate(200%);
-    -webkit-backdrop-filter: blur(26px) saturate(200%);
-    border-bottom-color: rgba(255, 255, 255, 0.14);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 42%),
+        linear-gradient(180deg, rgba(23, 66, 110, 0.96) 0%, rgba(15, 44, 76, 0.99) 100%);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border-bottom-color: rgba(235, 217, 180, 0.22);
     box-shadow:
-        0 14px 38px rgba(0, 0, 0, 0.45),
+        0 14px 36px rgba(10, 28, 50, 0.36),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 body:has(.hero) .site-header::before {
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 42%),
-        linear-gradient(180deg, rgba(10, 10, 12, 0.86) 0%, rgba(5, 5, 7, 0.92) 100%);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
-    backdrop-filter: url(#liquid-glass-lens) blur(12px) saturate(195%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 44%),
+        linear-gradient(180deg, rgba(25, 72, 118, 0.86) 0%, rgba(16, 48, 82, 0.92) 100%);
+    backdrop-filter: blur(20px) saturate(175%);
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
+    backdrop-filter: url(#liquid-glass-lens) blur(12px) saturate(180%);
+    border-bottom: 1px solid rgba(235, 217, 180, 0.18);
     box-shadow:
-        0 10px 32px rgba(0, 0, 0, 0.34),
+        0 10px 30px rgba(10, 28, 50, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
 body:has(.hero) .site-header.is-scrolled::before {
     background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 40%),
-        linear-gradient(180deg, rgba(10, 10, 12, 0.96) 0%, rgba(4, 4, 6, 0.99) 100%);
-    backdrop-filter: blur(26px) saturate(200%);
-    -webkit-backdrop-filter: blur(26px) saturate(200%);
-    border-bottom-color: rgba(255, 255, 255, 0.14);
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 42%),
+        linear-gradient(180deg, rgba(23, 66, 110, 0.96) 0%, rgba(15, 44, 76, 0.99) 100%);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border-bottom-color: rgba(235, 217, 180, 0.22);
     box-shadow:
-        0 14px 38px rgba(0, 0, 0, 0.45),
+        0 14px 36px rgba(10, 28, 50, 0.36),
         inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
@@ -286,9 +286,9 @@ body:has(.hero) .site-header.is-scrolled::before {
     position: absolute;
     inset: 0;
     background: radial-gradient(
-        210px circle at var(--gx, 50%) var(--gy, 50%),
-        rgba(255, 255, 255, 0.22) 0%,
-        rgba(100, 210, 255, 0.14) 38%,
+        220px circle at var(--gx, 50%) var(--gy, 50%),
+        rgba(244, 230, 200, 0.2) 0%,
+        rgba(215, 189, 143, 0.1) 40%,
         transparent 72%
     );
     opacity: var(--g-opacity, 0);
@@ -322,17 +322,17 @@ body:has(.hero) .site-header.is-scrolled::before {
     align-items: center;
     gap: 9px;
     font-family: var(--stayora-font-serif);
-    font-size: 23px;
+    font-size: 24px;
     font-weight: 400;
     letter-spacing: -0.02em;
-    color: #ebd9b4;
+    color: #f3e6cc;
     text-decoration: none;
     white-space: nowrap;
     transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-logo:hover {
-    color: #f4e7cb;
+    color: #fdf6e8;
 }
 
 .brand-mark-svg {
@@ -349,10 +349,15 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-logo .brand-mark-svg {
-    width: 30px;
-    height: 27px;
+    width: 31px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
     color: #e2cda1;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 1px 3px rgba(10, 26, 46, 0.48));
 }
 
 .nav-logo span {
@@ -367,9 +372,9 @@ body:has(.hero) .site-header.is-scrolled::before {
     width: 36px;
     height: 36px;
     padding: 0 7px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(235, 217, 180, 0.26);
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.08);
     cursor: pointer;
 }
 
@@ -377,7 +382,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     display: block;
     width: 100%;
     height: 1.5px;
-    background-color: #f5f5f7;
+    background-color: #f5efe3;
     border-radius: 2px;
 }
 
@@ -391,15 +396,14 @@ body:has(.hero) .site-header.is-scrolled::before {
     background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0.065) 100%
+        rgba(255, 255, 255, 0.07) 100%
     );
-    backdrop-filter: saturate(220%) blur(22px);
-    -webkit-backdrop-filter: saturate(220%) blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border: 1px solid rgba(235, 217, 180, 0.26);
     box-shadow:
-        0 6px 20px -6px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.34),
-        inset 0 -1px 1px rgba(100, 210, 255, 0.12);
+        0 6px 20px -6px rgba(10, 28, 50, 0.34),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.24);
     border-radius: 9999px;
     padding: 4px 4px 4px 16px;
     transform-origin: center center;
@@ -421,8 +425,8 @@ body:has(.hero) .site-header.is-scrolled::before {
     border-radius: inherit;
     background: radial-gradient(
         150px circle at var(--sx, 50%) var(--sy, 50%),
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(100, 210, 255, 0.14) 38%,
+        rgba(244, 230, 200, 0.22) 0%,
+        rgba(215, 189, 143, 0.1) 42%,
         rgba(255, 255, 255, 0) 74%
     );
     opacity: var(--s-opacity, 0);
@@ -435,13 +439,12 @@ body:has(.hero) .site-header.is-scrolled::before {
     background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.19) 0%,
-        rgba(255, 255, 255, 0.095) 100%
+        rgba(255, 255, 255, 0.1) 100%
     );
-    border-color: rgba(255, 255, 255, 0.36);
+    border-color: rgba(235, 217, 180, 0.4);
     box-shadow:
-        0 10px 26px -6px rgba(0, 0, 0, 0.34),
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.44),
-        inset 0 -1px 1.5px rgba(100, 210, 255, 0.18);
+        0 10px 26px -6px rgba(10, 28, 50, 0.4),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.32);
 }
 
 .nav-search:focus-within,
@@ -449,14 +452,12 @@ body:has(.hero) .site-header.is-scrolled::before {
     background: linear-gradient(
         180deg,
         rgba(255, 255, 255, 0.22) 0%,
-        rgba(255, 255, 255, 0.11) 100%
+        rgba(255, 255, 255, 0.12) 100%
     );
-    border-color: rgba(110, 192, 255, 0.72);
+    border-color: rgba(235, 217, 180, 0.68);
     box-shadow:
-        0 0 0 3.5px rgba(41, 151, 255, 0.24),
-        0 14px 34px -8px rgba(0, 0, 0, 0.38),
-        inset 0 1px 1px rgba(255, 255, 255, 0.52),
-        inset 0 -1px 1.5px rgba(41, 151, 255, 0.24);
+        0 0 0 3px rgba(215, 189, 143, 0.22),
+        0 14px 32px -8px rgba(10, 28, 50, 0.42);
 }
 
 .nav-search-input {
@@ -473,17 +474,17 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-weight: 400;
     line-height: 20px;
     letter-spacing: 0;
-    color: #ffffff;
+    color: #fdfbf7;
     padding-right: 8px;
 }
 
 .nav-search-input::placeholder {
-    color: rgba(245, 245, 247, 0.62);
+    color: rgba(245, 239, 227, 0.68);
     transition: color 0.24s var(--ease-apple-out), transform 0.28s var(--ease-apple-out);
 }
 
 .nav-search:focus-within .nav-search-input::placeholder {
-    color: rgba(245, 245, 247, 0.42);
+    color: rgba(245, 239, 227, 0.46);
 }
 
 .nav-search-input::-webkit-calendar-picker-indicator {
@@ -511,21 +512,13 @@ body:has(.hero) .site-header.is-scrolled::before {
     z-index: 1;
     width: 32px;
     height: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.42);
+    border: 1px solid rgba(244, 230, 200, 0.55);
     border-radius: 9999px;
-    background: linear-gradient(
-        180deg,
-        rgba(86, 186, 255, 0.88) 0%,
-        rgba(0, 113, 227, 0.8) 56%,
-        rgba(0, 96, 204, 0.92) 100%
-    );
-    backdrop-filter: saturate(240%) blur(14px);
-    -webkit-backdrop-filter: saturate(240%) blur(14px);
-    color: #ffffff;
+    background: linear-gradient(180deg, #ecdbb7 0%, #d7bd8f 56%, #bfa370 100%);
+    color: #143252;
     box-shadow:
-        0 6px 16px -2px rgba(0, 113, 227, 0.48),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.64),
-        inset 0 -1.5px 2px rgba(0, 56, 128, 0.36);
+        0 4px 12px -2px rgba(10, 28, 50, 0.42),
+        inset 0 1px 1px rgba(255, 250, 238, 0.72);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -534,10 +527,10 @@ body:has(.hero) .site-header.is-scrolled::before {
     overflow: hidden;
     will-change: transform, box-shadow;
     transition:
-        background 0.26s var(--ease-apple-out),
-        border-color 0.24s var(--ease-apple-out),
-        transform 0.34s cubic-bezier(0.28, 1.32, 0.48, 1),
-        box-shadow 0.28s var(--ease-apple-out);
+        background 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-search-btn::before {
@@ -547,41 +540,27 @@ body:has(.hero) .site-header.is-scrolled::before {
     border-radius: inherit;
     background: linear-gradient(
         135deg,
-        rgba(255, 255, 255, 0.56) 0%,
-        rgba(255, 255, 255, 0.08) 42%,
-        rgba(255, 255, 255, 0) 64%
+        rgba(255, 252, 244, 0.45) 0%,
+        rgba(255, 252, 244, 0) 60%
     );
-    opacity: 0.72;
+    opacity: 0.7;
     pointer-events: none;
-    transition: opacity 0.26s var(--ease-apple-out), transform 0.42s var(--ease-apple-out);
+    transition: opacity 0.24s var(--ease-apple-out);
 }
 
 .nav-search-btn:hover {
-    background: linear-gradient(
-        180deg,
-        rgba(108, 198, 255, 0.94) 0%,
-        rgba(18, 132, 245, 0.88) 54%,
-        rgba(0, 108, 224, 0.96) 100%
-    );
-    border-color: rgba(255, 255, 255, 0.62);
-    box-shadow:
-        0 8px 22px -2px rgba(41, 151, 255, 0.6),
-        0 0 0 3px rgba(41, 151, 255, 0.18),
-        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.78),
-        inset 0 -1.5px 2px rgba(0, 64, 150, 0.32);
-    transform: scale(1.07);
+    background: linear-gradient(180deg, #f5e9ce 0%, #e4cfa5 54%, #ccb07c 100%);
+    border-color: rgba(255, 248, 232, 0.8);
+    box-shadow: 0 6px 16px -2px rgba(215, 189, 143, 0.38);
+    transform: scale(1.05);
 }
 
 .nav-search-btn:hover::before {
     opacity: 1;
-    transform: rotate(22deg) scale(1.08);
 }
 
 .nav-search-btn:active {
-    transform: scale(0.9);
-    box-shadow:
-        0 2px 8px rgba(0, 113, 227, 0.36),
-        inset 0 1px 1px rgba(255, 255, 255, 0.42);
+    transform: scale(0.93);
     transition-duration: 0.12s;
 }
 
@@ -590,12 +569,11 @@ body:has(.hero) .site-header.is-scrolled::before {
     z-index: 1;
     width: 14px;
     height: 14px;
-    filter: drop-shadow(0 1px 2px rgba(0, 40, 100, 0.35));
-    transition: transform 0.32s cubic-bezier(0.28, 1.32, 0.48, 1);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-search-btn:hover svg {
-    transform: scale(1.08) rotate(-6deg);
+    transform: scale(1.06);
 }
 
 .nav-search-btn:active svg {
@@ -610,18 +588,16 @@ body:has(.hero) .site-header.is-scrolled::before {
     min-width: 296px;
     background: linear-gradient(
         180deg,
-        rgba(38, 38, 44, 0.84) 0%,
-        rgba(18, 18, 22, 0.9) 100%
+        rgba(24, 64, 106, 0.95) 0%,
+        rgba(15, 42, 72, 0.97) 100%
     );
-    backdrop-filter: saturate(230%) blur(34px);
-    -webkit-backdrop-filter: saturate(230%) blur(34px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-radius: 22px;
+    backdrop-filter: saturate(185%) blur(32px);
+    -webkit-backdrop-filter: saturate(185%) blur(32px);
+    border: 1px solid rgba(235, 217, 180, 0.22);
+    border-radius: 20px;
     box-shadow:
-        0 30px 70px -12px rgba(0, 0, 0, 0.6),
-        0 0 0 1px rgba(0, 0, 0, 0.34),
-        inset 0 1px 0 rgba(255, 255, 255, 0.26),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
+        0 28px 64px -12px rgba(8, 22, 40, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     overflow: hidden;
     opacity: 0;
     visibility: hidden;
@@ -643,8 +619,8 @@ body:has(.hero) .site-header.is-scrolled::before {
     z-index: 0;
     background: radial-gradient(
         220px circle at var(--smx, 50%) var(--smy, 0%),
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(41, 151, 255, 0.09) 40%,
+        rgba(244, 230, 200, 0.16) 0%,
+        rgba(215, 189, 143, 0.08) 42%,
         rgba(255, 255, 255, 0) 74%
     );
     opacity: var(--sm-opacity, 0);
@@ -672,16 +648,16 @@ body:has(.hero) .site-header.is-scrolled::before {
     align-items: center;
     justify-content: space-between;
     padding: 13px 16px 9px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(235, 217, 180, 0.14);
 }
 
 .nav-popover-kicker {
     font-family: var(--stayora-font-mono);
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
     text-transform: none;
     letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(235, 217, 180, 0.72);
 }
 
 .nav-popover-count {
@@ -689,7 +665,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-size: 11px;
     font-weight: 400;
     font-variant-numeric: tabular-nums;
-    color: rgba(255, 255, 255, 0.52);
+    color: rgba(235, 217, 180, 0.62);
 }
 
 .nav-popover-list {
@@ -703,7 +679,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     flex-direction: column;
     gap: 2px;
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    scrollbar-color: rgba(235, 217, 180, 0.24) transparent;
 }
 
 .nav-popover-list::-webkit-scrollbar {
@@ -716,12 +692,12 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-popover-list::-webkit-scrollbar-thumb {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: rgba(235, 217, 180, 0.22);
     border-radius: 9999px;
 }
 
 .nav-popover-list::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(255, 255, 255, 0.32);
+    background-color: rgba(235, 217, 180, 0.36);
 }
 
 .nav-popover-liquid-pill {
@@ -730,19 +706,10 @@ body:has(.hero) .site-header.is-scrolled::before {
     left: 0;
     z-index: 0;
     pointer-events: none;
-    border-radius: 14px;
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-    );
-    backdrop-filter: saturate(210%) blur(14px);
-    -webkit-backdrop-filter: saturate(210%) blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow:
-        0 8px 22px -6px rgba(0, 0, 0, 0.44),
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 1px rgba(41, 151, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(235, 217, 180, 0.24);
+    box-shadow: 0 6px 18px -6px rgba(8, 22, 40, 0.42);
     opacity: 0;
     transform-origin: center center;
     will-change: transform, width, height, opacity;
@@ -754,7 +721,7 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-popover-liquid-pill.is-stretching {
-    border-radius: 16px;
+    border-radius: 14px;
 }
 
 .nav-popover-item {
@@ -767,7 +734,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     padding: 8px 10px;
     background: transparent;
     border: none;
-    border-radius: 14px;
+    border-radius: 12px;
     text-align: left;
     cursor: pointer;
     transition:
@@ -815,10 +782,10 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-popover-pin {
     width: 32px;
     height: 32px;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.72);
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(235, 217, 180, 0.18);
+    color: #ebd9b4;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -838,11 +805,11 @@ body:has(.hero) .site-header.is-scrolled::before {
 
 .nav-popover-item:hover .nav-popover-pin,
 .nav-popover-item.is-active .nav-popover-pin {
-    background-color: var(--apple-primary-on-dark, #2997ff);
-    border-color: rgba(255, 255, 255, 0.38);
-    color: #ffffff;
-    transform: scale(1.06);
-    box-shadow: 0 4px 14px rgba(41, 151, 255, 0.42);
+    background: linear-gradient(135deg, #ecdbb7 0%, #c7ab7a 100%);
+    border-color: rgba(244, 230, 200, 0.6);
+    color: #143252;
+    transform: scale(1.04);
+    box-shadow: 0 3px 12px rgba(215, 189, 143, 0.32);
 }
 
 .nav-popover-text {
@@ -858,7 +825,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
-    color: #ffffff;
+    color: #fdfbf7;
     transition: color 0.2s var(--ease-apple-out);
 }
 
@@ -872,18 +839,18 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-size: 12px;
     font-weight: 400;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(244, 238, 226, 0.65);
     transition: color 0.2s var(--ease-apple-out);
 }
 
 .nav-popover-item:hover .nav-popover-region,
 .nav-popover-item.is-active .nav-popover-region {
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(244, 238, 226, 0.85);
 }
 
 .nav-popover-arrow {
     font-size: 13px;
-    color: var(--apple-primary-on-dark, #2997ff);
+    color: #ebd9b4;
     opacity: 0;
     transform: translate3d(-6px, 0, 0);
     transition:
@@ -902,12 +869,12 @@ body:has(.hero) .site-header.is-scrolled::before {
     text-align: center;
     font-family: var(--apple-font-text);
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.64);
+    color: rgba(244, 238, 226, 0.72);
 }
 
 .nav-popover-empty span {
     font-weight: 600;
-    color: #ffffff;
+    color: #fdfbf7;
 }
 
 .nav-popover-footer {
@@ -915,15 +882,15 @@ body:has(.hero) .site-header.is-scrolled::before {
     align-items: center;
     justify-content: space-between;
     padding: 10px 15px;
-    background-color: rgba(255, 255, 255, 0.04);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(10, 28, 50, 0.36);
+    border-top: 1px solid rgba(235, 217, 180, 0.14);
 }
 
 .nav-popover-foot-link {
     font-family: var(--apple-font-text);
     font-size: 12px;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.68);
+    font-weight: 500;
+    color: rgba(244, 238, 226, 0.78);
     text-decoration: none;
     transition: color 0.2s var(--ease-apple-out), transform 0.22s var(--ease-apple-out);
 }
@@ -933,12 +900,12 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-popover-foot-primary {
-    color: var(--apple-primary-on-dark, #2997ff);
+    color: #ebd9b4;
     font-weight: 600;
 }
 
 .nav-popover-foot-primary:hover {
-    color: #5eb4ff;
+    color: #fdf6e8;
     transform: translateX(2px);
 }
 
@@ -951,7 +918,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     align-items: stretch;
     gap: 8px;
     padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid rgba(235, 217, 180, 0.16);
 }
 
 .nav-menu.is-open {
@@ -964,14 +931,13 @@ body:has(.hero) .site-header.is-scrolled::before {
     left: 0;
     height: 100%;
     border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: saturate(200%) blur(14px);
-    -webkit-backdrop-filter: saturate(200%) blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border: 1px solid rgba(235, 217, 180, 0.34);
     box-shadow:
-        0 8px 22px -4px rgba(0, 0, 0, 0.34),
-        inset 0 1px 1px rgba(255, 255, 255, 0.55),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+        0 8px 20px -4px rgba(10, 28, 50, 0.34),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
     opacity: 0;
     pointer-events: none;
     z-index: 0;
@@ -984,8 +950,8 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-liquid-pill.is-dragging {
-    background: rgba(255, 255, 255, 0.24);
-    border-color: rgba(255, 255, 255, 0.52);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(235, 217, 180, 0.5);
 }
 
 .nav-menu > *:not(.nav-liquid-pill) {
@@ -996,10 +962,10 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-link {
     font-family: var(--apple-font-text);
     font-size: 13.5px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 16px;
     letter-spacing: 0;
-    color: #e5e5ea;
+    color: rgba(247, 244, 238, 0.88);
     text-decoration: none;
     text-align: center;
     padding: 8px 13px;
@@ -1018,20 +984,20 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-weight: 500;
     line-height: 16px;
     letter-spacing: 0;
-    color: #f5f5f7;
+    color: #f7f4ee;
     text-decoration: none;
     text-align: center;
     padding: 7px 14px;
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(235, 217, 180, 0.28);
     background-color: rgba(255, 255, 255, 0.08);
     white-space: nowrap;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .nav-host-btn:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.16);
+    border-color: rgba(235, 217, 180, 0.48);
     color: #ffffff;
 }
 
@@ -1041,59 +1007,77 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-weight: 500;
     line-height: 16px;
     letter-spacing: 0;
-    color: #64d2ff;
+    color: #ebd9b4;
     text-decoration: none;
     text-align: center;
     padding: 7px 14px;
     border-radius: 9999px;
-    border: 1px solid rgba(100, 210, 255, 0.35);
-    background-color: rgba(0, 113, 227, 0.2);
+    border: 1px solid rgba(235, 217, 180, 0.34);
+    background-color: rgba(215, 189, 143, 0.12);
     white-space: nowrap;
-    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-dashboard-btn:hover {
-    background-color: var(--apple-primary);
-    border-color: var(--apple-primary);
-    color: var(--apple-neutral);
+    background-color: rgba(215, 189, 143, 0.24);
+    border-color: rgba(235, 217, 180, 0.56);
+    color: #fdf6e8;
 }
 
 .nav-btn {
-    font-family: var(--apple-font-text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
     font-weight: 500;
-    line-height: 16px;
+    line-height: 1;
     letter-spacing: 0;
     text-decoration: none;
     text-align: center;
-    padding: 8px 16px;
+    padding: 0 16px;
     border-radius: 9999px;
     white-space: nowrap;
-    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-btn:active {
+    transform: scale(0.97);
+}
+
+.nav-btn-login {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #f7f4ee;
+    border: 1px solid rgba(235, 217, 180, 0.28);
 }
 
 .nav-btn-primary {
-    background: linear-gradient(180deg, #1b88ff 0%, #0071e3 100%);
-    color: var(--apple-neutral);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 4px 14px rgba(0, 113, 227, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.nav-btn-primary:hover {
-    background: linear-gradient(180deg, #2c92ff 0%, #0077ed 100%);
-    box-shadow: 0 6px 18px rgba(0, 113, 227, 0.38);
+    background-color: #f4efe5;
+    color: #143659;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 600;
 }
 
 .nav-btn-outline {
     background-color: rgba(255, 255, 255, 0.08);
-    color: #f5f5f7;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f7f4ee;
+    border: 1px solid rgba(235, 217, 180, 0.28);
 }
 
-.nav-btn-outline:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: rgba(255, 255, 255, 0.35);
-    color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+    .nav-btn-login:hover,
+    .nav-btn-outline:hover {
+        background-color: rgba(255, 255, 255, 0.16);
+        border-color: rgba(235, 217, 180, 0.5);
+        color: #ffffff;
+    }
+
+    .nav-btn-primary:hover {
+        background-color: #fdfbf7;
+        border-color: #fdfbf7;
+        color: #0f2944;
+    }
 }
 
 @media (min-width: 901px) {
@@ -1438,9 +1422,9 @@ body:has(.hero) .site-header.is-scrolled::before {
     width: 100%;
     padding: 5px 12px 5px 6px;
     border-radius: 9999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background-color: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
+    border: 1px solid rgba(235, 217, 180, 0.28);
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #fdfbf7;
     font-family: var(--apple-font-text);
     font-size: 13.5px;
     font-weight: 500;
@@ -1453,8 +1437,8 @@ body:has(.hero) .site-header.is-scrolled::before {
 
 .nav-profile-trigger:hover,
 .nav-profile.is-open .nav-profile-trigger {
-    background-color: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.34);
+    background-color: rgba(255, 255, 255, 0.17);
+    border-color: rgba(235, 217, 180, 0.48);
 }
 
 .nav-profile-trigger:active {
@@ -1478,8 +1462,8 @@ body:has(.hero) .site-header.is-scrolled::before {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--apple-primary, #0066cc);
-    color: #ffffff;
+    background: linear-gradient(135deg, #ecdbb7 0%, #c7ab7a 100%);
+    color: #143252;
     font-family: var(--apple-font-display);
     font-size: 12px;
     font-weight: 600;
@@ -1495,7 +1479,7 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-profile-chevron {
     width: 13px;
     height: 13px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(235, 217, 180, 0.78);
     transition: transform 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
@@ -1511,18 +1495,16 @@ body:has(.hero) .site-header.is-scrolled::before {
     border-radius: 20px;
     background: linear-gradient(
         180deg,
-        rgba(38, 38, 42, 0.82) 0%,
-        rgba(20, 20, 24, 0.88) 100%
+        rgba(24, 64, 106, 0.95) 0%,
+        rgba(15, 42, 72, 0.97) 100%
     );
-    backdrop-filter: saturate(220%) blur(32px);
-    -webkit-backdrop-filter: saturate(220%) blur(32px);
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: saturate(185%) blur(32px);
+    -webkit-backdrop-filter: saturate(185%) blur(32px);
+    border: 1px solid rgba(235, 217, 180, 0.22);
     box-shadow:
-        0 26px 60px -12px rgba(0, 0, 0, 0.58),
-        0 0 0 1px rgba(0, 0, 0, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.06);
-    color: #ffffff;
+        0 26px 60px -12px rgba(8, 22, 40, 0.56),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    color: #fdfbf7;
     text-align: left;
     overflow: hidden;
     user-select: none;
@@ -1537,8 +1519,8 @@ body:has(.hero) .site-header.is-scrolled::before {
     z-index: 0;
     background: radial-gradient(
         190px circle at var(--pmx, 50%) var(--pmy, 0%),
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(41, 151, 255, 0.09) 38%,
+        rgba(244, 230, 200, 0.16) 0%,
+        rgba(215, 189, 143, 0.08) 42%,
         rgba(255, 255, 255, 0) 74%
     );
     opacity: var(--pm-opacity, 0);
@@ -1556,19 +1538,10 @@ body:has(.hero) .site-header.is-scrolled::before {
     left: 0;
     z-index: 1;
     pointer-events: none;
-    border-radius: 13px;
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.18) 0%,
-        rgba(255, 255, 255, 0.08) 100%
-    );
-    backdrop-filter: saturate(210%) blur(16px);
-    -webkit-backdrop-filter: saturate(210%) blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    box-shadow:
-        0 8px 22px -6px rgba(0, 0, 0, 0.44),
-        inset 0 1px 1px rgba(255, 255, 255, 0.42),
-        inset 0 -1px 1px rgba(41, 151, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(235, 217, 180, 0.24);
+    box-shadow: 0 6px 18px -6px rgba(8, 22, 40, 0.42);
     opacity: 0;
     transform-origin: center center;
     will-change: transform, width, height, opacity;
@@ -1583,40 +1556,23 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-profile-liquid-pill.is-stretching {
-    border-radius: 15px;
+    border-radius: 14px;
 }
 
 .nav-profile-liquid-pill.is-dragging {
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(255, 255, 255, 0.12) 100%
-    );
-    border-color: rgba(255, 255, 255, 0.34);
-    box-shadow:
-        0 12px 28px -6px rgba(0, 0, 0, 0.52),
-        inset 0 1px 1px rgba(255, 255, 255, 0.52),
-        inset 0 -1px 2px rgba(41, 151, 255, 0.22);
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(235, 217, 180, 0.38);
+    box-shadow: 0 10px 24px -6px rgba(8, 22, 40, 0.5);
 }
 
 .nav-profile-liquid-pill.is-danger {
-    background: linear-gradient(
-        180deg,
-        rgba(255, 69, 58, 0.24) 0%,
-        rgba(255, 69, 58, 0.12) 100%
-    );
-    border-color: rgba(255, 69, 58, 0.36);
-    box-shadow:
-        0 8px 22px -6px rgba(255, 69, 58, 0.3),
-        inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    background: rgba(255, 86, 74, 0.2);
+    border-color: rgba(255, 110, 98, 0.36);
+    box-shadow: none;
 }
 
 .nav-profile-liquid-pill.is-danger.is-dragging {
-    background: linear-gradient(
-        180deg,
-        rgba(255, 69, 58, 0.32) 0%,
-        rgba(255, 69, 58, 0.16) 100%
-    );
+    background: rgba(255, 86, 74, 0.28);
 }
 
 .nav-profile.is-open .nav-profile-menu {
@@ -1625,7 +1581,7 @@ body:has(.hero) .site-header.is-scrolled::before {
 
 .nav-profile-head {
     padding: 10px 12px 12px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(235, 217, 180, 0.14);
     margin-bottom: 6px;
 }
 
@@ -1640,10 +1596,10 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-profile-fullname {
     font-family: var(--apple-font-text);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1.3;
     letter-spacing: 0;
-    color: #ffffff;
+    color: #fdfbf7;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1652,14 +1608,14 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-profile-role {
     font-family: var(--stayora-font-mono);
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: 0.02em;
-    color: var(--apple-primary-on-dark, #2997ff);
-    background-color: rgba(41, 151, 255, 0.14);
-    border: 1px solid rgba(41, 151, 255, 0.28);
+    color: #ebd9b4;
+    background-color: rgba(215, 189, 143, 0.15);
+    border: 1px solid rgba(215, 189, 143, 0.3);
     padding: 4px 8px;
-    border-radius: 9999px;
+    border-radius: 6px;
     flex-shrink: 0;
 }
 
@@ -1670,7 +1626,7 @@ body:has(.hero) .site-header.is-scrolled::before {
     font-weight: 400;
     line-height: 1.35;
     letter-spacing: 0;
-    color: rgba(255, 255, 255, 0.56);
+    color: rgba(244, 238, 226, 0.65);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1687,10 +1643,10 @@ body:has(.hero) .site-header.is-scrolled::before {
     padding: 6px 12px 4px;
     font-family: var(--stayora-font-mono);
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: 0.02em;
-    color: rgba(255, 255, 255, 0.48);
+    color: rgba(235, 217, 180, 0.6);
 }
 
 .nav-profile-item {
@@ -1700,12 +1656,12 @@ body:has(.hero) .site-header.is-scrolled::before {
     width: 100%;
     padding: 9px 12px;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     background: transparent;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(253, 251, 247, 0.9);
     font-family: var(--apple-font-text);
     font-size: 14px;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0;
     text-decoration: none;
@@ -1717,7 +1673,7 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-profile-item svg {
     width: 16px;
     height: 16px;
-    color: rgba(255, 255, 255, 0.62);
+    color: rgba(235, 217, 180, 0.72);
     flex-shrink: 0;
     transition: color 0.16s ease;
 }
@@ -1730,7 +1686,7 @@ body:has(.hero) .site-header.is-scrolled::before {
 
 .nav-profile-item:hover svg,
 .nav-profile-item.is-liquid-active svg {
-    color: var(--apple-primary-on-dark, #2997ff);
+    color: #ecdbb7;
 }
 
 .nav-profile-item:active {
@@ -1739,7 +1695,7 @@ body:has(.hero) .site-header.is-scrolled::before {
 
 .nav-profile-divider {
     height: 1px;
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(235, 217, 180, 0.14);
     margin: 6px 8px;
 }
 
@@ -1748,22 +1704,22 @@ body:has(.hero) .site-header.is-scrolled::before {
 }
 
 .nav-profile-logout {
-    color: #ff453a;
+    color: #ff9c94;
 }
 
 .nav-profile-logout svg {
-    color: #ff453a;
+    color: #ff9c94;
 }
 
 .nav-profile-logout:hover,
 .nav-profile-logout.is-liquid-active {
     background-color: transparent;
-    color: #ff6961;
+    color: #ffc2bd;
 }
 
 .nav-profile-logout:hover svg,
 .nav-profile-logout.is-liquid-active svg {
-    color: #ff6961;
+    color: #ffc2bd;
 }
 
 @media (min-width: 901px) {

@@ -1,60 +1,26 @@
+/* ==========================================================================
+   STAYORA AUTHENTICATION — WARM LIMESTONE EDITORIAL FOLIO
+   Mobile-First · Newsreader + Instrument Sans + IBM Plex Mono
+   ========================================================================== */
+
+body:has(.otp-screen) .site-header,
+body:has(.otp-screen) .footer {
+    display: none;
+}
+
+body:has(.otp-screen),
+body:has(.auth-page) {
+    background-color: #f7f4ee;
+}
+
+/* Legacy fallback container */
 .auth-page {
     min-height: calc(100vh - 130px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px 14px;
-    background-color: #f5f5f7;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 440px;
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.08);
-    border-radius: 22px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
-    overflow: hidden;
-}
-
-.auth-header {
-    padding: 16px 20px;
-    background-color: #ffffff;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-    text-align: center;
-}
-
-.auth-header h1 {
-    margin: 0;
-    font-family: var(--apple-font-text);
-    font-size: 13.5px;
-    font-weight: 600;
-    line-height: 20px;
-    letter-spacing: 0.01em;
-    color: #1d1d1f;
-}
-
-.auth-body {
-    padding: 24px 20px;
-}
-
-.auth-title {
-    margin: 0 0 14px;
-    font-family: var(--apple-font-display);
-    font-size: 24px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.025em;
-    color: #1d1d1f;
-}
-
-.auth-subtitle {
-    margin: -6px 0 20px;
-    font-family: var(--apple-font-text);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.48;
-    color: #6e6e73;
+    padding: 24px 16px;
+    background-color: #f7f4ee;
 }
 
 .auth-form {
@@ -63,280 +29,43 @@
     gap: 16px;
 }
 
-.auth-field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.auth-field label {
-    font-family: var(--apple-font-text);
+.auth-error {
+    color: #b91c1c;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 12.5px;
     font-weight: 500;
-    line-height: 18px;
-    letter-spacing: 0.01em;
-    color: #1d1d1f;
+    line-height: 1.45;
+    min-height: 0;
 }
 
-.auth-field input {
-    width: 100%;
-    padding: 12px 14px;
-    font-family: var(--apple-font-text);
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 22px;
-    color: #1d1d1f;
-    background-color: #ffffff;
-    border: 1px solid var(--apple-border);
-    border-radius: 12px;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.auth-field input::placeholder {
-    color: #86868b;
-}
-
-.auth-field input:hover {
-    border-color: #a1a1a6;
-}
-
-.auth-field input:focus {
-    border-color: var(--apple-primary);
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
-}
-
-.auth-error {
-    color: var(--apple-error);
-    font-family: var(--apple-font-text);
-    font-size: 12px;
-    font-weight: 400;
-    line-height: 16px;
-    min-height: 16px;
-}
-
-.auth-forgot {
-    text-align: right;
-    margin-top: -4px;
-}
-
-.auth-forgot a {
-    font-family: var(--apple-font-text);
-    font-size: 13.5px;
-    font-weight: 400;
-    line-height: 20px;
-    color: var(--apple-secondary);
-    text-decoration: none;
-}
-
-.auth-forgot a:hover {
-    text-decoration: underline;
-}
-
-.auth-submit {
-    width: 100%;
-    min-height: 46px;
-    margin-top: 4px;
-    padding: 11px 22px;
-    font-family: var(--apple-font-text);
-    font-size: 16px;
-    font-weight: 500;
-    line-height: 22px;
-    letter-spacing: -0.01em;
-    color: #ffffff;
-    background-color: var(--apple-primary);
-    border: none;
-    border-radius: 9999px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-}
-
-.auth-submit:hover {
-    background-color: var(--apple-secondary);
-    box-shadow: 0 6px 16px rgba(0, 113, 227, 0.26);
-}
-
-.auth-submit:active {
-    transform: scale(0.98);
-}
-
-.auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 20px 0;
-    color: #86868b;
-    font-family: var(--apple-font-text);
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
-}
-
-.auth-divider::before,
-.auth-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background-color: rgba(0, 0, 0, 0.08);
-}
-
-.auth-google-btn {
-    width: 100%;
-    min-height: 46px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 11px 22px;
-    background-color: #ffffff;
-    border: 1px solid var(--apple-border);
-    border-radius: 9999px;
-    color: #1d1d1f;
-    font-family: var(--apple-font-text);
-    font-size: 15.5px;
-    font-weight: 500;
-    line-height: 22px;
-    text-decoration: none;
-    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
-}
-
-.auth-google-btn:hover {
-    background-color: #f5f5f7;
-    border-color: #86868b;
-}
-
-.auth-google-btn:active {
-    transform: scale(0.98);
-}
-
-.auth-google-btn img,
-.auth-google-btn svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-.auth-footer {
-    margin: 20px 0 0;
-    text-align: center;
-    font-family: var(--apple-font-text);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #6e6e73;
-}
-
-.auth-footer a {
-    color: var(--apple-secondary);
-    font-weight: 500;
-    text-decoration: none;
-}
-
-.auth-footer a:hover {
-    text-decoration: underline;
-}
-
-.auth-field input.auth-otp-input {
-    text-align: center;
-    font-size: 22px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.35em;
-}
-
-.auth-resend-form {
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
-    text-align: center;
-}
-
-.auth-countdown {
-    margin: 0;
-    font-family: var(--apple-font-text);
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
-    color: #6e6e73;
-}
-
-.auth-countdown span {
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: #1d1d1f;
-}
-
-.auth-btn-secondary {
-    width: 100%;
-    min-height: 46px;
-    padding: 11px 22px;
-    font-family: var(--apple-font-text);
-    font-size: 15.5px;
-    font-weight: 500;
-    line-height: 22px;
-    color: var(--apple-secondary);
-    background-color: transparent;
-    border: 1px solid var(--apple-border);
-    border-radius: 9999px;
-    cursor: pointer;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
-}
-
-.auth-btn-secondary:hover {
-    background-color: #f5f5f7;
-    border-color: var(--apple-secondary);
-}
-
-.auth-btn-secondary[hidden],
-.auth-countdown[hidden] {
+.auth-error:empty {
     display: none;
 }
 
-@media (min-width: 520px) {
-    .auth-page {
-        padding: 56px 24px;
-    }
-
-    .auth-header {
-        padding: 18px 28px;
-    }
-
-    .auth-body {
-        padding: 34px 32px;
-    }
-
-    .auth-title {
-        font-size: 26px;
-    }
-}
-
-body:has(.otp-screen) .site-header,
-body:has(.otp-screen) .footer {
-    display: none;
-}
-
-body:has(.otp-screen) {
-    background-color: #f5f5f7;
-}
+/* ==========================================================================
+   SHARED AUTH SCREEN (OTP, FORGOT, RESET) + SPLIT AUTH (LOGIN, SIGNUP)
+   ========================================================================== */
 
 .otp-screen {
     min-height: 100vh;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(0, 113, 227, 0.065) 0%, rgba(245, 245, 247, 0) 52%),
-        #f5f5f7;
+    background-color: #f7f4ee;
+    color: #1f1b16;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 .otp-topbar {
     width: 100%;
     max-width: 1120px;
     margin: 0 auto;
-    padding: 20px 20px 12px;
+    padding: 20px 16px 8px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
 }
 
 .otp-brand {
@@ -364,24 +93,15 @@ body:has(.otp-screen) {
     color: #d7bd8f;
 }
 
-.otp-brand span {
-    color: #0071e3;
-}
-
 .otp-back-link {
-    font-family: var(--apple-font-text);
-    font-size: 14px;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
     font-weight: 500;
-    color: #6e6e73;
+    color: #5e554a;
     text-decoration: none;
-    padding: 7px 14px;
-    border-radius: 9999px;
-    transition: color 0.18s ease, background-color 0.18s ease;
-}
-
-.otp-back-link:hover {
-    color: #1d1d1f;
-    background-color: rgba(0, 0, 0, 0.045);
+    padding: 7px 12px;
+    border-radius: 8px;
+    transition: color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .otp-main {
@@ -390,79 +110,75 @@ body:has(.otp-screen) {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px 16px 40px;
+    padding: 20px 16px 40px;
 }
 
 .otp-card {
     width: 100%;
     max-width: 440px;
-    padding: 36px 24px 30px;
-    background-color: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(0, 0, 0, 0.065);
-    border-radius: 28px;
-    box-shadow:
-        0 20px 54px rgba(0, 0, 0, 0.055),
-        0 2px 8px rgba(0, 0, 0, 0.025);
+    padding: 28px 22px 26px;
+    background-color: #fdfbf7;
+    border: 1px solid rgba(31, 27, 22, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04), 0 12px 32px rgba(31, 27, 22, 0.04);
     text-align: center;
-    animation: otpCardReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: authReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-@keyframes otpCardReveal {
+@keyframes authReveal {
     from {
         opacity: 0;
-        transform: translateY(12px) scale(0.99);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
     }
 }
 
 .otp-icon-badge {
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 20px;
-    border-radius: 16px;
-    background: linear-gradient(180deg, rgba(0, 113, 227, 0.11) 0%, rgba(0, 113, 227, 0.06) 100%);
-    border: 1px solid rgba(0, 113, 227, 0.12);
-    color: #0071e3;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 18px;
+    border-radius: 12px;
+    background-color: #efe9df;
+    border: 1px solid rgba(31, 27, 22, 0.1);
+    color: #1b4d7e;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .otp-icon-badge svg {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
 }
 
 .otp-title {
-    margin: 0 0 10px;
-    font-family: var(--apple-font-display);
-    font-size: 26px;
-    font-weight: 600;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    color: #1d1d1f;
+    margin: 0 0 8px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: clamp(26px, 4vw, 32px);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: #1f1b16;
 }
 
 .otp-subtitle {
-    margin: 0 auto 18px;
-    max-width: 320px;
-    font-family: var(--apple-font-text);
+    margin: 0 auto 20px;
+    max-width: 340px;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14.5px;
     font-weight: 400;
-    line-height: 1.5;
-    color: #6e6e73;
+    line-height: 1.56;
+    color: #5e554a;
 }
 
 .otp-email {
     display: block;
-    margin-top: 2px;
+    margin-top: 3px;
     font-weight: 600;
-    color: #1d1d1f;
+    color: #1f1b16;
     word-break: break-word;
 }
 
@@ -470,26 +186,25 @@ body:has(.otp-screen) {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin: 0 auto 26px;
-    padding: 6px 13px;
-    background-color: #f5f5f7;
-    border: 1px solid rgba(0, 0, 0, 0.06);
-    border-radius: 9999px;
-    font-family: var(--apple-font-text);
-    font-size: 12.5px;
-    line-height: 1;
+    margin: 0 auto 22px;
+    padding: 6px 12px;
+    background-color: #efe9df;
+    border: 1px solid rgba(31, 27, 22, 0.1);
+    border-radius: 8px;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.2;
 }
 
 .otp-ref-label {
-    color: #6e6e73;
-    font-weight: 500;
+    color: #5e554a;
+    font-weight: 400;
 }
 
 .otp-ref-value {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: #1d1d1f;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #1f1b16;
 }
 
 .otp-form {
@@ -500,62 +215,54 @@ body:has(.otp-screen) {
 
 .otp-form-stack {
     width: 100%;
-    margin-top: 8px;
+    margin-top: 4px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 16px;
     text-align: left;
 }
 
 .otp-field {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 6px;
 }
 
 .otp-field label {
-    font-family: var(--apple-font-text);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
     font-weight: 500;
-    color: #1d1d1f;
-    padding-left: 2px;
+    color: #1f1b16;
 }
 
 .otp-field input {
     width: 100%;
-    min-height: 48px;
-    padding: 12px 15px;
-    font-family: var(--apple-font-text);
+    min-height: 46px;
+    padding: 11px 14px;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
-    color: #1d1d1f;
-    background-color: #fbfbfd;
-    border: 1.5px solid #d2d2d7;
-    border-radius: 14px;
+    color: #1f1b16;
+    background-color: #f7f4ee;
+    border: 1px solid rgba(31, 27, 22, 0.18);
+    border-radius: 8px;
     outline: none;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .otp-field input::placeholder {
-    color: #86868b;
-}
-
-.otp-field input:hover {
-    border-color: #a1a1a6;
+    color: #8c8276;
 }
 
 .otp-field input:focus {
-    background-color: #ffffff;
-    border-color: #0071e3;
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
+    background-color: #fdfbf7;
+    border-color: #1b4d7e;
+    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.14);
 }
 
-.otp-field .auth-error {
-    min-height: 0;
-    padding-left: 2px;
-}
-
-.otp-field .auth-error:empty {
-    display: none;
+.otp-field-hint {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #7b7266;
 }
 
 .otp-label-row {
@@ -566,26 +273,22 @@ body:has(.otp-screen) {
 }
 
 .otp-forgot-link {
-    font-family: var(--apple-font-text);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
     font-weight: 500;
-    color: #0071e3;
+    color: #1b4d7e;
     text-decoration: none;
-}
-
-.otp-forgot-link:hover {
-    text-decoration: underline;
 }
 
 .otp-divider {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 20px 0;
-    color: #86868b;
-    font-family: var(--apple-font-text);
-    font-size: 12.5px;
-    font-weight: 500;
+    margin: 18px 0;
+    color: #7b7266;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    font-weight: 400;
 }
 
 .otp-divider::before,
@@ -593,31 +296,45 @@ body:has(.otp-screen) {
     content: "";
     flex: 1;
     height: 1px;
-    background-color: rgba(0, 0, 0, 0.08);
+    background-color: rgba(31, 27, 22, 0.1);
+}
+
+.otp-submit-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 20px;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: #fdfbf7;
+    background-color: #1b4d7e;
+    border: 1px solid #1b4d7e;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.otp-submit-btn:active {
+    transform: scale(0.985);
 }
 
 .otp-google-btn {
     width: 100%;
-    min-height: 50px;
+    min-height: 46px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 12px 24px;
-    background-color: #ffffff;
-    border: 1.5px solid #d2d2d7;
-    border-radius: 9999px;
-    color: #1d1d1f;
-    font-family: var(--apple-font-text);
-    font-size: 15.5px;
+    padding: 11px 20px;
+    background-color: #fdfbf7;
+    border: 1px solid rgba(31, 27, 22, 0.18);
+    border-radius: 8px;
+    color: #1f1b16;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 14.5px;
     font-weight: 500;
     text-decoration: none;
-    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
-}
-
-.otp-google-btn:hover {
-    background-color: #f5f5f7;
-    border-color: #86868b;
+    transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .otp-google-btn:active {
@@ -630,34 +347,20 @@ body:has(.otp-screen) {
     flex-shrink: 0;
 }
 
-.otp-footnote a {
-    color: #6e6e73;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.otp-footnote a:hover {
-    color: #1d1d1f;
-}
-
 .otp-card-footer {
-    margin: 24px 0 0;
-    padding-top: 20px;
-    border-top: 1px solid rgba(0, 0, 0, 0.065);
-    font-family: var(--apple-font-text);
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(31, 27, 22, 0.09);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
-    color: #6e6e73;
+    color: #5e554a;
     text-align: center;
 }
 
 .otp-card-footer a {
-    color: #0071e3;
-    font-weight: 500;
+    color: #1b4d7e;
+    font-weight: 600;
     text-decoration: none;
-}
-
-.otp-card-footer a:hover {
-    text-decoration: underline;
 }
 
 .otp-digits-group {
@@ -670,108 +373,73 @@ body:has(.otp-screen) {
 
 .otp-digit-box {
     width: 100%;
-    aspect-ratio: 1 / 1.15;
-    max-height: 58px;
+    aspect-ratio: 1 / 1.12;
+    max-height: 56px;
     padding: 0;
     text-align: center;
-    font-family: var(--apple-font-display);
-    font-size: 23px;
-    font-weight: 600;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 22px;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
-    color: #1d1d1f;
-    background-color: #fbfbfd;
-    border: 1.5px solid #d2d2d7;
-    border-radius: 14px;
+    color: #1f1b16;
+    background-color: #f7f4ee;
+    border: 1px solid rgba(31, 27, 22, 0.18);
+    border-radius: 10px;
     outline: none;
-    caret-color: #0071e3;
-    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, transform 0.14s ease;
-}
-
-.otp-digit-box:hover {
-    border-color: #a1a1a6;
+    caret-color: #1b4d7e;
+    transition: border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .otp-digit-box:focus {
-    background-color: #ffffff;
-    border-color: #0071e3;
-    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15);
-    transform: translateY(-1px);
+    background-color: #fdfbf7;
+    border-color: #1b4d7e;
+    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.14);
 }
 
 .otp-digit-box.is-filled {
-    background-color: #ffffff;
-    border-color: #86868b;
+    background-color: #fdfbf7;
+    border-color: rgba(31, 27, 22, 0.36);
 }
 
 .otp-inline-error {
     margin: 4px 0 14px;
     min-height: 18px;
-    font-family: var(--apple-font-text);
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
     font-weight: 500;
-    color: #ff3b30;
-}
-
-.otp-submit-btn {
-    width: 100%;
-    min-height: 50px;
-    padding: 12px 24px;
-    font-family: var(--apple-font-text);
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: #ffffff;
-    background-color: #0071e3;
-    border: none;
-    border-radius: 9999px;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.14s ease, box-shadow 0.2s ease;
-}
-
-.otp-submit-btn:hover {
-    background-color: #0077ed;
-    box-shadow: 0 8px 22px rgba(0, 113, 227, 0.28);
-}
-
-.otp-submit-btn:active {
-    transform: scale(0.985);
+    color: #b91c1c;
 }
 
 .otp-resend-form {
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(0, 0, 0, 0.065);
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(31, 27, 22, 0.09);
 }
 
 .otp-countdown {
     margin: 0;
-    font-family: var(--apple-font-text);
     font-size: 13.5px;
-    color: #6e6e73;
+    color: #5e554a;
 }
 
 .otp-countdown span {
-    font-weight: 600;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 500;
     font-variant-numeric: tabular-nums;
-    color: #1d1d1f;
+    color: #1f1b16;
 }
 
 .otp-resend-btn {
     background: none;
     border: none;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    font-family: var(--apple-font-text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
     font-weight: 500;
-    color: #0071e3;
+    color: #1b4d7e;
     cursor: pointer;
-    transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.otp-resend-btn:hover {
-    background-color: rgba(0, 113, 227, 0.08);
-    color: #0066cc;
+    transition: background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .otp-resend-btn[hidden],
@@ -780,25 +448,143 @@ body:has(.otp-screen) {
 }
 
 .otp-footnote {
-    margin: 22px 0 0;
-    font-family: var(--apple-font-text);
-    font-size: 12.5px;
-    color: #86868b;
+    margin: 18px 0 0;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.55;
+    color: #7b7266;
     text-align: center;
+}
+
+.otp-footnote a {
+    color: #4a433a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ==========================================================================
+   EDITORIAL SPLIT AUTH LAYOUT (LOGIN & SIGNUP)
+   ========================================================================== */
+
+.auth-split-screen {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f7f4ee;
+}
+
+.auth-showcase {
+    display: none;
+}
+
+.auth-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.auth-stage-top {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.auth-stage-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 16px 36px;
+}
+
+.auth-editorial-card {
+    text-align: left;
+    max-width: 440px;
+    padding: 28px 22px 26px;
+}
+
+.auth-kicker {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1b4d7e;
+    margin-bottom: 8px;
+}
+
+.auth-editorial-card .otp-title {
+    margin: 0 0 8px;
+    text-align: left;
+}
+
+.auth-editorial-card .otp-subtitle {
+    margin: 0 0 22px;
+    max-width: none;
+    text-align: left;
+}
+
+.auth-editorial-card .otp-card-footer {
+    text-align: center;
+}
+
+/* Hover states strictly guarded for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+    .otp-back-link:hover {
+        color: #1f1b16;
+        background-color: #efe9df;
+    }
+
+    .otp-field input:hover {
+        border-color: rgba(31, 27, 22, 0.32);
+    }
+
+    .otp-forgot-link:hover,
+    .otp-card-footer a:hover {
+        color: #153e66;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .otp-submit-btn:hover {
+        background-color: #153e66;
+        border-color: #153e66;
+    }
+
+    .otp-google-btn:hover {
+        background-color: #efe9df;
+        border-color: rgba(31, 27, 22, 0.28);
+    }
+
+    .otp-digit-box:hover {
+        border-color: rgba(31, 27, 22, 0.32);
+    }
+
+    .otp-resend-btn:hover {
+        background-color: #efe9df;
+        color: #153e66;
+    }
+
+    .otp-footnote a:hover {
+        color: #1f1b16;
+    }
 }
 
 @media (min-width: 520px) {
     .otp-topbar {
-        padding: 26px 36px 12px;
+        padding: 24px 32px 8px;
     }
 
-    .otp-card {
-        max-width: 460px;
-        padding: 44px 40px 34px;
-    }
-
-    .otp-title {
-        font-size: 29px;
+    .otp-card,
+    .auth-editorial-card {
+        padding: 36px 34px 30px;
     }
 
     .otp-digits-group {
@@ -806,8 +592,124 @@ body:has(.otp-screen) {
     }
 
     .otp-digit-box {
+        font-size: 24px;
+        max-height: 60px;
+    }
+}
+
+@media (min-width: 960px) {
+    .auth-split-screen {
+        grid-template-columns: minmax(420px, 46%) 1fr;
+    }
+
+    .auth-showcase {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 36px 40px 40px;
+        background-color: #161513;
+        color: #efe9de;
+        overflow: hidden;
+    }
+
+    .auth-showcase-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transform: scale(1.01);
+    }
+
+    .auth-showcase-scrim {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgba(20, 17, 15, 0.72) 0%, rgba(20, 17, 15, 0.22) 40%, rgba(20, 17, 15, 0.88) 100%);
+    }
+
+    .auth-showcase-top,
+    .auth-showcase-bottom {
+        position: relative;
+        z-index: 2;
+    }
+
+    .auth-showcase-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Newsreader', Georgia, serif;
         font-size: 25px;
-        max-height: 62px;
-        border-radius: 15px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        color: #ebd9b4;
+        text-decoration: none;
+    }
+
+    .auth-showcase-brand .brand-mark-svg {
+        width: 34px;
+        height: 30px;
+        color: #e2cda1;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+    }
+
+    .auth-showcase-kicker {
+        display: inline-block;
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: #d7bd8f;
+        margin-bottom: 10px;
+    }
+
+    .auth-showcase-title {
+        margin: 0 0 12px;
+        font-family: 'Newsreader', Georgia, serif;
+        font-size: clamp(30px, 2.8vw, 40px);
+        font-weight: 400;
+        line-height: 1.12;
+        letter-spacing: -0.022em;
+        color: #f4eee2;
+        max-width: 420px;
+    }
+
+    .auth-showcase-copy {
+        margin: 0 0 22px;
+        font-size: 15px;
+        line-height: 1.6;
+        color: rgba(244, 238, 226, 0.8);
+        max-width: 400px;
+    }
+
+    .auth-showcase-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(235, 217, 180, 0.2);
+        font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: rgba(235, 217, 180, 0.82);
+    }
+
+    .auth-stage-top {
+        max-width: none;
+        padding: 28px 36px 0;
+        justify-content: flex-end;
+    }
+
+    .auth-stage-brand-mobile {
+        display: none;
+    }
+
+    .auth-stage-body {
+        padding: 20px 36px 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .otp-card {
+        animation: none;
     }
 }

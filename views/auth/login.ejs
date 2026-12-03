@@ -1,77 +1,98 @@
-<section class="otp-screen" aria-label="Log in">
+<section class="otp-screen auth-split-screen" aria-label="Log in">
 
-    <header class="otp-topbar">
-        <a href="/" class="otp-brand"><%- include('../partials/brand-mark.ejs') %>Stayora</a>
-        <a href="/" class="otp-back-link">&larr; Back to Home</a>
-    </header>
+    <aside class="auth-showcase" aria-hidden="true">
+        <img src="/images/signature-retreat.jpg" alt="" class="auth-showcase-img" loading="eager">
+        <div class="auth-showcase-scrim"></div>
 
-    <main class="otp-main">
-        <div class="otp-card">
-            <div class="otp-icon-badge" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21a8 8 0 0 0-16 0"></path>
-                    <circle cx="12" cy="8" r="4"></circle>
-                </svg>
-            </div>
-
-            <h1 class="otp-title">Welcome back</h1>
-            <p class="otp-subtitle">
-                Sign in to your Stayora account to manage bookings and stays.
-            </p>
-
-            <form class="auth-form otp-form-stack" action="/authenticate/login/verify" method="POST">
-                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-
-                <div class="otp-field">
-                    <label for="email">Email address</label>
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        placeholder="you@example.com"
-                        autocomplete="email"
-                        autofocus
-                        required
-                    >
-                </div>
-
-                <div class="otp-field">
-                    <div class="otp-label-row">
-                        <label for="password">Password</label>
-                        <a href="/authenticate/forgot-password" class="otp-forgot-link">Forgot password?</a>
-                    </div>
-                    <input
-                        id="password"
-                        name="password"
-                        type="password"
-                        placeholder="Enter your password"
-                        autocomplete="current-password"
-                        required
-                    >
-                </div>
-
-                <button type="submit" class="otp-submit-btn">Continue</button>
-            </form>
-
-            <div class="otp-divider">or</div>
-
-            <a href="/authenticate/google" class="otp-google-btn">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
-                    <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.04v3.14C3.05 21.19 7.21 24 12 24Z"/>
-                    <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.04C.38 7.5 0 9.16 0 11.68s.38 4.18 1.04 5.5l3.99-3.14Z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.81 1.04 6.18l3.99 3.14C6.01 6.94 8.76 4.75 12 4.75Z"/>
-                </svg>
-                Continue with Google
+        <div class="auth-showcase-top">
+            <a href="/" class="auth-showcase-brand" tabindex="-1">
+                <%- include('../partials/brand-mark.ejs') %>Stayora
             </a>
-
-            <p class="otp-card-footer">
-                Don&rsquo;t have an account? <a href="/authenticate/signup">Sign up</a>
-            </p>
         </div>
 
-        <p class="otp-footnote">
-            Protected by Stayora Security
-        </p>
-    </main>
+        <div class="auth-showcase-bottom">
+            <span class="auth-showcase-kicker">bookstayora.in &middot; Pan India</span>
+            <h2 class="auth-showcase-title">Quiet villas and verified stays across India</h2>
+            <p class="auth-showcase-copy">
+                Sign in to manage upcoming trips, view saved stays, or open your Host Dashboard.
+            </p>
+            <div class="auth-showcase-meta">
+                <span>100% admin-reviewed</span>
+                <span>&#8377;0 platform fee</span>
+                <span>Pay on Arrival</span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="auth-stage">
+        <header class="auth-stage-top">
+            <a href="/" class="otp-brand auth-stage-brand-mobile"><%- include('../partials/brand-mark.ejs') %>Stayora</a>
+            <a href="/" class="otp-back-link">&larr; Back to home</a>
+        </header>
+
+        <main class="auth-stage-body">
+            <div class="otp-card auth-editorial-card">
+                <span class="auth-kicker">Account sign in</span>
+                <h1 class="otp-title">Welcome back</h1>
+                <p class="otp-subtitle">
+                    Enter your email and password to continue to Stayora.
+                </p>
+
+                <form class="auth-form otp-form-stack" action="/authenticate/login/verify" method="POST">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                    <div class="otp-field">
+                        <label for="email">Email address</label>
+                        <input
+                            id="email"
+                            name="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            autofocus
+                            required
+                        >
+                    </div>
+
+                    <div class="otp-field">
+                        <div class="otp-label-row">
+                            <label for="password">Password</label>
+                            <a href="/authenticate/forgot-password" class="otp-forgot-link">Forgot password?</a>
+                        </div>
+                        <input
+                            id="password"
+                            name="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="otp-submit-btn">Sign in</button>
+                </form>
+
+                <div class="otp-divider">or</div>
+
+                <a href="/authenticate/google" class="otp-google-btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.3 0 6.08-1.09 8.1-2.96l-3.88-3.05c-1.1.74-2.51 1.18-4.22 1.18-3.24 0-5.99-2.19-6.97-5.13H1.04v3.14C3.05 21.19 7.21 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.03 14.04c-.25-.74-.39-1.54-.39-2.36 0-.82.14-1.62.39-2.36V6.18H1.04C.38 7.5 0 9.16 0 11.68s.38 4.18 1.04 5.5l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.79 0 3.41.62 4.68 1.82l3.51-3.51C18.07 1.19 15.3 0 12 0 7.21 0 3.05 2.81 1.04 6.18l3.99 3.14C6.01 6.94 8.76 4.75 12 4.75Z"/>
+                    </svg>
+                    Continue with Google
+                </a>
+
+                <p class="otp-card-footer">
+                    New to Stayora? <a href="/authenticate/signup">Create an account</a>
+                </p>
+            </div>
+
+            <p class="otp-footnote">
+                Protected by Stayora Security &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a>
+            </p>
+        </main>
+    </div>
+
 </section>
