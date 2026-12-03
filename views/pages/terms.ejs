@@ -12,9 +12,9 @@
         <span class="info-eyebrow"><%- include('../partials/brand-mark.ejs') %>Stayora Legal &middot; Terms</span>
         <h1 class="info-title">Terms of Use</h1>
         <p class="info-subtitle">
-            Please read these terms carefully before using Stayora to browse curated stays, confirm bookings, or list properties as a host.
+            Clear rules governing how guests and hosts use Stayora (bookstayora.in), including Pay on Arrival bookings, cancellation policies, host standards, and legal responsibilities.
         </p>
-        <div class="apple-doc-meta-pill">Updated <%= new Date().getFullYear() %> &middot; Stayora Platform Agreement</div>
+        <div class="apple-doc-meta-pill">Last updated <%= new Date().getFullYear() %> &middot; Platform User Agreement</div>
     </header>
 
     <div class="apple-legal-layout">
@@ -22,12 +22,16 @@
             <div class="apple-toc-card">
                 <span class="apple-toc-title">On this page</span>
                 <nav class="apple-toc-links">
-                    <a href="#terms-acceptance">1. Acceptance of Terms</a>
-                    <a href="#terms-accounts">2. User Accounts</a>
-                    <a href="#terms-bookings">3. Bookings &amp; Cancellations</a>
-                    <a href="#terms-hosts">4. Host Responsibilities</a>
-                    <a href="#terms-reviews">5. Reviews &amp; Conduct</a>
-                    <a href="#terms-contact">6. Contact Us</a>
+                    <a href="#terms-acceptance">1. Acceptance &amp; platform role</a>
+                    <a href="#terms-accounts">2. Eligibility &amp; user accounts</a>
+                    <a href="#terms-bookings">3. Bookings &amp; Pay on Arrival</a>
+                    <a href="#terms-cancellations">4. Cancellations &amp; refunds</a>
+                    <a href="#terms-hosts">5. Host obligations &amp; moderation</a>
+                    <a href="#terms-reviews">6. Guest conduct &amp; reviews</a>
+                    <a href="#terms-prohibited">7. Prohibited activities</a>
+                    <a href="#terms-ip">8. Intellectual property</a>
+                    <a href="#terms-liability">9. Disclaimers &amp; liability</a>
+                    <a href="#terms-contact">10. Governing law &amp; contact</a>
                 </nav>
                 <div class="apple-toc-divider"></div>
                 <a href="/privacy" class="apple-toc-switch">Read Privacy Policy &rarr;</a>
@@ -35,52 +39,165 @@
         </aside>
 
         <article class="info-card-white apple-legal-doc">
+            <div class="legal-callout">
+                <strong>Important notice:</strong> Stayora is an online hospitality marketplace that connects travellers with independent property hosts across India. Stayora does not own, lease, manage, or physically operate the properties listed on the platform.
+            </div>
+
             <section id="terms-acceptance" class="legal-section">
-                <h2>1. Acceptance of Terms</h2>
+                <h2>1. Acceptance and platform role</h2>
                 <p>
-                    By accessing or using Stayora, you agree to be bound by these Terms of Use and our
-                    <a class="apple-inline-link" href="/privacy">Privacy Policy</a>. If you do not agree, please discontinue using the platform.
+                    By accessing, browsing, creating an account, booking a stay, or listing a property on <strong>Stayora</strong> (<code>bookstayora.in</code>), you agree to be bound by these Terms of Use and our <a class="apple-inline-link" href="/privacy">Privacy Policy</a>. If you do not agree with any part of these terms, please discontinue using Stayora.
+                </p>
+                <p>
+                    Stayora operates as an online intermediary marketplace under India&rsquo;s Information Technology Act, 2000. When a guest confirms a reservation, the stay agreement is formed directly between the guest and the independent property host. Stayora provides discovery, real-time room inventory locking, booking records, and listing moderation tools to facilitate that booking.
                 </p>
             </section>
 
             <section id="terms-accounts" class="legal-section">
-                <h2>2. User Accounts</h2>
+                <h2>2. Eligibility and user accounts</h2>
                 <ul>
-                    <li>You must provide accurate and complete information when creating an account.</li>
-                    <li>You are responsible for keeping your login credentials confidential.</li>
-                    <li>Stayora reserves the right to suspend accounts involved in fraudulent or abusive activity.</li>
+                    <li><strong>Minimum age:</strong> You must be at least 18 years old and legally capable of entering into binding contracts under Indian law to register, book a room, or list a property.</li>
+                    <li><strong>Accurate information:</strong> You must provide truthful, current, and complete details during sign-up (including email OTP verification or Google sign-in) and keep your account information up to date.</li>
+                    <li><strong>Account security:</strong> You are responsible for safeguarding your login credentials and all activity carried out under your account. Notify us immediately at <a class="apple-inline-link" href="mailto:support@bookstayora.in">support@bookstayora.in</a> if you suspect unauthorized access.</li>
+                    <li><strong>Suspension or termination:</strong> Stayora reserves the right to restrict, suspend, or terminate accounts involved in fraud, repeated no-shows, policy abuse, harassment, or uploading unlawful or misleading content.</li>
                 </ul>
             </section>
 
             <section id="terms-bookings" class="legal-section">
-                <h2>3. Bookings &amp; Cancellations</h2>
+                <h2>3. Bookings, pricing, and Pay on Arrival</h2>
+                <h3>Pricing transparency</h3>
                 <p>
-                    Room prices, guest limits, check-in/check-out timings, and cancellation policies are displayed transparently on each property page. By booking a room, you agree to follow the property&rsquo;s listed rules and cancellation policy.
+                    Each room listing displays its nightly rate, maximum guest capacity, available room count, check-in and check-out timings, and cancellation tier before checkout. Your total booking amount is calculated transparently as <strong>nightly rate &times; nights &times; rooms</strong>. Stayora currently charges <strong>&#8377;0 in platform convenience fees</strong>.
                 </p>
+                <h3>Real-time room locking &amp; checkout</h3>
+                <p>
+                    During booking confirmation, Stayora uses database-level inventory locking to prevent double-bookings and may display a temporary checkout session timer. A booking is confirmed only after Stayora issues a Booking Reference ID and displays confirmation in <strong>My bookings</strong>.
+                </p>
+                <h3>Pay on Arrival terms</h3>
+                <ul>
+                    <li><strong>Front-desk settlement:</strong> Stayora currently operates on <strong>Pay on Arrival</strong>. Guests pay &#8377;0 online at booking and agree to pay the full confirmed booking total directly to the property host at check-in using Cash, UPI, or Card (as supported by the property).</li>
+                    <li><strong>Local taxes &amp; extras:</strong> Any optional on-site add-ons (such as extra beds, meals, or local services) or statutory taxes not explicitly included in the nightly room rate must be communicated clearly by the host and settled directly at the property.</li>
+                    <li><strong>Mandatory photo ID at check-in:</strong> Per Indian hospitality regulations, all adult guests must present a valid government-issued photo ID (such as Aadhaar, Passport, Driving Licence, or Voter ID) at check-in. Hosts may lawfully refuse check-in if valid identification is not provided.</li>
+                    <li><strong>No-shows &amp; late arrivals:</strong> If your arrival will be delayed past the property&rsquo;s check-in window, you must inform the host in advance. Unexplained no-shows may result in booking cancellation by the host and account restrictions on Stayora.</li>
+                </ul>
+            </section>
+
+            <section id="terms-cancellations" class="legal-section">
+                <h2>4. Cancellations and refunds</h2>
+                <p>
+                    Every property specifies its cancellation policy under <strong>Things to know</strong> before you confirm a booking. That exact policy is saved as a locked snapshot on your booking record so subsequent edits by a host never alter your existing reservation.
+                </p>
+                <div class="legal-table-wrap">
+                    <table class="legal-table">
+                        <thead>
+                            <tr>
+                                <th>Policy tier</th>
+                                <th>Cancellation window before check-in</th>
+                                <th>Refund eligibility</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Flexible (default)</strong></td>
+                                <td>24 hours or more before check-in<br>Less than 24 hours before check-in</td>
+                                <td>100% refund<br>0% refund</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Free 48-hour</strong></td>
+                                <td>48 hours or more before check-in<br>Less than 48 hours before check-in</td>
+                                <td>100% refund<br>50% refund</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Moderate</strong></td>
+                                <td>5+ days (120h) before check-in<br>3&ndash;5 days (72h&ndash;120h) before check-in<br>2&ndash;3 days (48h&ndash;72h) before check-in<br>Less than 48 hours before check-in</td>
+                                <td>100% refund<br>60% refund<br>50% refund<br>0% refund</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Strict</strong></td>
+                                <td>7+ days (168h) before check-in<br>Less than 7 days before check-in</td>
+                                <td>50% refund<br>0% refund</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ul>
+                    <li><strong>Ongoing stay cutoff:</strong> Guests may cancel upcoming bookings from <strong>My bookings</strong> any time before the scheduled check-in time. Once check-in time has started, online cancellation is locked.</li>
+                    <li><strong>Pay on Arrival cancellations:</strong> Because &#8377;0 is collected online for Pay on Arrival reservations, cancelling prior to check-in immediately releases the reserved room inventory with &#8377;0 online cancellation fee. Please cancel promptly out of fairness to hosts.</li>
+                    <li><strong>Future online payments:</strong> Once online UPI/Card payments are enabled, eligible refunds calculated under the locked policy tier above will be initiated back to the original payment source within 5&ndash;7 business days.</li>
+                </ul>
             </section>
 
             <section id="terms-hosts" class="legal-section">
-                <h2>4. Host Responsibilities</h2>
+                <h2>5. Host obligations and moderation</h2>
+                <p>By upgrading to a Host account and listing a property on Stayora, you represent and agree that:</p>
                 <ul>
-                    <li>Hosts must provide truthful descriptions, accurate pricing, and genuine photographs of their properties and rooms.</li>
-                    <li>All new properties and material edits are subject to admin review and approval before going live on Stayora.</li>
+                    <li><strong>Truthful, complete listings:</strong> All property descriptions, amenities, nightly room rates, guest capacities, location pins, cover photos, and mandatory room photos must be genuine, accurate, and belong to the actual property and rooms offered.</li>
+                    <li><strong>Mandatory room setup &amp; admin approval:</strong> Every property must include at least one active room type with dedicated room photographs and is subject to manual review by the Stayora admin team before becoming publicly visible. Stayora may reject, pause, or unlist properties that fail quality or accuracy checks, and will display rejection notes in your Host Dashboard.</li>
+                    <li><strong>Honoring confirmed reservations:</strong> Hosts must honor confirmed Stayora bookings at the confirmed room rate and may not double-book locked inventory or demand unauthorized price hikes at check-in.</li>
+                    <li><strong>Active-booking protection:</strong> Properties with active upcoming or ongoing bookings cannot be deleted until those stays conclude or are properly resolved.</li>
+                    <li><strong>Legal, safety, and tax compliance:</strong> Hosts are solely responsible for complying with all applicable central, state, and local laws in India, including municipal permits, fire and building safety norms, police/C-Form guest registration (where applicable), and GST or income tax obligations.</li>
                 </ul>
             </section>
 
             <section id="terms-reviews" class="legal-section">
-                <h2>5. Reviews &amp; Conduct</h2>
+                <h2>6. Guest conduct and verified reviews</h2>
+                <ul>
+                    <li><strong>Respecting properties:</strong> Guests must respect the property&rsquo;s house rules, maximum guest count, check-in/out timings, and neighbours. Guests are directly responsible to the host for any intentional or negligent damage caused to the property during their stay.</li>
+                    <li><strong>Verified reviews only:</strong> Only guests who have completed a genuine booking on Stayora can leave a rating and review for that property.</li>
+                    <li><strong>Review standards:</strong> Reviews must reflect real personal experiences and remain civil. Stayora reserves the right to remove reviews containing hate speech, personal threats, private contact details, promotional spam, extortion attempts, or demonstrably false claims.</li>
+                </ul>
+            </section>
+
+            <section id="terms-prohibited" class="legal-section">
+                <h2>7. Prohibited activities</h2>
+                <p>You agree not to misuse Stayora. Strictly prohibited actions include:</p>
+                <ul>
+                    <li>Using bots, scrapers, or automated tools to harvest listing data, pricing, or user details without written permission.</li>
+                    <li>Creating fake bookings to block a host&rsquo;s room inventory or submitting fraudulent host listings.</li>
+                    <li>Attempting to bypass authentication, OTP checks, CSRF protections, rate limits, or uploading malicious or spoofed files.</li>
+                    <li>Using Stayora for any unlawful activity, harassment, discrimination, or off-platform financial scams.</li>
+                </ul>
+            </section>
+
+            <section id="terms-ip" class="legal-section">
+                <h2>8. Intellectual property and user content</h2>
                 <p>
-                    Guest reviews should be honest, respectful, and based on real completed stays. Spam, offensive language, or fake reviews may be removed without notice.
+                    The Stayora name, brand mark, user interface, software code, and editorial content are owned by Stayora and protected under applicable intellectual property laws. You may not copy, reverse-engineer, or redistribute Stayora&rsquo;s branding or codebase without prior written consent.
+                </p>
+                <p>
+                    Hosts and guests retain ownership of the photographs, descriptions, and reviews they upload. By submitting content to Stayora, you grant Stayora a non-exclusive, worldwide, royalty-free licence to host, resize, optimize, and display that content on the platform and in Stayora promotional materials for as long as the listing or review remains active, and you confirm you hold all necessary rights to upload it.
+                </p>
+            </section>
+
+            <section id="terms-liability" class="legal-section">
+                <h2>9. Disclaimers, limitation of liability, and indemnity</h2>
+                <p>
+                    Stayora is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. While we manually review listings and work hard to keep availability accurate, Stayora does not warrant uninterrupted uptime or guarantee the physical condition, safety, or on-site service quality of any independent host&rsquo;s property.
+                </p>
+                <p>
+                    To the maximum extent permitted by Indian law, Stayora shall not be liable for any indirect, incidental, consequential, or punitive damages, or for loss, injury, property damage, or disputes arising directly between guests and hosts during a stay, or delays caused by events outside our reasonable control (force majeure such as natural disasters, government restrictions, or telecom outages).
+                </p>
+                <p>
+                    You agree to indemnify and hold harmless Stayora and its founder from claims, liabilities, or expenses arising out of your breach of these Terms, your uploaded content, or your violation of any law or third-party right.
                 </p>
             </section>
 
             <section id="terms-contact" class="legal-section">
-                <h2>6. Contact Us</h2>
+                <h2>10. Governing law, updates, and grievance contact</h2>
                 <p>
-                    If you have questions about these Terms of Use, please contact us at
-                    <a class="apple-inline-link" href="mailto:support@bookstayora.in">support@bookstayora.in</a> or
-                    <a class="apple-inline-link" href="tel:+919212684600">+91 92126 84600</a>.
+                    These Terms of Use are governed by and construed in accordance with the laws of India. Any dispute that cannot be resolved amicably through our support and grievance desk shall be subject to the jurisdiction of competent courts in India.
                 </p>
+                <p>
+                    We may revise these Terms periodically to reflect new features (such as online payment options) or regulatory updates. Continued use of Stayora after changes are posted constitutes acceptance of the updated Terms.
+                </p>
+                <p>
+                    For legal notices, booking disputes, or grievance redressal, please reach out to:
+                </p>
+                <ul>
+                    <li><strong>Grievance Officer:</strong> Priyanshu Singh (Founder &amp; CEO, Stayora)</li>
+                    <li><strong>Email:</strong> <a class="apple-inline-link" href="mailto:support@bookstayora.in">support@bookstayora.in</a></li>
+                    <li><strong>Phone:</strong> <a class="apple-inline-link" href="tel:+919212684600">+91 92126 84600</a> (Mon&ndash;Sun, 9 AM &ndash; 8 PM IST)</li>
+                </ul>
             </section>
         </article>
     </div>

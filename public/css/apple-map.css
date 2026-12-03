@@ -669,14 +669,30 @@
     position: absolute;
     bottom: 8px;
     left: 8px;
-    padding: 3px 8px;
-    border-radius: var(--us-radius-sm, 6px);
-    background-color: rgba(31, 27, 22, 0.78);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgba(18, 17, 15, 0.72);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    border: 1px solid rgba(239, 233, 222, 0.22);
     font-family: var(--us-font-mono, "IBM Plex Mono", monospace);
     font-size: 11px;
     font-weight: 400;
-    letter-spacing: 0.01em;
-    color: #fdfbf7;
+    letter-spacing: 0.02em;
+    text-transform: capitalize;
+    color: #efe9de;
+}
+
+.listings-map-preview-type::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: #8fc0ea;
+    flex-shrink: 0;
 }
 
 .listings-map-preview-body {
@@ -735,10 +751,10 @@
 }
 
 .listings-map-preview-heart {
-    width: 32px;
-    height: 32px;
-    border-radius: var(--us-radius-control, 8px);
-    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.12));
     background-color: var(--us-raised, #efe9df);
     color: var(--us-text-secondary, #5e554a);
     display: inline-flex;
@@ -747,7 +763,10 @@
     padding: 0;
     flex-shrink: 0;
     cursor: pointer;
-    transition: border-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)), color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1));
+    transition:
+        background-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        border-color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)),
+        color 160ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .listings-map-preview-heart svg {
@@ -756,14 +775,14 @@
 }
 
 .listings-map-preview-heart.is-saved {
-    background-color: var(--us-danger-bg, #fdf1f1);
-    border-color: var(--us-danger-border, rgba(185, 28, 28, 0.24));
-    color: var(--us-danger, #b91c1c);
+    background-color: #fdf1f2;
+    border-color: rgba(225, 29, 72, 0.28);
+    color: #e11d48;
 }
 
 .listings-map-preview-heart.is-saved svg {
-    fill: var(--us-danger, #b91c1c);
-    stroke: var(--us-danger, #b91c1c);
+    fill: #e11d48;
+    stroke: #e11d48;
 }
 
 .listings-map-preview-foot {

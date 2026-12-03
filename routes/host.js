@@ -553,7 +553,7 @@ hostRouter.post(
                     data.pincode,
                     latitude,
                     longitude,
-                    "available",
+                    "unavailable",
                     "pending",
                     data.totalRooms,
                     data.maxGuests,
@@ -580,8 +580,8 @@ hostRouter.post(
 
             await connection.commit();
 
-            req.flash("success", `"${data.title}" created! Now add rooms so guests can book your stay.`);
-            return res.redirect(`/host/listings/${propertyId}`);
+            req.flash("success", `"${data.title}" saved! Step 2: Add your first room type and room photos.`);
+            return res.redirect(`/host/listings/${propertyId}/rooms/new?onboarding=1`);
         } catch (err) {
             await safeRollback(connection);
             await destroyCloudinaryAssets(uploadedPublicIds);
@@ -1021,11 +1021,19 @@ hostRouter.get("/listings/:propertyId/rooms/new", requireOwnedProperty, async (r
         const [amenities] = await db.execute(
             `SELECT ID, NAME FROM amenities WHERE CATEGORY = 'room' ORDER BY NAME ASC`
         );
+        const [countRows] = await db.execute(
+            `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ?`,
+            [property.ID]
+        );
+        const existingRoomsCount = Number(countRows[0]?.roomCount || 0);
+        const isOnboarding = req.query.onboarding === "1" || existingRoomsCount === 0;
 
         return res.render("host/rooms/new", {
-            title: `Add Room - ${property.title}`,
+            title: `Add Room | ${property.title}`,
             property,
             amenities,
+            existingRoomsCount,
+            isOnboarding,
         });
     } catch (err) {
         return next(err);
@@ -1049,6 +1057,10 @@ hostRouter.post(
         }
 
         const roomFiles = req.files || [];
+        if (roomFiles.length === 0) {
+            req.flash("error", "Please upload at least 1 photo for this room.");
+            return res.redirect(`/host/listings/${propertyId}/rooms/new`);
+        }
         if (!validateUploadedImages(roomFiles)) {
             req.flash("error", "One or more uploaded files are not valid JPEG, PNG, WEBP, or AVIF images.");
             return res.redirect(`/host/listings/${propertyId}/rooms/new`);
@@ -1077,6 +1089,12 @@ hostRouter.post(
             connection = await db.getConnection();
             await connection.beginTransaction();
 
+            const [existingCountRows] = await connection.execute(
+                `SELECT COUNT(*) AS roomCount FROM rooms WHERE property_id = ?`,
+                [propertyId]
+            );
+            const wasEmpty = Number(existingCountRows[0]?.roomCount || 0) === 0;
+
             const roomId = uuidv4();
             const validAmenities = await filterValidAmenities(connection, requestedAmenities, "room");
 
@@ -1101,11 +1119,22 @@ hostRouter.post(
             }
 
             await syncPropertyRoomStats(connection, propertyId);
+            if (wasEmpty) {
+                await connection.execute(
+                    `UPDATE properties SET AVAILABILITY_STATUS = 'available' WHERE ID = ?`,
+                    [propertyId]
+                );
+            }
 
             await connection.commit();
             await invalidatePropertyCache(propertyId);
 
-            req.flash("success", `Room "${data.roomType}" has been added!`);
+            req.flash(
+                "success",
+                wasEmpty
+                    ? `Room "${data.roomType}" added! Your stay is now ready for Stayora verification.`
+                    : `Room "${data.roomType}" has been added!`
+            );
             return res.redirect(`/host/listings/${propertyId}`);
         } catch (err) {
             await safeRollback(connection);

@@ -11,14 +11,15 @@
         <span class="info-eyebrow"><%- include('../partials/brand-mark.ejs') %>Stayora Support</span>
         <h1 class="info-title">How can we help you?</h1>
         <p class="info-subtitle">
-            Clear answers about booking curated stays, hosting properties, cancellation policies, and keeping your Stayora account secure.
+            Clear answers about booking stays, Pay on Arrival, cancellation rules, hosting properties, and keeping your Stayora account secure.
         </p>
 
         <div class="apple-support-pills">
-            <a href="#faq-booking" class="category-pill">Booking a Stay</a>
-            <a href="#hosting-guide" class="category-pill">Become a Host</a>
-            <a href="#faq-policies" class="category-pill">Cancellations</a>
-            <a href="#faq-security" class="category-pill">Password &amp; Security</a>
+            <a href="#faq-booking">Booking a stay</a>
+            <a href="#faq-payments">Pay on Arrival</a>
+            <a href="#hosting-guide">Hosting on Stayora</a>
+            <a href="#faq-policies">Cancellations</a>
+            <a href="#faq-security">Account security</a>
         </div>
     </header>
 
@@ -32,8 +33,8 @@
                     <line x1="3" y1="10" x2="21" y2="10"></line>
                 </svg>
             </span>
-            <h3>Bookings &amp; Stays</h3>
-            <p>Search by city, compare room categories, check real-time availability, and confirm your trip.</p>
+            <h3>Bookings &amp; payments</h3>
+            <p>Search Pan India stays, lock real-time room inventory, and settle directly at check-in with &#8377;0 platform fees.</p>
             <span class="apple-topic-link">View answers &rarr;</span>
         </a>
 
@@ -46,7 +47,7 @@
                 </svg>
             </span>
             <h3>Hosting on Stayora</h3>
-            <p>Upgrade to a Host account, list your property, manage room inventory, and earn Verified Host status.</p>
+            <p>Complete our two-step property and room setup, pass admin moderation, and manage bookings from your Host Dashboard.</p>
             <span class="apple-topic-link">Hosting guide &rarr;</span>
         </a>
 
@@ -57,63 +58,129 @@
                     <path d="m9 12 2 2 4-4"></path>
                 </svg>
             </span>
-            <h3>Account &amp; Security</h3>
-            <p>OTP email verification, Google sign-in, password resets, and automatic session protection.</p>
+            <h3>Policies &amp; security</h3>
+            <p>Cancellation tiers, approximate map privacy, OTP verification, Google sign-in, and password reset protection.</p>
             <span class="apple-topic-link">Security help &rarr;</span>
         </a>
     </section>
 
     <section class="info-card-white apple-faq-card">
         <div class="apple-faq-head">
-            <span class="apple-section-kicker">Knowledge Base</span>
-            <h2 class="info-section-title">Frequently Asked Questions</h2>
+            <span class="apple-section-kicker">Knowledge base</span>
+            <h2 class="info-section-title">Frequently asked questions</h2>
         </div>
 
         <div class="faq-list">
-            <details id="faq-booking" class="faq-item">
+            <details id="faq-booking" class="faq-item" open>
                 <summary>How do I book a room on Stayora?</summary>
-                <p class="faq-answer">
-                    Browse properties on the Stays page, click &ldquo;Explore&rdquo; on any stay you like, scroll down to the &ldquo;Choose your room&rdquo; section, and click &ldquo;Book This Room&rdquo;. Sign in to your Stayora account, choose your dates and room count, and confirm instantly.
-                </p>
+                <div class="faq-answer">
+                    <p>
+                        Browse verified properties on the <a class="apple-inline-link" href="/listings">Stays</a> page, open any property, and scroll to the <strong>Choose your room</strong> section. Pick your room type, select your check-in and check-out dates along with the number of guests and rooms, and review the full price summary before confirming.
+                    </p>
+                    <p>
+                        Stayora locks available room inventory in real time during confirmation to prevent double-booking, and emails your booking confirmation immediately.
+                    </p>
+                </div>
+            </details>
+
+            <details id="faq-payments" class="faq-item">
+                <summary>How do payments work? Do I need to pay online right now?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Stayora currently operates on <strong>Pay on Arrival</strong>. You pay <strong>&#8377;0 online</strong> when confirming a reservation, and Stayora charges <strong>&#8377;0 in platform convenience fees</strong>.
+                    </p>
+                    <p>
+                        You pay the exact displayed booking total directly at the property front desk upon check-in using Cash, UPI, or Card (as accepted by the property). Online UPI, Card, and Net Banking checkout options are coming soon.
+                    </p>
+                </div>
+            </details>
+
+            <details id="faq-policies" class="faq-item">
+                <summary>What are Stayora&rsquo;s cancellation policies, and how do I cancel?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Each property lists its exact check-in time, check-out time, and cancellation tier under <strong>Things to know</strong> before you book, and that exact policy is locked on your booking record:
+                    </p>
+                    <ul>
+                        <li><strong>Flexible (default):</strong> Free cancellation (100% refund eligibility) up to 24 hours before check-in; 0% within 24 hours.</li>
+                        <li><strong>Free 48-hour cancellation:</strong> 100% up to 48 hours before check-in; 50% within 48 hours.</li>
+                        <li><strong>Moderate:</strong> 100% at 5+ days before check-in, 60% between 3 and 5 days, 50% between 2 and 3 days, and 0% under 48 hours.</li>
+                        <li><strong>Strict:</strong> 50% at 7+ days before check-in; 0% within 7 days.</li>
+                    </ul>
+                    <p>
+                        To cancel an upcoming trip before check-in, open <strong>My bookings</strong> in your account menu. Once check-in time has started (ongoing stay), online cancellation is disabled. For Pay on Arrival bookings where &#8377;0 was collected online, cancelling before check-in immediately releases the room inventory with no online fee.
+                    </p>
+                </div>
+            </details>
+
+            <details id="faq-location" class="faq-item">
+                <summary>Why does the property map show an approximate area before booking?</summary>
+                <div class="faq-answer">
+                    <p>
+                        To protect host privacy and property security, public listing pages display an approximate neighbourhood radius on the map. Your full street address and directions are shared once your booking is confirmed.
+                    </p>
+                </div>
             </details>
 
             <details id="hosting-guide" class="faq-item">
                 <summary>How do I become a Host and list my property?</summary>
-                <p class="faq-answer">
-                    Log in to your Stayora account and click &ldquo;+ Become a Host&rdquo; in the navigation bar. Your account upgrades immediately to a Host account, unlocking your Host Dashboard where you can add properties, upload photos, and manage rooms.
-                </p>
+                <div class="faq-answer">
+                    <p>
+                        Sign in to your Stayora account and click <strong>Host a stay</strong> in the top navigation bar. Your account upgrades immediately to a Host account and opens your Host Dashboard.
+                    </p>
+                    <p>
+                        Listing a property follows a clear two-step flow:
+                    </p>
+                    <ul>
+                        <li><strong>Step 1 (Property details):</strong> Enter your property title, type, city, map pin, amenities, check-in/out timings, cancellation policy, cover photo, and property gallery photos.</li>
+                        <li><strong>Step 2 (Rooms &amp; room photos):</strong> Immediately add at least one room type with its room name, nightly rate, guest capacity, room amenities, and at least one dedicated room photo.</li>
+                    </ul>
+                    <p>
+                        Every new listing goes through manual Stayora admin review before appearing publicly. If changes are needed, the exact feedback is shown in your Host Dashboard so you can update and resubmit. Note that properties with active upcoming or ongoing bookings cannot be deleted until those stays conclude.
+                    </p>
+                </div>
             </details>
 
             <details class="faq-item">
                 <summary>What does &ldquo;Verified Host&rdquo; mean?</summary>
-                <p class="faq-answer">
-                    A Verified Host badge indicates that the host&rsquo;s account and property details have been reviewed and approved by the Stayora moderation team for accuracy, quality, and authenticity.
-                </p>
+                <div class="faq-answer">
+                    <p>
+                        A Verified Host badge means the host&rsquo;s profile and property listing details have been reviewed and approved by the Stayora admin team for completeness, accurate photos, and authenticity.
+                    </p>
+                </div>
             </details>
 
-            <details id="faq-policies" class="faq-item">
-                <summary>Where can I check check-in, check-out, and cancellation policies?</summary>
-                <p class="faq-answer">
-                    Every property detail page clearly displays the exact check-in time, check-out time, and cancellation policy (Flexible, Moderate, or Strict) under &ldquo;Things to know&rdquo; before you book - and your policy is locked in on your booking confirmation.
-                </p>
+            <details id="faq-reviews" class="faq-item">
+                <summary>Who can leave a guest review?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Only signed-in guests who have completed a real stay booked through Stayora can submit a rating and review for that property. This keeps ratings grounded in real guest experiences rather than unverified submissions.
+                    </p>
+                </div>
             </details>
 
             <details id="faq-security" class="faq-item">
-                <summary>I forgot my password. How can I reset it?</summary>
-                <p class="faq-answer">
-                    Go to the Log in page and click &ldquo;Forgot password?&rdquo;. Enter your registered email address and follow the secure 10-minute reset link sent to your inbox. Resetting your password automatically signs out all older sessions.
-                </p>
+                <summary>How is my Stayora account secured, and how do I reset my password?</summary>
+                <div class="faq-answer">
+                    <p>
+                        Stayora secures accounts with bcrypt password hashing, email OTP verification, optional Google sign-in, HTTP-only <code>SameSite=Lax</code> session cookies stored in Redis, CSRF token validation, and rate limiting on login and booking endpoints.
+                    </p>
+                    <p>
+                        If you forget your password, open the <a class="apple-inline-link" href="/login">Log in</a> page, click <strong>Forgot password?</strong>, and enter your registered email address. We will send a secure single-use link valid for 10 minutes. Completing a password reset automatically signs out older active sessions.
+                    </p>
+                </div>
             </details>
         </div>
     </section>
 
     <section class="info-cta-bar apple-support-cta">
-        <span class="apple-section-kicker">Get Support</span>
+        <span class="apple-section-kicker">Direct support</span>
         <h2>Still need help?</h2>
-        <p>Our Stayora support team is just a phone call or email away, seven days a week.</p>
+        <p>Reach our support desk by email or phone seven days a week, or review our legal policies.</p>
         <div class="apple-cta-actions">
-            <a href="/contact" class="info-btn">Contact Support</a>
-            <a href="/listings" class="apple-btn-soft">Browse Stays</a>
+            <a href="/contact" class="info-btn">Contact support</a>
+            <a href="/privacy" class="apple-btn-soft">Privacy Policy</a>
+            <a href="/terms" class="apple-btn-soft">Terms of Use</a>
         </div>
     </section>
 

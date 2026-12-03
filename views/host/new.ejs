@@ -1,21 +1,38 @@
 <section class="host-page host-form-page">
     <div class="host-breadcrumb">
-        <a href="/host/dashboard" class="host-back-link">&larr; Back to My Dashboard</a>
+        <a href="/host/dashboard" class="host-back-link">&larr; Back to dashboard</a>
     </div>
 
     <header class="host-header host-header-stack">
         <div class="host-header-text">
-            <span class="host-eyebrow">Host Dashboard</span>
-            <h1 class="host-title">Create a New Listing</h1>
-            <p class="host-subtitle">Add your property details, photos, and amenities. New listings are submitted for quick verification.</p>
+            <span class="host-eyebrow">Host portal &middot; Step 1 of 2</span>
+            <h1 class="host-title">Create a new listing</h1>
+            <p class="host-subtitle">Add property details, cover photos, and amenities. Next, you will add individual room names, room rates, and room photos.</p>
         </div>
     </header>
+
+    <ol class="host-stepper" aria-label="Listing setup progress">
+        <li class="host-step is-active" aria-current="step">
+            <span class="host-step-num">01</span>
+            <span class="host-step-copy">
+                <strong>Property details</strong>
+                <span>Address, cover photos &amp; policies</span>
+            </span>
+        </li>
+        <li class="host-step">
+            <span class="host-step-num">02</span>
+            <span class="host-step-copy">
+                <strong>Rooms &amp; room photos</strong>
+                <span>Room names, pricing &amp; room gallery</span>
+            </span>
+        </li>
+    </ol>
 
     <form action="/host/listings" method="POST" enctype="multipart/form-data" class="host-form" id="newListingForm">
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
         <div class="host-card">
-            <h2 class="host-card-title">Basic Information</h2>
+            <h2 class="host-card-title">Basic information</h2>
 
             <div class="host-field-grid">
                 <div class="host-field host-field-full">
@@ -158,7 +175,8 @@
         </div>
 
         <div class="host-card">
-            <h2 class="host-card-title">Capacity &amp; Stay Policies</h2>
+            <h2 class="host-card-title">Capacity &amp; stay policies</h2>
+            <p class="host-card-hint">Starting price, total rooms, and guest capacity automatically sync once you add room types in Step 2.</p>
 
             <div class="host-field-grid host-field-grid-3">
                 <div class="host-field">
@@ -281,7 +299,7 @@
 
         <div class="host-form-actions">
             <a href="/host/dashboard" class="host-cancel-btn">Cancel</a>
-            <button type="submit" class="host-submit-btn" id="submitListingBtn">Publish Listing</button>
+            <button type="submit" class="host-submit-btn" id="submitListingBtn">Save &amp; add rooms &rarr;</button>
         </div>
     </form>
 </section>

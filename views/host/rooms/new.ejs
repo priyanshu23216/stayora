@@ -5,11 +5,30 @@
 
     <header class="host-header host-header-stack">
         <div class="host-header-text">
-            <span class="host-eyebrow">Add Room</span>
-            <h1 class="host-title">New Room Type</h1>
-            <p class="host-subtitle">Add a room type under <strong><%= property.title %></strong> with pricing, capacity, photos, and room amenities.</p>
+            <span class="host-eyebrow"><%= (typeof isOnboarding !== "undefined" && isOnboarding) ? "Host portal · Step 2 of 2" : "Add room" %></span>
+            <h1 class="host-title"><%= (typeof isOnboarding !== "undefined" && isOnboarding) ? "Add your first room" : "New room type" %></h1>
+            <p class="host-subtitle">Add room name, nightly rate, capacity, room photos, and amenities under <strong><%= property.title %></strong></p>
         </div>
     </header>
+
+    <% if (typeof isOnboarding !== "undefined" && isOnboarding) { %>
+        <ol class="host-stepper" aria-label="Listing setup progress">
+            <li class="host-step is-done">
+                <span class="host-step-num" aria-hidden="true">&#10003;</span>
+                <span class="host-step-copy">
+                    <strong>Property details</strong>
+                    <span>Saved for <%= property.title %></span>
+                </span>
+            </li>
+            <li class="host-step is-active" aria-current="step">
+                <span class="host-step-num">02</span>
+                <span class="host-step-copy">
+                    <strong>Rooms &amp; room photos</strong>
+                    <span>Add at least one room to go live</span>
+                </span>
+            </li>
+        </ol>
+    <% } %>
 
     <form
         action="/host/listings/<%= property.ID %>/rooms"
@@ -21,7 +40,7 @@
         <input type="hidden" name="_csrf" value="<%= csrfToken %>">
 
         <div class="host-card">
-            <h2 class="host-card-title">Room Details</h2>
+            <h2 class="host-card-title">Room details</h2>
 
             <div class="host-field-grid">
                 <div class="host-field host-field-full">
@@ -91,12 +110,12 @@
         </div>
 
         <div class="host-card">
-            <h2 class="host-card-title">Room Photos</h2>
-            <p class="host-card-hint">Upload up to 4 room photos (JPEG, PNG, WEBP, or AVIF, max 5 MB each).</p>
+            <h2 class="host-card-title">Room photos</h2>
+            <p class="host-card-hint">Upload 1 to 4 clear photos of this room (JPEG, PNG, WEBP, or AVIF, max 5 MB each).</p>
 
             <div class="host-field-grid">
                 <div class="host-field host-field-full">
-                    <label for="roomImages">Room Images <span class="host-optional">(Optional, up to 4)</span></label>
+                    <label for="roomImages">Room images <span class="host-optional">(1 to 4 required)</span></label>
                     <input
                         type="file"
                         id="roomImages"
@@ -104,6 +123,7 @@
                         accept="image/jpeg,image/png,image/webp,image/avif"
                         class="host-file-input"
                         multiple
+                        required
                     >
                     <div id="roomPreview" class="host-preview-grid" aria-live="polite"></div>
                 </div>
@@ -112,7 +132,7 @@
 
         <% if (amenities && amenities.length > 0) { %>
             <div class="host-card">
-                <h2 class="host-card-title">Room Amenities</h2>
+                <h2 class="host-card-title">Room amenities</h2>
                 <p class="host-card-hint">Select all amenities included inside this room.</p>
 
                 <div class="host-amenities-grid">
@@ -128,7 +148,7 @@
 
         <div class="host-form-actions">
             <a href="/host/listings/<%= property.ID %>" class="host-cancel-btn">Cancel</a>
-            <button type="submit" class="host-submit-btn" id="submitRoomBtn">Add Room</button>
+            <button type="submit" class="host-submit-btn" id="submitRoomBtn">Save room</button>
         </div>
     </form>
 </section>

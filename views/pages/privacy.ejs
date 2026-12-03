@@ -11,9 +11,9 @@
         <span class="info-eyebrow"><%- include('../partials/brand-mark.ejs') %>Stayora Legal &middot; Privacy</span>
         <h1 class="info-title">Privacy Policy</h1>
         <p class="info-subtitle">
-            Privacy is a core commitment at Stayora. Here is a transparent overview of what information we collect, how we use it, and how we protect your account.
+            A clear, transparent explanation of what personal data Stayora collects, how we use and protect it, which infrastructure services process it, and your rights under Indian data protection law.
         </p>
-        <div class="apple-doc-meta-pill">Updated <%= new Date().getFullYear() %> &middot; Effective immediately</div>
+        <div class="apple-doc-meta-pill">Last updated <%= new Date().getFullYear() %> &middot; Applies to bookstayora.in</div>
     </header>
 
     <section class="apple-pillars-grid" aria-label="Privacy highlights">
@@ -24,8 +24,8 @@
                     <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
                 </svg>
             </span>
-            <h3>Encrypted Credentials</h3>
-            <p>Passwords are never stored in plain text - protected with bcrypt hashing and OTP verification.</p>
+            <h3>Encrypted credentials</h3>
+            <p>Passwords are never stored in plain text. Every account is protected with bcrypt hashing, OTP verification, and optional Google sign-in.</p>
         </div>
         <div class="apple-pillar-card">
             <span class="apple-tile-icon" aria-hidden="true">
@@ -34,8 +34,8 @@
                     <path d="m4.9 4.9 14.2 14.2"></path>
                 </svg>
             </span>
-            <h3>Zero Data Selling</h3>
-            <p>We never sell your personal information, booking history, or contact details to third parties.</p>
+            <h3>Zero data selling</h3>
+            <p>We never sell, rent, or broker your personal data, booking history, or contact details to advertisers or data brokers.</p>
         </div>
         <div class="apple-pillar-card">
             <span class="apple-tile-icon" aria-hidden="true">
@@ -44,8 +44,8 @@
                     <path d="m9 12 2 2 4-4"></path>
                 </svg>
             </span>
-            <h3>Secure Sessions</h3>
-            <p>HTTP-only SameSite cookies, CSRF tokens, and rate limiting safeguard every sensitive action.</p>
+            <h3>Strictly necessary cookies</h3>
+            <p>We use HTTP-only SameSite session cookies and CSRF tokens to keep your account safe, with no third-party ad tracking pixels.</p>
         </div>
     </section>
 
@@ -54,11 +54,15 @@
             <div class="apple-toc-card">
                 <span class="apple-toc-title">On this page</span>
                 <nav class="apple-toc-links">
-                    <a href="#privacy-collect">1. Information We Collect</a>
-                    <a href="#privacy-use">2. How We Use Information</a>
-                    <a href="#privacy-cookies">3. Cookies &amp; Sessions</a>
-                    <a href="#privacy-security">4. Data Security</a>
-                    <a href="#privacy-rights">5. Your Rights &amp; Contact</a>
+                    <a href="#privacy-collect">1. Information we collect</a>
+                    <a href="#privacy-use">2. How we use your data</a>
+                    <a href="#privacy-payments">3. Payments &amp; financial data</a>
+                    <a href="#privacy-cookies">4. Cookies &amp; browser storage</a>
+                    <a href="#privacy-sharing">5. Data sharing &amp; subprocessors</a>
+                    <a href="#privacy-security">6. Security practices</a>
+                    <a href="#privacy-retention">7. Data retention &amp; deletion</a>
+                    <a href="#privacy-rights">8. Your rights &amp; children</a>
+                    <a href="#privacy-contact">9. Updates &amp; grievance contact</a>
                 </nav>
                 <div class="apple-toc-divider"></div>
                 <a href="/terms" class="apple-toc-switch">Read Terms of Use &rarr;</a>
@@ -66,46 +70,218 @@
         </aside>
 
         <article class="info-card-white apple-legal-doc">
+            <div class="legal-callout">
+                <strong>Plain-English summary:</strong> Stayora (<strong>bookstayora.in</strong>) collects only the information required to run your account, confirm room bookings, verify host listings, and protect the platform from abuse. We do not run third-party ad trackers, and we never sell your personal information.
+            </div>
+
             <section id="privacy-collect" class="legal-section">
-                <h2>1. Information We Collect</h2>
-                <p>When you create an account, book a stay, or host on Stayora, we may collect:</p>
+                <h2>1. Information we collect</h2>
+                <p>
+                    Depending on whether you browse, book a stay as a guest, or list a property as a host on Stayora, we collect the following categories of data:
+                </p>
+                <h3>Account and authentication details</h3>
                 <ul>
-                    <li>Account details such as your name, email address, phone number, and profile photo.</li>
-                    <li>Authentication information including encrypted passwords or Google OAuth identifiers.</li>
-                    <li>Booking details, property listings, room information, and verified guest reviews you submit.</li>
+                    <li><strong>Profile information:</strong> Your full name, email address, optional phone number, and profile avatar.</li>
+                    <li><strong>Credentials:</strong> Password hashes generated with bcrypt (never plain-text passwords), email OTP verification codes, single-use password reset tokens, and Google OAuth account identifiers if you choose &ldquo;Continue with Google&rdquo;.</li>
+                </ul>
+                <h3>Booking, wishlist, and review activity</h3>
+                <ul>
+                    <li><strong>Reservation records:</strong> Selected property and room type, check-in and check-out dates, guest count, room count, booking total, locked cancellation policy snapshot, booking status, and timestamps.</li>
+                    <li><strong>Saved stays &amp; reviews:</strong> Properties you save to your wishlist and star ratings or written reviews you publish after completing a stay.</li>
+                </ul>
+                <h3>Host listing information</h3>
+                <ul>
+                    <li><strong>Property and room details:</strong> Property title, category, address, city, map coordinates (latitude and longitude), check-in/out timings, amenities, cancellation policy, room names, nightly rates, room capacities, and uploaded property or room photographs.</li>
+                    <li><strong>Moderation records:</strong> Admin approval status, Verified Host status, and moderation review notes.</li>
+                </ul>
+                <h3>Technical and security logs</h3>
+                <ul>
+                    <li><strong>Request metadata:</strong> IP address, browser user-agent, session identifier, and rate-limiting counters used strictly to protect accounts, prevent brute-force attacks, and keep Stayora reliable.</li>
                 </ul>
             </section>
 
             <section id="privacy-use" class="legal-section">
-                <h2>2. How We Use Your Information</h2>
+                <h2>2. How we use your data</h2>
+                <p>We process your personal information only for clear, lawful purposes necessary to operate Stayora:</p>
                 <ul>
-                    <li>To create and secure your account, including OTP verification and password resets.</li>
-                    <li>To process room bookings and connect guests with verified hosts.</li>
-                    <li>To improve search speed, display accurate property listings, and prevent fraud or spam.</li>
+                    <li><strong>Account &amp; identity security:</strong> Registering your account, sending email OTP codes, processing 10-minute password reset links, and revoking older sessions after a password change.</li>
+                    <li><strong>Booking fulfillment:</strong> Locking real-time room inventory, generating booking references, notifying you and the property host of confirmations or cancellations, and sharing exact property directions after confirmation.</li>
+                    <li><strong>Host moderation &amp; trust:</strong> Reviewing new properties and room uploads for accuracy before publication, and enforcing our Terms of Use.</li>
+                    <li><strong>Customer support &amp; grievance handling:</strong> Responding to inquiries sent to <code>support@bookstayora.in</code> or our support phone line.</li>
+                    <li><strong>Platform performance &amp; abuse prevention:</strong> Detecting spam, automated scraping, fake bookings, malicious file uploads, and unauthorized cross-site requests.</li>
                 </ul>
             </section>
 
-            <section id="privacy-cookies" class="legal-section">
-                <h2>3. Cookies &amp; Sessions</h2>
+            <section id="privacy-payments" class="legal-section">
+                <h2>3. Payments and financial data</h2>
+                <div class="legal-callout">
+                    <strong>Current Pay on Arrival model:</strong> Stayora does not currently collect credit/debit card numbers, CVV codes, UPI PINs, or bank account credentials online. Guests pay &#8377;0 at booking and settle the booking total directly at the property front desk upon check-in.
+                </div>
                 <p>
-                    Stayora uses secure HTTP-only session cookies with <code>SameSite=Lax</code> protection to keep you signed in and protect your account against unauthorized cross-site requests. We do not sell your personal information to third parties.
+                    When Stayora introduces optional online payment methods (such as UPI, Cards, or Net Banking) in the future, payment processing will be handled by PCI-DSS compliant third-party payment gateways. Even after online payments launch, Stayora will never store raw card numbers, CVV codes, or UPI PINs on Stayora servers, and we will update this Policy before any online payment collection begins.
+                </p>
+            </section>
+
+            <section id="privacy-cookies" class="legal-section">
+                <h2>4. Cookies and browser storage</h2>
+                <p>
+                    Stayora uses minimal browser storage strictly necessary for authentication, security, and core user experience. We do not place third-party advertising cookies or cross-site tracking scripts.
+                </p>
+                <div class="legal-table-wrap">
+                    <table class="legal-table">
+                        <thead>
+                            <tr>
+                                <th>Storage item</th>
+                                <th>Type</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Session cookie</strong></td>
+                                <td>HTTP-only cookie (<code>SameSite=Lax</code>)</td>
+                                <td>Keeps you signed in securely via Redis session storage and prevents JavaScript access to your session token.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CSRF protection token</strong></td>
+                                <td>Server-verified session token</td>
+                                <td>Protects forms and state-changing actions (login, booking, cancellation, listing edits) against cross-site request forgery.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recently viewed stays</strong></td>
+                                <td>Browser <code>localStorage</code></td>
+                                <td>Stores your recently browsed properties locally on your device so you can revisit them on the Stays page. You can clear this anytime via &ldquo;Clear&rdquo;.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>First-visit intro flag</strong></td>
+                                <td>Browser <code>sessionStorage</code></td>
+                                <td>Remembers that the opening welcome animation already played in your current browser tab.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="privacy-sharing" class="legal-section">
+                <h2>5. Data sharing and subprocessors</h2>
+                <p>We never sell your personal data. We share information only in the limited situations below:</p>
+                <h3>Between guests and hosts</h3>
+                <ul>
+                    <li><strong>When you confirm a booking:</strong> Your name, contact email/phone (if provided), stay dates, room selection, and guest count are shared with the host of that property so they can prepare your room and verify check-in.</li>
+                    <li><strong>Public listing privacy:</strong> Before booking, public property pages show only an approximate neighbourhood map area rather than the host&rsquo;s exact street pin. Exact address and directions are revealed only after booking confirmation.</li>
+                </ul>
+                <h3>Infrastructure and service providers</h3>
+                <p>Stayora relies on vetted third-party infrastructure providers solely to host and run the platform:</p>
+                <div class="legal-table-wrap">
+                    <table class="legal-table">
+                        <thead>
+                            <tr>
+                                <th>Provider</th>
+                                <th>Role</th>
+                                <th>Data processed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Microsoft Azure</strong></td>
+                                <td>Cloud hosting</td>
+                                <td>Application servers and network delivery for bookstayora.in.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>MySQL Database</strong></td>
+                                <td>Primary data store</td>
+                                <td>User profiles, hashed credentials, bookings, properties, rooms, wishlists, and reviews.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Redis</strong></td>
+                                <td>Session &amp; security store</td>
+                                <td>Encrypted session state, rate-limit counters, and short-lived caching.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cloudinary</strong></td>
+                                <td>Media storage &amp; CDN</td>
+                                <td>Property cover images, gallery images, and room photos uploaded by hosts.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Google OAuth</strong></td>
+                                <td>Optional sign-in</td>
+                                <td>Basic profile name, email, and avatar only if you choose Google sign-in.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>OpenStreetMap</strong></td>
+                                <td>Interactive map tiles</td>
+                                <td>Standard map tile requests from your browser when viewing property location maps.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Transactional email service</strong></td>
+                                <td>Email delivery</td>
+                                <td>Recipient email address for OTP codes, password resets, booking confirmations, and host review updates.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <h3>Legal compliance</h3>
+                <p>
+                    We may disclose information if required to do so by applicable Indian law, court order, or lawful request from government or law enforcement authorities, or when reasonably necessary to prevent fraud or protect user safety.
                 </p>
             </section>
 
             <section id="privacy-security" class="legal-section">
-                <h2>4. Data Security</h2>
+                <h2>6. Security practices</h2>
+                <p>Stayora implements technical and organizational safeguards designed to protect your data:</p>
+                <ul>
+                    <li><strong>Password protection:</strong> One-way bcrypt password hashing with automatic session invalidation upon password reset.</li>
+                    <li><strong>Request hardening:</strong> Origin-header checks, CSRF token validation, strict Content Security Policy (Helmet), and atomic rate limiting on authentication and booking routes.</li>
+                    <li><strong>Upload verification:</strong> Uploaded property and room images are validated for file type and magic-byte signatures before being accepted and stored.</li>
+                    <li><strong>Transactional integrity:</strong> Database-level row locking prevents race conditions and double-bookings on shared room inventory.</li>
+                </ul>
                 <p>
-                    We protect passwords using industry-standard hashing (bcrypt), enforce rate limiting on sensitive routes, validate origin headers and CSRF tokens on state-changing requests, and store sessions securely in Redis.
+                    While we take strong precautions, no internet transmission or storage system is completely immune from risk. Please use a strong, unique password and report any suspicious account activity immediately.
                 </p>
             </section>
 
+            <section id="privacy-retention" class="legal-section">
+                <h2>7. Data retention and deletion</h2>
+                <ul>
+                    <li><strong>Active accounts:</strong> We retain your profile, saved stays, and host listings while your account remains active.</li>
+                    <li><strong>Booking and audit records:</strong> Completed or cancelled reservation records may be retained as needed for dispute resolution, fraud prevention, host accounting, or compliance with applicable Indian laws.</li>
+                    <li><strong>Temporary security tokens:</strong> OTP codes, password reset tokens, and rate-limit keys expire automatically within minutes to hours.</li>
+                    <li><strong>Deletion requests:</strong> When you request account deletion, we permanently erase or anonymize your personal account data within a reasonable period (typically within 15 working days), except where retention is legally required or necessary to settle active bookings.</li>
+                </ul>
+            </section>
+
             <section id="privacy-rights" class="legal-section">
-                <h2>5. Your Rights &amp; Contact</h2>
+                <h2>8. Your rights and children&rsquo;s privacy</h2>
                 <p>
-                    You may request updates or deletion of your account information at any time by contacting us at
-                    <a class="apple-inline-link" href="mailto:support@bookstayora.in">support@bookstayora.in</a> or calling
-                    <a class="apple-inline-link" href="tel:+919212684600">+91 92126 84600</a>.
+                    Consistent with India&rsquo;s Digital Personal Data Protection (DPDP) Act, 2023, you have the following rights regarding your personal data on Stayora:
                 </p>
+                <ul>
+                    <li><strong>Right to access:</strong> Request a summary of the personal data we hold about you and how it is processed.</li>
+                    <li><strong>Right to correction and updating:</strong> Request correction of inaccurate or incomplete profile details.</li>
+                    <li><strong>Right to erasure:</strong> Request deletion of your account and personal information when no longer required for active stays or legal obligations.</li>
+                    <li><strong>Right to withdraw consent:</strong> Withdraw consent for optional processing or delete your account at any time.</li>
+                    <li><strong>Right to grievance redressal:</strong> Escalate any privacy concern directly to our Grievance Officer below.</li>
+                </ul>
+                <h3>Children&rsquo;s privacy</h3>
+                <p>
+                    Stayora is intended strictly for individuals aged <strong>18 years and older</strong>. We do not knowingly collect personal data from minors under 18. If you believe a minor has registered an account on Stayora, please contact us immediately so we can remove the data.
+                </p>
+            </section>
+
+            <section id="privacy-contact" class="legal-section">
+                <h2>9. Policy updates and grievance contact</h2>
+                <p>
+                    We may update this Privacy Policy as Stayora adds new features (such as online payment gateways) or as legal requirements evolve. Any material update will be reflected by updating the date at the top of this page.
+                </p>
+                <p>
+                    For privacy inquiries, data access or deletion requests, or formal grievances under the DPDP Act and IT Rules, please contact our Grievance Officer:
+                </p>
+                <ul>
+                    <li><strong>Grievance Officer:</strong> Priyanshu Singh (Founder &amp; CEO, Stayora)</li>
+                    <li><strong>Email:</strong> <a class="apple-inline-link" href="mailto:support@bookstayora.in">support@bookstayora.in</a></li>
+                    <li><strong>Phone:</strong> <a class="apple-inline-link" href="tel:+919212684600">+91 92126 84600</a> (Mon&ndash;Sun, 9 AM &ndash; 8 PM IST)</li>
+                    <li><strong>Response timeline:</strong> We acknowledge grievances within 48 hours and aim to resolve requests within 7 working days.</li>
+                </ul>
             </section>
         </article>
     </div>

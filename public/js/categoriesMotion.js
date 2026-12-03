@@ -80,7 +80,7 @@
             rafPending = false;
             if (!dockWrap) return;
             const rect = dockWrap.getBoundingClientRect();
-            dock.classList.toggle("is-stuck", rect.top <= 16);
+            dock.classList.toggle("is-stuck", rect.top <= 74);
         };
 
         window.addEventListener(

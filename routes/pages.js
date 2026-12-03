@@ -4,6 +4,22 @@ import redis from "../config/redis.js";
 
 const pageRouter = express.Router();
 
+async function getSavedPropertyIds(user) {
+    if (!user || !user.ID || user.ROLE === "admin") {
+        return new Set();
+    }
+    try {
+        const [rows] = await db.execute(
+            `SELECT property_id FROM wishlists WHERE USER_ID = ?`,
+            [user.ID]
+        );
+        return new Set(rows.map((r) => r.property_id));
+    } catch (err) {
+        console.error("Wishlist lookup error:", err.message);
+        return new Set();
+    }
+}
+
 // Explore by Category Page (with Redis caching)
 pageRouter.get("/categories", async (req, res, next) => {
     try {
@@ -17,11 +33,14 @@ pageRouter.get("/categories", async (req, res, next) => {
             console.error("Categories cache read error (falling back to MySQL):", cacheErr.message);
         }
 
+        const savedPropertyIds = await getSavedPropertyIds(req.user);
+
         if (cachedData) {
             const parsedCategories = JSON.parse(cachedData);
             return res.render("pages/categories", {
                 title: "Categories",
-                categories: parsedCategories
+                categories: parsedCategories,
+                savedPropertyIds,
             });
         }
 
@@ -67,7 +86,8 @@ pageRouter.get("/categories", async (req, res, next) => {
         // Step 5: Render the categories EJS page
         return res.render("pages/categories", {
             title: "Categories",
-            categories: categories
+            categories: categories,
+            savedPropertyIds,
         });
     } catch (err) {
         return next(err);

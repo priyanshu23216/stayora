@@ -248,7 +248,6 @@ body:has(.destinations-page) {
    ========================================================================== */
 
 .listing-card,
-.destination-card,
 .guest-kpi-card,
 .guest-booking-card,
 .admin-kpi-card,
@@ -279,7 +278,6 @@ body:has(.destinations-page) {
 }
 
 .listing-card:hover,
-.destination-card:hover,
 .guest-kpi-card:hover,
 .guest-booking-card:hover,
 a.admin-kpi-card:hover,
@@ -760,11 +758,74 @@ a.admin-kpi-card:hover,
     box-shadow: none !important;
 }
 
-.listing-type {
-    background-color: rgba(253, 251, 247, 0.92) !important;
-    color: var(--us-text-primary) !important;
-    border: 1px solid var(--us-hairline) !important;
-    backdrop-filter: none !important;
+/* Obsidian Smoked-Glass Editorial Photo Tags (.listing-type & .similar-stay-type)
+   Applies consistently across /listings, /categories, /guest/wishlist, /listings/:id,
+   /host/dashboard, and /admin/dashboard */
+.listing-img-box,
+.similar-stay-media {
+    position: relative;
+}
+
+.listing-img-box::after,
+.similar-stay-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(16, 15, 13, 0) 56%,
+        rgba(16, 15, 13, 0.44) 100%
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.listing-type,
+.similar-stay-type {
+    top: auto !important;
+    bottom: 12px !important;
+    left: 12px !important;
+    z-index: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    background-color: rgba(18, 17, 15, 0.66) !important;
+    backdrop-filter: blur(14px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+    border: 1px solid rgba(239, 233, 222, 0.22) !important;
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    font-family: var(--us-font-mono) !important;
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    line-height: 16px !important;
+    letter-spacing: 0.02em !important;
+    text-transform: capitalize !important;
+    color: #efe9de !important;
+    transition:
+        background-color 200ms var(--us-ease),
+        border-color 200ms var(--us-ease) !important;
+}
+
+.listing-type::before,
+.similar-stay-type::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #8fc0ea;
+    flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .listing-card:hover .listing-type,
+    .similar-stay-card:hover .similar-stay-type {
+        background-color: rgba(16, 15, 13, 0.82) !important;
+        border-color: rgba(239, 233, 222, 0.34) !important;
+    }
 }
 
 .host-status-approved,
@@ -828,55 +889,86 @@ a.admin-kpi-card:hover,
     box-shadow: none !important;
 }
 
-/* Wishlist Heart & Saved State (Preserved functional feedback, cleaner surface) */
+/* Wishlist Heart & Saved Controls (Obsidian Smoked Glass over Photos · Refined Save Pill) */
 .listing-media-wrap {
     position: relative;
 }
 
 .wishlist-card-btn {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 3;
-    width: 36px;
-    height: 36px;
-    border-radius: var(--us-radius-control);
-    border: 1px solid var(--us-hairline);
+    position: absolute !important;
+    top: 14px !important;
+    right: 14px !important;
+    z-index: 4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(239, 233, 222, 0.24);
     padding: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(253, 251, 247, 0.92);
-    color: var(--us-text-primary);
+    background-color: rgba(18, 17, 15, 0.62);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    color: #efe9de;
     cursor: pointer;
-    transition: background-color 160ms var(--us-ease), color 160ms var(--us-ease), transform 140ms var(--us-ease);
+    transition:
+        background-color 180ms var(--us-ease),
+        border-color 180ms var(--us-ease),
+        color 180ms var(--us-ease),
+        transform 180ms var(--us-ease),
+        box-shadow 180ms var(--us-ease);
 }
 
 .wishlist-card-btn svg {
-    width: 16px;
-    height: 16px;
+    width: 17px;
+    height: 17px;
     display: block;
+    transition: transform 200ms cubic-bezier(0.22, 1.32, 0.36, 1);
 }
 
-.wishlist-card-btn:hover {
-    background-color: var(--us-card);
+@media (hover: hover) and (pointer: fine) {
+    .wishlist-card-btn:hover {
+        background-color: rgba(16, 15, 13, 0.84);
+        border-color: rgba(239, 233, 222, 0.42);
+        color: #ffffff;
+    }
+
+    .wishlist-card-btn:hover svg {
+        transform: scale(1.1);
+    }
 }
 
 .wishlist-card-btn:active {
-    transform: scale(0.96);
+    transform: scale(0.92);
 }
 
-.wishlist-card-btn.is-saved,
+.wishlist-card-btn.is-saved {
+    background-color: rgba(28, 14, 17, 0.82) !important;
+    border-color: rgba(244, 63, 94, 0.48) !important;
+    color: #f43f5e !important;
+    box-shadow:
+        0 4px 16px rgba(244, 63, 94, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.wishlist-card-btn.is-saved svg {
+    fill: #f43f5e;
+    stroke: #f43f5e;
+}
+
 .show-save-pill.is-saved {
-    background-color: var(--us-danger-bg) !important;
-    border-color: var(--us-danger-border) !important;
-    color: var(--us-danger) !important;
+    background-color: #fdf1f2 !important;
+    border-color: rgba(225, 29, 72, 0.28) !important;
+    color: #be123c !important;
 }
 
-.wishlist-card-btn.is-saved svg,
 .show-save-pill.is-saved svg {
-    fill: var(--us-danger);
-    stroke: var(--us-danger);
+    fill: #e11d48;
+    stroke: #e11d48;
 }
 
 .show-title-row-actions {
@@ -1096,10 +1188,9 @@ a.admin-kpi-card:hover,
     color: var(--us-text-primary) !important;
 }
 
-.similar-stay-type,
 .host-room-badge {
-    background-color: rgba(253, 251, 247, 0.92) !important;
-    color: var(--us-text-primary) !important;
+    background-color: var(--us-raised) !important;
+    color: var(--us-text-secondary) !important;
     border: 1px solid var(--us-hairline) !important;
     border-radius: var(--us-radius-sm) !important;
     font-family: var(--us-font-mono) !important;
@@ -1107,11 +1198,6 @@ a.admin-kpi-card:hover,
     font-weight: 400 !important;
     text-transform: none !important;
     letter-spacing: 0.01em !important;
-}
-
-.host-room-badge {
-    background-color: var(--us-raised) !important;
-    color: var(--us-text-secondary) !important;
 }
 
 .similar-stays-all-link,
@@ -1246,6 +1332,164 @@ a.admin-kpi-card:hover,
     color: var(--us-accent) !important;
 }
 
+/* Host Listing & Room Form Unslop (2-Step Stepper, Warm Labels & File Dropzone) */
+.host-stepper {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 640px) {
+    .host-stepper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.host-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background-color: var(--us-card);
+    border: 1px solid var(--us-hairline);
+    border-radius: var(--us-radius-panel);
+    color: var(--us-text-muted);
+}
+
+.host-step.is-active {
+    border-color: var(--us-accent-border);
+    background-color: var(--us-card);
+    color: var(--us-text-primary);
+}
+
+.host-step.is-done {
+    border-color: var(--us-positive-border);
+    background-color: var(--us-positive-bg);
+    color: var(--us-text-primary);
+}
+
+.host-step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background-color: var(--us-raised);
+    border: 1px solid var(--us-hairline);
+    color: var(--us-text-secondary);
+    font-family: var(--us-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.host-step.is-active .host-step-num {
+    background-color: var(--us-accent);
+    border-color: var(--us-accent);
+    color: #ffffff;
+}
+
+.host-step.is-done .host-step-num {
+    background-color: var(--us-positive);
+    border-color: var(--us-positive);
+    color: #ffffff;
+}
+
+.host-step-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.host-step-copy strong {
+    font-family: var(--us-font-ui);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--us-text-primary);
+}
+
+.host-step-copy span {
+    font-family: var(--us-font-ui);
+    font-size: 12.5px;
+    line-height: 18px;
+    color: var(--us-text-muted);
+}
+
+.host-field label {
+    font-family: var(--us-font-ui) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-primary) !important;
+    padding-left: 0 !important;
+}
+
+.host-optional {
+    font-family: var(--us-font-mono) !important;
+    font-size: 11.5px !important;
+    font-weight: 400 !important;
+    color: var(--us-text-muted) !important;
+}
+
+.host-card-hint {
+    font-family: var(--us-font-ui) !important;
+    font-size: 13.5px !important;
+    line-height: 20px !important;
+    letter-spacing: 0 !important;
+    color: var(--us-text-muted) !important;
+}
+
+.host-file-input {
+    background-color: var(--us-bg) !important;
+    border: 1.5px dashed var(--us-hairline-strong) !important;
+    border-radius: 10px !important;
+    color: var(--us-text-secondary) !important;
+    font-family: var(--us-font-ui) !important;
+    font-size: 14px !important;
+    padding: 14px 16px !important;
+}
+
+.host-file-input:hover {
+    border-color: var(--us-accent) !important;
+    background-color: var(--us-accent-soft) !important;
+}
+
+.host-file-input::file-selector-button {
+    font-family: var(--us-font-ui) !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #ffffff !important;
+    background-color: var(--us-text-primary) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 8px 14px !important;
+    margin-right: 12px !important;
+    cursor: pointer;
+    transition: background-color 160ms var(--us-ease) !important;
+}
+
+.host-file-input::file-selector-button:hover {
+    background-color: var(--us-accent) !important;
+}
+
+.host-preview-single img,
+.host-preview-grid img {
+    border-radius: var(--us-radius-control) !important;
+    border: 1px solid var(--us-hairline) !important;
+    box-shadow: none !important;
+}
+
+.host-amenity-chip input {
+    accent-color: var(--us-accent) !important;
+}
+
 .admin-rejection-banner {
     background-color: var(--us-danger-bg) !important;
     border: 1px solid var(--us-danger-border) !important;
@@ -1362,6 +1606,20 @@ a.admin-kpi-card:hover,
 .listings-section .filter-reset,
 .listings-section .listings-view-btn,
 .listings-section .listing-explore-pill,
+.listings-section .view-more-btn,
+.listings-section .recent-stays-clear,
+.listings-section .listings-map-back-btn,
+.listings-section .listings-map-browse-link,
+.listings-section .listings-map-preview-cta,
+.listings-section .listings-map-preview-heart,
+.listings-section ~ .pagination .pagination-btn {
+    position: relative;
+}
+
+.listings-section .filter-btn,
+.listings-section .filter-reset,
+.listings-section .listings-view-btn,
+.listings-section .listing-explore-pill,
 .listings-section .wishlist-card-btn,
 .listings-section .view-more-btn,
 .listings-section .recent-stays-clear,
@@ -1371,7 +1629,6 @@ a.admin-kpi-card:hover,
 .listings-section .listings-map-preview-heart,
 .listings-section .listings-map-preview-close,
 .listings-section ~ .pagination .pagination-btn {
-    position: relative;
     overflow: hidden;
     --btn-mx: 50%;
     --btn-my: 50%;
@@ -1414,7 +1671,6 @@ a.admin-kpi-card:hover,
 
 .listings-section .listing-explore-pill::after,
 .listings-section .filter-reset::after,
-.listings-section .wishlist-card-btn::after,
 .listings-section ~ .pagination .pagination-btn::after {
     background: radial-gradient(
         92px circle at var(--btn-mx) var(--btn-my),
