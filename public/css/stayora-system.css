@@ -3,7 +3,7 @@
    Applies consistently across Listings, Property Detail, Booking, Guest
    Dashboard, Saved Stays, Host Portal, and Admin Moderation.
    Navbar (.site-header / .navbar), Footer (.footer), and Booking Confirmed
-   Apple Pay ripple (.guest-confirmed-stage) remain strictly untouched.
+   confirmation ripple (.guest-confirmed-stage) remain strictly untouched.
    ========================================================================== */
 
 :root {
@@ -81,12 +81,11 @@ body:has(.destinations-page) {
     color: var(--us-text-primary);
 }
 
-/* Remove decorative ambient washes inside pages & empty states */
+/* Remove decorative ambient washes inside pages & empty states (keep .filter-form::before cursor light!) */
 .listings-section::before,
 .show-page::before,
 .booking-page::before,
 .guest-page::before,
-.filter-form::before,
 .no-listings::before,
 .guest-empty::before {
     display: none !important;
@@ -175,7 +174,7 @@ body:has(.destinations-page) {
 
 /* Remove shouting uppercase tracked micro-labels across all app screens */
 .filter-label,
-.apple-menu-kicker,
+.stayora-menu-kicker,
 .guest-kpi-label,
 .admin-kpi-label,
 .guest-meta-label,
@@ -343,38 +342,60 @@ a.admin-kpi-card:hover,
    ========================================================================== */
 
 .filter-form {
-    background: var(--us-card) !important;
-    background-image: none !important;
-    border: 1px solid var(--us-hairline) !important;
-    border-radius: var(--us-radius-panel) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    background: #fdfbf7 !important;
+    border: 1px solid rgba(31, 27, 22, 0.12) !important;
+    border-radius: 14px !important;
+    padding: 8px 10px !important;
+    box-shadow: 0 2px 10px rgba(31, 27, 22, 0.04) !important;
 }
 
 .filter-form:hover {
-    border-color: var(--us-hairline-strong) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    border-color: rgba(31, 27, 22, 0.2) !important;
+    box-shadow: 0 6px 20px -6px rgba(31, 27, 22, 0.08) !important;
 }
 
-.filter-group .apple-select-trigger {
-    border-radius: var(--us-radius-control) !important;
-    transition: background-color 160ms var(--us-ease) !important;
+.filter-group .stayora-select-trigger {
+    border-radius: 10px !important;
+    transition: background-color 160ms var(--us-ease), border-color 160ms var(--us-ease) !important;
 }
 
-.filter-group .apple-select-trigger:hover {
-    background-color: var(--us-raised) !important;
+.filter-group .stayora-select-trigger:hover {
+    background-color: transparent !important;
 }
 
 .filter-icon {
-    color: var(--us-text-muted) !important;
-    background: transparent !important;
+    color: #5e554a !important;
+    background-color: #efe9df !important;
+    border: 1px solid rgba(31, 27, 22, 0.08) !important;
+    border-radius: 8px !important;
 }
 
-.filter-group.has-active-filter .apple-select-value {
+.filter-group.has-active-filter .filter-icon,
+.filter-group.is-open .filter-icon {
+    background-color: rgba(27, 77, 126, 0.1) !important;
+    border-color: rgba(27, 77, 126, 0.22) !important;
+    color: #1b4d7e !important;
+}
+
+.filter-group.has-active-filter .stayora-select-value {
     color: var(--us-accent) !important;
 }
 
-/* Apple Dark Frosted Dropdown Menu for Listings Filter Bar */
-.apple-select-menu {
+@media (min-width: 960px) {
+    .filter-group + .filter-group::before {
+        content: "";
+        position: absolute;
+        left: -5px;
+        top: 22%;
+        bottom: 22%;
+        width: 1px;
+        background-color: rgba(31, 27, 22, 0.1);
+        pointer-events: none;
+    }
+}
+
+/* Dark Frosted Dropdown Menu for Listings Filter Bar */
+.stayora-select-menu {
     max-width: calc(100vw - 32px) !important;
     background: linear-gradient(
         180deg,
@@ -391,12 +412,12 @@ a.admin-kpi-card:hover,
         inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
 }
 
-.apple-menu-kicker {
+.stayora-menu-kicker {
     color: rgba(255, 255, 255, 0.56) !important;
     border-bottom-color: rgba(255, 255, 255, 0.1) !important;
 }
 
-.apple-menu-search-input {
+.stayora-menu-search-input {
     background: rgba(255, 255, 255, 0.1) !important;
     border: 1px solid rgba(255, 255, 255, 0.16) !important;
     border-radius: 10px !important;
@@ -405,41 +426,41 @@ a.admin-kpi-card:hover,
     font-size: 13.5px !important;
 }
 
-.apple-menu-search-input::placeholder {
+.stayora-menu-search-input::placeholder {
     color: rgba(255, 255, 255, 0.5) !important;
 }
 
-.apple-menu-search-input:focus {
+.stayora-menu-search-input:focus {
     background: rgba(255, 255, 255, 0.14) !important;
     border-color: rgba(143, 192, 234, 0.72) !important;
     outline: none !important;
 }
 
-.apple-select-option {
+.stayora-select-option {
     border-radius: 10px !important;
     background: transparent !important;
     color: rgba(255, 255, 255, 0.94) !important;
 }
 
-.apple-select-option .apple-option-title {
+.stayora-select-option .stayora-option-title {
     color: rgba(255, 255, 255, 0.94) !important;
 }
 
-.apple-select-option .apple-option-sub {
+.stayora-select-option .stayora-option-sub {
     color: rgba(255, 255, 255, 0.58) !important;
 }
 
-.apple-select-option:hover {
+.stayora-select-option:hover {
     background-color: transparent !important;
     color: #ffffff !important;
 }
 
-.apple-select-option.is-selected {
+.stayora-select-option.is-selected {
     background-color: rgba(255, 255, 255, 0.1) !important;
     color: #ffffff !important;
 }
 
-.apple-select-option.is-selected .apple-option-check {
+.stayora-select-option.is-selected .stayora-option-check {
     color: #8fc0ea !important;
 }
 
@@ -1499,8 +1520,8 @@ a.admin-kpi-card:hover,
     font-size: 14px !important;
 }
 
-/* Shared App Modals (Warm Linen Surface · Preserves .guest-confirmed-stage Apple Pay Ripple) */
-.apple-modal,
+/* Shared App Modals (Warm Linen Surface · Preserves .guest-confirmed-stage Confirmation Ripple) */
+.stayora-modal,
 .guest-cancel-modal,
 .guest-review-modal,
 .host-welcome-modal,
@@ -1520,7 +1541,7 @@ a.admin-kpi-card:hover,
 }
 
 .guest-cancel-icon,
-.apple-modal-icon {
+.stayora-modal-icon {
     background: var(--us-danger-bg) !important;
     background-image: none !important;
     border: 1px solid var(--us-danger-border) !important;
@@ -1539,7 +1560,7 @@ a.admin-kpi-card:hover,
 }
 
 .guest-cancel-btn-keep,
-.apple-modal-cancel {
+.stayora-modal-cancel {
     background-color: var(--us-raised) !important;
     color: var(--us-text-primary) !important;
     border: 1px solid var(--us-hairline) !important;
@@ -1551,12 +1572,12 @@ a.admin-kpi-card:hover,
 }
 
 .guest-cancel-btn-keep:hover,
-.apple-modal-cancel:hover {
+.stayora-modal-cancel:hover {
     background-color: var(--us-raised-hover) !important;
 }
 
 .guest-cancel-btn-confirm,
-.apple-modal-confirm {
+.stayora-modal-confirm {
     background-color: var(--us-danger) !important;
     background-image: none !important;
     color: #ffffff !important;
@@ -1569,7 +1590,7 @@ a.admin-kpi-card:hover,
 }
 
 .guest-cancel-btn-confirm:hover,
-.apple-modal-confirm:hover {
+.stayora-modal-confirm:hover {
     background-color: #991b1b !important;
     box-shadow: none !important;
 }
@@ -1733,25 +1754,25 @@ a.admin-kpi-card:hover,
         transform: translate3d(var(--btn-tx), var(--btn-ty), 0) scale(1.03) !important;
     }
 
-    .listings-section .filter-group .apple-select-trigger:hover {
+    .listings-section .filter-group .stayora-select-trigger:hover {
         background-color: transparent !important;
         transform: translateY(-1px);
     }
 
-    .listings-section .filter-group .apple-select-trigger:hover .filter-icon {
+    .listings-section .filter-group .stayora-select-trigger:hover .filter-icon {
         color: var(--us-accent) !important;
-        transform: scale(1.08);
-        background: transparent !important;
-        border-color: transparent !important;
+        background-color: rgba(27, 77, 126, 0.1) !important;
+        border-color: rgba(27, 77, 126, 0.22) !important;
+        transform: scale(1.06);
         box-shadow: none !important;
     }
 
     .listings-section .listing-card:hover {
-        transform: translate3d(0, -6px, 0) !important;
-        border-color: rgba(27, 77, 126, 0.28) !important;
+        transform: translate3d(0, -4px, 0) !important;
+        border-color: rgba(27, 77, 126, 0.26) !important;
         box-shadow:
-            0 18px 38px -14px rgba(31, 27, 22, 0.16),
-            0 4px 12px -4px rgba(27, 77, 126, 0.1) !important;
+            0 16px 34px -14px rgba(31, 27, 22, 0.14),
+            0 4px 12px -4px rgba(27, 77, 126, 0.08) !important;
     }
 
     .listings-section .listing-card:hover::after {
@@ -1759,7 +1780,7 @@ a.admin-kpi-card:hover,
     }
 
     .listings-section .listing-card:hover .listing-img {
-        transform: scale(1.06) !important;
+        transform: scale(1.045) translateZ(0) !important;
     }
 
     .listings-section .listing-card:hover .listing-title-link {
@@ -1769,12 +1790,80 @@ a.admin-kpi-card:hover,
     .listings-section .listing-card:hover .listing-explore-pill {
         background: var(--us-accent) !important;
         border-color: var(--us-accent) !important;
-        color: #ffffff !important;
+        color: #fdfbf7 !important;
         transform: translate3d(2px, 0, 0) !important;
+    }
+
+    /* Particular Stay View (/listings/:id) Smooth Editorial Hover Motion */
+    .show-page .gallery-item:hover .gallery-img {
+        transform: scale(1.035) translateZ(0) !important;
+    }
+
+    .show-page .gallery-view-all-btn:hover {
+        background: rgba(26, 22, 18, 0.94) !important;
+        border-color: rgba(215, 189, 143, 0.52) !important;
+        color: #f7f4ee !important;
+        transform: translate3d(0, -1px, 0) !important;
+        box-shadow: 0 10px 24px -10px rgba(18, 15, 12, 0.45) !important;
+    }
+
+    .show-page .room-card:hover {
+        transform: translate3d(0, -3px, 0) !important;
+        border-color: rgba(27, 77, 126, 0.24) !important;
+        box-shadow:
+            0 14px 32px -14px rgba(31, 27, 22, 0.13),
+            0 3px 10px -4px rgba(27, 77, 126, 0.07) !important;
+    }
+
+    .show-page .room-card:hover .room-main-img {
+        transform: scale(1.035) translateZ(0) !important;
+    }
+
+    .show-page .room-thumb-img:hover {
+        transform: translate3d(0, -2px, 0) scale(1.02) !important;
+        border-color: rgba(27, 77, 126, 0.36) !important;
+    }
+
+    .show-page .amenity-item:hover {
+        transform: translate3d(0, -1px, 0) !important;
+        border-color: rgba(27, 77, 126, 0.22) !important;
+        background-color: #f5f0e7 !important;
+    }
+
+    .show-page .review-card:hover {
+        transform: translate3d(0, -2px, 0) !important;
+        border-color: rgba(31, 27, 22, 0.18) !important;
+        box-shadow: 0 10px 24px -14px rgba(31, 27, 22, 0.1) !important;
+    }
+
+    .show-page .similar-stay-card:hover {
+        transform: translate3d(0, -4px, 0) !important;
+        border-color: rgba(27, 77, 126, 0.26) !important;
+        box-shadow:
+            0 16px 32px -14px rgba(31, 27, 22, 0.14),
+            0 4px 10px -4px rgba(27, 77, 126, 0.08) !important;
+    }
+
+    .show-page .similar-stay-card:hover .similar-stay-img {
+        transform: scale(1.045) translateZ(0) !important;
+    }
+
+    .show-page .similar-stay-card:hover .similar-stay-title {
+        color: var(--us-accent) !important;
+    }
+
+    .show-page .show-primary-btn:hover,
+    .show-page .room-book-btn:not(.room-book-disabled):hover {
+        transform: translate3d(0, -1px, 0) !important;
+        box-shadow: 0 8px 20px -10px rgba(27, 77, 126, 0.45) !important;
+    }
+
+    .show-page .show-save-pill:hover {
+        transform: translate3d(0, -1px, 0) !important;
     }
 }
 
-.listings-section .filter-group .apple-select-trigger {
+.listings-section .filter-group .stayora-select-trigger {
     transition:
         background-color 180ms var(--us-ease),
         transform 240ms cubic-bezier(0.22, 1.24, 0.36, 1) !important;
@@ -1790,9 +1879,13 @@ a.admin-kpi-card:hover,
 .listings-section .listings-map-back-btn:active,
 .listings-section .listings-map-browse-link:active,
 .listings-section .listings-map-preview-cta:active,
-.listings-section ~ .pagination .pagination-btn:active {
-    transform: scale(0.96) !important;
-    transition-duration: 100ms !important;
+.listings-section ~ .pagination .pagination-btn:active,
+.show-page .show-primary-btn:active,
+.show-page .room-book-btn:not(.room-book-disabled):active,
+.show-page .show-save-pill:active,
+.show-page .gallery-view-all-btn:active {
+    transform: scale(0.97) !important;
+    transition-duration: 110ms !important;
 }
 
 /* Hotel / Stay Listing Card Base & Press States on /listings */
@@ -1802,9 +1895,9 @@ a.admin-kpi-card:hover,
     --card-mx: 50%;
     --card-my: 50%;
     transition:
-        transform 340ms cubic-bezier(0.22, 1.12, 0.36, 1),
-        border-color 220ms var(--us-ease),
-        box-shadow 300ms var(--us-ease) !important;
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
 }
 
@@ -1817,16 +1910,16 @@ a.admin-kpi-card:hover,
     z-index: 2;
     background: radial-gradient(
         260px circle at var(--card-mx) var(--card-my),
-        rgba(27, 77, 126, 0.09) 0%,
-        rgba(27, 77, 126, 0.03) 44%,
-        rgba(27, 77, 126, 0) 72%
+        rgba(236, 219, 183, 0.16) 0%,
+        rgba(27, 77, 126, 0.04) 48%,
+        rgba(27, 77, 126, 0) 74%
     );
     opacity: 0;
-    transition: opacity 240ms var(--us-ease);
+    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .listings-section .listing-card:active {
-    transform: translate3d(0, -1px, 0) scale(0.992) !important;
+    transform: translate3d(0, -1px, 0) scale(0.994) !important;
     transition-duration: 120ms !important;
 }
 
@@ -1835,14 +1928,68 @@ a.admin-kpi-card:hover,
 }
 
 .listings-section .listing-card .listing-img {
-    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) !important;
     will-change: transform;
+}
+
+/* Particular Stay View (/listings/:id) Smooth Base Transitions & Editorial Surfaces */
+.show-page .gallery-view-all-btn {
+    background: rgba(26, 22, 18, 0.78) !important;
+    border: 1px solid rgba(253, 251, 247, 0.24) !important;
+    color: #fdfbf7 !important;
+    backdrop-filter: blur(12px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    transition:
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.show-page .host-avatar-fallback {
+    background: linear-gradient(145deg, #2b231d 0%, #1b1612 100%) !important;
+    color: #e6d2aa !important;
+    border: 1px solid rgba(215, 189, 143, 0.38) !important;
+    font-family: var(--us-font-display) !important;
+    font-weight: 500 !important;
+}
+
+.show-page .gallery-img,
+.show-page .room-main-img,
+.show-page .similar-stay-img {
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+}
+
+.show-page .room-card,
+.show-page .similar-stay-card,
+.show-page .review-card {
+    transition:
+        transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+}
+
+.show-page .room-thumb-img,
+.show-page .amenity-item {
+    transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.show-page .similar-stay-card:active {
+    transform: translate3d(0, -1px, 0) scale(0.994) !important;
+    transition-duration: 120ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
     .listings-section :is(button, a, .listing-card, .listing-img),
-    .listings-section ~ .pagination .pagination-btn {
+    .listings-section ~ .pagination .pagination-btn,
+    .show-page :is(button, a, .gallery-img, .room-card, .room-main-img, .room-thumb-img, .amenity-item, .review-card, .similar-stay-card, .similar-stay-img) {
         transform: none !important;
         transition: none !important;
+        animation: none !important;
     }
 }

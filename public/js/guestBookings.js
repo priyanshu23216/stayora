@@ -27,11 +27,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (scrollbarWidth > 0) {
             document.body.style.paddingRight = `${scrollbarWidth}px`;
         }
-        document.body.classList.add("apple-modal-open");
+        document.body.classList.add("stayora-modal-open");
     }
 
     function unlockBodyScroll() {
-        document.body.classList.remove("apple-modal-open");
+        document.body.classList.remove("stayora-modal-open");
         document.body.style.paddingRight = "";
     }
 
@@ -253,7 +253,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         reviewModal.hidden = false;
-        document.body.classList.add("apple-modal-open");
+        document.body.classList.add("stayora-modal-open");
 
         window.requestAnimationFrame(() => {
             reviewModal.classList.add("is-open");
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeReviewModal() {
         reviewModal.classList.remove("is-open");
-        document.body.classList.remove("apple-modal-open");
+        document.body.classList.remove("stayora-modal-open");
 
         window.setTimeout(() => {
             if (!reviewModal.classList.contains("is-open")) {

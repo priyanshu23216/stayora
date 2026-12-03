@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
         confirmBtn.disabled = false;
 
         modal.hidden = false;
-        document.body.classList.add("apple-modal-open");
+        document.body.classList.add("stayora-modal-open");
 
         window.requestAnimationFrame(() => {
             modal.classList.add("is-open");
@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function closeModal() {
         modal.classList.remove("is-open");
-        document.body.classList.remove("apple-modal-open");
+        document.body.classList.remove("stayora-modal-open");
         pendingForm = null;
 
         window.setTimeout(() => {

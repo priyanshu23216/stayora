@@ -46,13 +46,17 @@
                 : "";
         %>
         <form class="nav-search" id="navSearchForm" action="/listings" method="GET" role="search">
+            <svg class="nav-search-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
             <input
                 type="search"
                 name="city"
                 id="navSearchInput"
                 autocomplete="off"
                 class="nav-search-input"
-                placeholder="Search cities or destinations"
+                placeholder="Where to? Goa, Udaipur, Manali..."
                 aria-label="Search destinations or cities"
                 aria-autocomplete="list"
                 aria-expanded="false"
@@ -61,6 +65,7 @@
                 value="<%= searchQuery %>"
                 <% } %>
             >
+            <span class="nav-search-badge" aria-hidden="true">Pan India</span>
             <button type="submit" class="nav-search-btn" aria-label="Search">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="11" cy="11" r="7"></circle>

@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const syncBarPillToOpen = () => {
         if (!barLiquidPill) return;
         const openTrigger = filterFormEl
-            ? filterFormEl.querySelector(".filter-group.is-open .apple-select-trigger")
+            ? filterFormEl.querySelector(".filter-group.is-open .stayora-select-trigger")
             : null;
         if (openTrigger && window.innerWidth >= 768) {
             moveBarPillTo(openTrigger);
@@ -48,9 +48,9 @@ document.addEventListener("DOMContentLoaded", () => {
         for (const group of groups) {
             if (group === exceptGroup) continue;
             group.classList.remove("is-open");
-            const trigger = group.querySelector(".apple-select-trigger");
+            const trigger = group.querySelector(".stayora-select-trigger");
             if (trigger) trigger.setAttribute("aria-expanded", "false");
-            for (const opt of group.querySelectorAll(".apple-select-option.is-highlighted")) {
+            for (const opt of group.querySelectorAll(".stayora-select-option.is-highlighted")) {
                 opt.classList.remove("is-highlighted");
             }
         }
@@ -63,14 +63,14 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     for (const group of groups) {
-        const trigger = group.querySelector(".apple-select-trigger");
-        const valueEl = group.querySelector(".apple-select-value");
+        const trigger = group.querySelector(".stayora-select-trigger");
+        const valueEl = group.querySelector(".stayora-select-value");
         const hiddenInput = group.querySelector('input[type="hidden"]');
-        const options = Array.from(group.querySelectorAll(".apple-select-option"));
-        const searchInput = group.querySelector(".apple-menu-search-input");
-        const emptyEl = group.querySelector(".apple-menu-empty");
-        const menuEl = group.querySelector(".apple-select-menu");
-        const scrollWrap = group.querySelector(".apple-menu-scroll");
+        const options = Array.from(group.querySelectorAll(".stayora-select-option"));
+        const searchInput = group.querySelector(".stayora-menu-search-input");
+        const emptyEl = group.querySelector(".stayora-menu-empty");
+        const menuEl = group.querySelector(".stayora-select-menu");
+        const scrollWrap = group.querySelector(".stayora-menu-scroll");
 
         if (!trigger || !valueEl || !hiddenInput) continue;
 
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
         let menuLiquidPill = null;
         if (pillHost) {
             menuLiquidPill = document.createElement("span");
-            menuLiquidPill.className = "apple-menu-liquid-pill";
+            menuLiquidPill.className = "stayora-menu-liquid-pill";
             menuLiquidPill.setAttribute("aria-hidden", "true");
             pillHost.prepend(menuLiquidPill);
         }
@@ -340,7 +340,7 @@ document.addEventListener("DOMContentLoaded", () => {
         card.setAttribute("aria-hidden", "true");
 
         const media = document.createElement("div");
-        media.className = "skeleton-media apple-skeleton-block";
+        media.className = "skeleton-media stayora-skeleton-block";
         const badge = document.createElement("span");
         badge.className = "skeleton-badge";
         media.appendChild(badge);
@@ -349,10 +349,10 @@ document.addEventListener("DOMContentLoaded", () => {
         body.className = "skeleton-body";
 
         const title = document.createElement("div");
-        title.className = "skeleton-title apple-skeleton-block";
+        title.className = "skeleton-title stayora-skeleton-block";
 
         const subtitle = document.createElement("div");
-        subtitle.className = "skeleton-subtitle apple-skeleton-block";
+        subtitle.className = "skeleton-subtitle stayora-skeleton-block";
 
         const footer = document.createElement("div");
         footer.className = "skeleton-footer";
@@ -361,16 +361,16 @@ document.addEventListener("DOMContentLoaded", () => {
         priceStack.className = "skeleton-price-stack";
 
         const priceLabel = document.createElement("div");
-        priceLabel.className = "skeleton-price-label apple-skeleton-block";
+        priceLabel.className = "skeleton-price-label stayora-skeleton-block";
 
         const priceVal = document.createElement("div");
-        priceVal.className = "skeleton-price-val apple-skeleton-block";
+        priceVal.className = "skeleton-price-val stayora-skeleton-block";
 
         priceStack.appendChild(priceLabel);
         priceStack.appendChild(priceVal);
 
         const pill = document.createElement("div");
-        pill.className = "skeleton-pill-btn apple-skeleton-block";
+        pill.className = "skeleton-pill-btn stayora-skeleton-block";
 
         footer.appendChild(priceStack);
         footer.appendChild(pill);

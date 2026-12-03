@@ -16,13 +16,13 @@
     function createSpinner(size) {
         const spinner = document.createElement("span");
         const sizeClass =
-            size === "sm" || size === "lg" ? `apple-spinner-${size}` : "apple-spinner-md";
-        spinner.className = `apple-spinner ${sizeClass}`;
+            size === "sm" || size === "lg" ? `stayora-spinner-${size}` : "stayora-spinner-md";
+        spinner.className = `stayora-spinner ${sizeClass}`;
         spinner.setAttribute("aria-hidden", "true");
 
         for (let i = 0; i < 12; i += 1) {
             const tick = document.createElement("span");
-            tick.className = "apple-spinner-tick";
+            tick.className = "stayora-spinner-tick";
             spinner.appendChild(tick);
         }
 
@@ -36,19 +36,19 @@
         }
         button.disabled = true;
         button.setAttribute("aria-busy", "true");
-        button.classList.add("is-apple-loading");
+        button.classList.add("is-stayora-loading");
         button.textContent = "";
         button.appendChild(createSpinner(size || "sm"));
 
         const textSpan = document.createElement("span");
-        textSpan.className = "apple-btn-loading-text";
+        textSpan.className = "stayora-btn-loading-text";
         textSpan.textContent = label || "Loading...";
         button.appendChild(textSpan);
     }
 
     function clearButtonLoading(button) {
         if (!button) return;
-        button.classList.remove("is-apple-loading", "is-loading");
+        button.classList.remove("is-stayora-loading", "is-loading");
         button.disabled = false;
         button.removeAttribute("aria-busy");
         if (button.dataset.stayoraOriginalHtml !== undefined) {
@@ -58,7 +58,7 @@
     }
 
     function clearAllLoadingButtons() {
-        document.querySelectorAll(".is-apple-loading").forEach((btn) => {
+        document.querySelectorAll(".is-stayora-loading").forEach((btn) => {
             clearButtonLoading(btn);
         });
     }
@@ -436,7 +436,7 @@
                 (event.submitter && event.submitter.tagName === "BUTTON" ? event.submitter : null) ||
                 form.querySelector('button[type="submit"]:not(:disabled)');
 
-            if (!submitBtn || submitBtn.classList.contains("is-apple-loading")) return;
+            if (!submitBtn || submitBtn.classList.contains("is-stayora-loading")) return;
             if (submitBtn.classList.contains("nav-search-btn")) return;
 
             const config = resolveFormLoadingConfig(form, submitBtn);

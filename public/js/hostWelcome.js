@@ -15,11 +15,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (scrollbarWidth > 0) {
             document.body.style.paddingRight = `${scrollbarWidth}px`;
         }
-        document.body.classList.add("apple-modal-open");
+        document.body.classList.add("stayora-modal-open");
     }
 
     function unlockBodyScroll() {
-        document.body.classList.remove("apple-modal-open");
+        document.body.classList.remove("stayora-modal-open");
         document.body.style.paddingRight = "";
     }
 

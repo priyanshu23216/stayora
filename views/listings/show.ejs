@@ -173,7 +173,7 @@
                     <div>
                         <span class="summary-from">Starting from</span>
                         <div class="summary-price">
-                            &#8377;<%= property.price_per_night %>
+                            &#8377;<%= Number(property.price_per_night).toLocaleString("en-IN") %>
                             <span class="summary-night">/ night</span>
                         </div>
                     </div>
@@ -267,7 +267,7 @@
                                 </div>
 
                                 <div class="room-price-box">
-                                    <span class="room-price">&#8377;<%= room.PRICE_PER_NIGHT %></span>
+                                    <span class="room-price">&#8377;<%= Number(room.PRICE_PER_NIGHT).toLocaleString("en-IN") %></span>
                                     <span class="room-per-night">per night</span>
                                 </div>
                             </div>
@@ -463,7 +463,7 @@
 </div>
 
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/css/apple-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
+<link rel="stylesheet" href="/css/stayora-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
 <script src="/vendor/leaflet/leaflet.js" defer></script>
 <script src="/js/showMap.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/showGallery.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>

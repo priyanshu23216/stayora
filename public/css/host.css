@@ -7,8 +7,8 @@ body:has(.host-page) {
     max-width: 1140px;
     margin: 0 auto;
     padding: 32px 16px 88px;
-    font-family: var(--apple-font-text);
-    color: var(--apple-on-surface);
+    font-family: var(--stayora-font-text);
+    color: var(--stayora-on-surface);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -65,7 +65,7 @@ body:has(.host-page) {
 }
 
 .host-title {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: clamp(28px, 3.8vw, 42px);
     font-weight: 700;
     letter-spacing: -0.032em;
@@ -86,7 +86,7 @@ body:has(.host-page) {
     align-items: center;
     justify-content: center;
     gap: 6px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -120,12 +120,12 @@ body:has(.host-page) {
 }
 
 .host-empty h2 {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 24px;
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 8px;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-empty p {
@@ -197,7 +197,7 @@ body:has(.host-page) {
     text-transform: capitalize;
     padding: 4px 10px;
     border-radius: 9999px;
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     color: #6e6e73;
 }
 
@@ -223,7 +223,7 @@ body:has(.host-page) {
 }
 
 .host-card {
-    background-color: var(--apple-neutral);
+    background-color: var(--stayora-neutral);
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 22px;
     padding: 24px 20px;
@@ -231,12 +231,12 @@ body:has(.host-page) {
 }
 
 .host-card-title {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 20px;
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 18px;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-card-hint {
@@ -280,11 +280,11 @@ body:has(.host-page) {
 .host-field select,
 .host-field textarea {
     width: 100%;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 15px;
     font-weight: 500;
-    color: var(--apple-on-surface);
-    background-color: var(--apple-surface);
+    color: var(--stayora-on-surface);
+    background-color: var(--stayora-surface);
     border: 1px solid rgba(0, 0, 0, 0.09);
     border-radius: 14px;
     padding: 13px 16px;
@@ -326,18 +326,18 @@ body:has(.host-page) {
 .host-field select:focus,
 .host-field textarea:focus {
     outline: none;
-    background-color: var(--apple-neutral);
-    border-color: var(--apple-primary);
+    background-color: var(--stayora-neutral);
+    border-color: var(--stayora-primary);
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
 }
 
 .host-file-input {
     width: 100%;
     padding: 14px 16px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     color: #6e6e73;
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     border: 1.5px dashed rgba(0, 0, 0, 0.18);
     border-radius: 16px;
     cursor: pointer;
@@ -346,16 +346,16 @@ body:has(.host-page) {
 }
 
 .host-file-input:hover {
-    border-color: var(--apple-primary);
+    border-color: var(--stayora-primary);
     background-color: rgba(0, 113, 227, 0.04);
 }
 
 .host-file-input::file-selector-button {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13px;
     font-weight: 600;
-    color: var(--apple-neutral);
-    background-color: var(--apple-tertiary);
+    color: var(--stayora-neutral);
+    background-color: var(--stayora-tertiary);
     border: none;
     border-radius: 9999px;
     padding: 8px 16px;
@@ -365,7 +365,7 @@ body:has(.host-page) {
 }
 
 .host-file-input::file-selector-button:hover {
-    background-color: var(--apple-primary);
+    background-color: var(--stayora-primary);
 }
 
 .host-preview-single:not(:empty) {
@@ -413,11 +413,11 @@ body:has(.host-page) {
     gap: 8px;
     padding: 10px 16px;
     border-radius: 9999px;
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     border: 1px solid rgba(0, 0, 0, 0.08);
     font-size: 13.5px;
     font-weight: 500;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
     cursor: pointer;
     user-select: none;
     transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
@@ -430,12 +430,12 @@ body:has(.host-page) {
 
 .host-amenity-chip:has(input:checked) {
     background-color: rgba(0, 113, 227, 0.1);
-    border-color: var(--apple-primary);
-    color: var(--apple-primary);
+    border-color: var(--stayora-primary);
+    color: var(--stayora-primary);
 }
 
 .host-amenity-chip input {
-    accent-color: var(--apple-primary);
+    accent-color: var(--stayora-primary);
     width: 15px;
     height: 15px;
     cursor: pointer;
@@ -460,17 +460,17 @@ body:has(.host-page) {
 }
 
 .host-cancel-btn:hover {
-    background-color: var(--apple-surface);
-    color: var(--apple-on-surface);
+    background-color: var(--stayora-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-submit-btn {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
-    color: var(--apple-neutral);
-    background-color: var(--apple-primary);
+    color: var(--stayora-neutral);
+    background-color: var(--stayora-primary);
     border: none;
     border-radius: 9999px;
     padding: 14px 32px;
@@ -480,7 +480,7 @@ body:has(.host-page) {
 }
 
 .host-submit-btn:hover {
-    background-color: var(--apple-secondary);
+    background-color: var(--stayora-secondary);
     box-shadow: 0 8px 22px rgba(0, 113, 227, 0.32);
 }
 
@@ -549,11 +549,11 @@ body:has(.host-page) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     font-weight: 600;
-    color: var(--apple-neutral);
-    background-color: var(--apple-primary);
+    color: var(--stayora-neutral);
+    background-color: var(--stayora-primary);
     text-decoration: none;
     padding: 11px 22px;
     border-radius: 9999px;
@@ -563,7 +563,7 @@ body:has(.host-page) {
 }
 
 .host-edit-btn:hover {
-    background-color: var(--apple-secondary);
+    background-color: var(--stayora-secondary);
     box-shadow: 0 8px 20px rgba(0, 113, 227, 0.28);
 }
 
@@ -572,10 +572,10 @@ body:has(.host-page) {
 }
 
 .host-delete-btn {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     font-weight: 600;
-    color: var(--apple-error);
+    color: var(--stayora-error);
     background-color: #fff1f2;
     border: 1px solid rgba(215, 0, 21, 0.2);
     border-radius: 9999px;
@@ -586,9 +586,9 @@ body:has(.host-page) {
 }
 
 .host-delete-btn:hover {
-    background-color: var(--apple-error);
-    border-color: var(--apple-error);
-    color: var(--apple-neutral);
+    background-color: var(--stayora-error);
+    border-color: var(--stayora-error);
+    color: var(--stayora-neutral);
 }
 
 .host-media-section {
@@ -603,7 +603,7 @@ body:has(.host-page) {
     height: clamp(240px, 42vw, 440px);
     border-radius: 22px;
     overflow: hidden;
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
@@ -644,11 +644,11 @@ body:has(.host-page) {
 }
 
 .host-subheading {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 15px;
     font-weight: 600;
     margin: 0 0 12px;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-amenity-tag {
@@ -656,11 +656,11 @@ body:has(.host-page) {
     align-items: center;
     padding: 7px 14px;
     border-radius: 9999px;
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     border: 1px solid rgba(0, 0, 0, 0.07);
     font-size: 13px;
     font-weight: 500;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-spec-list {
@@ -695,7 +695,7 @@ body:has(.host-page) {
 }
 
 .host-spec-val {
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
     font-weight: 600;
 }
 
@@ -725,7 +725,7 @@ body:has(.host-page) {
 }
 
 .host-rooms-empty {
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     border: 1px solid rgba(0, 0, 0, 0.05);
     border-radius: 18px;
     padding: 36px 20px;
@@ -753,7 +753,7 @@ body:has(.host-page) {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
-    background-color: var(--apple-surface);
+    background-color: var(--stayora-surface);
     border: 1px solid rgba(0, 0, 0, 0.06);
     border-radius: 20px;
     padding: 16px;
@@ -796,12 +796,12 @@ body:has(.host-page) {
 }
 
 .host-room-name {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.02em;
     margin: 0 0 4px;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-room-price {
@@ -809,7 +809,7 @@ body:has(.host-page) {
     font-size: 16px;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
 }
 
 .host-room-price span {
@@ -828,11 +828,11 @@ body:has(.host-page) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13px;
     font-weight: 600;
-    color: var(--apple-primary);
-    background-color: var(--apple-neutral);
+    color: var(--stayora-primary);
+    background-color: var(--stayora-neutral);
     border: 1px solid rgba(0, 113, 227, 0.28);
     border-radius: 9999px;
     padding: 7px 16px;
@@ -841,17 +841,17 @@ body:has(.host-page) {
 }
 
 .host-room-edit-btn:hover {
-    background-color: var(--apple-primary);
-    border-color: var(--apple-primary);
-    color: var(--apple-neutral);
+    background-color: var(--stayora-primary);
+    border-color: var(--stayora-primary);
+    color: var(--stayora-neutral);
 }
 
 .host-room-delete-btn {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13px;
     font-weight: 600;
-    color: var(--apple-error);
-    background-color: var(--apple-neutral);
+    color: var(--stayora-error);
+    background-color: var(--stayora-neutral);
     border: 1px solid rgba(215, 0, 21, 0.24);
     border-radius: 9999px;
     padding: 7px 16px;
@@ -860,9 +860,9 @@ body:has(.host-page) {
 }
 
 .host-room-delete-btn:hover {
-    background-color: var(--apple-error);
-    border-color: var(--apple-error);
-    color: var(--apple-neutral);
+    background-color: var(--stayora-error);
+    border-color: var(--stayora-error);
+    color: var(--stayora-neutral);
 }
 
 .host-room-desc {
@@ -882,7 +882,7 @@ body:has(.host-page) {
     font-size: 12px;
     font-weight: 600;
     color: #424245;
-    background-color: var(--apple-neutral);
+    background-color: var(--stayora-neutral);
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 9999px;
     padding: 5px 12px;
@@ -920,11 +920,11 @@ body:has(.host-page) {
     }
 }
 
-body.apple-modal-open {
+body.stayora-modal-open {
     overflow: hidden;
 }
 
-.apple-modal-backdrop {
+.stayora-modal-backdrop {
     position: fixed;
     inset: 0;
     z-index: 2000;
@@ -939,15 +939,15 @@ body.apple-modal-open {
     transition: opacity 0.2s ease;
 }
 
-.apple-modal-backdrop[hidden] {
+.stayora-modal-backdrop[hidden] {
     display: none;
 }
 
-.apple-modal-backdrop.is-open {
+.stayora-modal-backdrop.is-open {
     opacity: 1;
 }
 
-.apple-modal {
+.stayora-modal {
     width: 100%;
     max-width: 400px;
     background-color: rgba(255, 255, 255, 0.96);
@@ -961,56 +961,56 @@ body.apple-modal-open {
     transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
-.apple-modal-backdrop.is-open .apple-modal {
+.stayora-modal-backdrop.is-open .stayora-modal {
     transform: scale(1) translateY(0);
     opacity: 1;
 }
 
-.apple-modal-icon {
+.stayora-modal-icon {
     width: 54px;
     height: 54px;
     margin: 0 auto 16px;
     border-radius: 50%;
     background-color: #fff1f2;
-    color: var(--apple-error);
+    color: var(--stayora-error);
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-.apple-modal-icon svg {
+.stayora-modal-icon svg {
     width: 24px;
     height: 24px;
 }
 
-.apple-modal-title {
-    font-family: var(--apple-font-display);
+.stayora-modal-title {
+    font-family: var(--stayora-font-display);
     font-size: 20px;
     font-weight: 650;
     letter-spacing: -0.025em;
     line-height: 1.25;
     margin: 0 0 8px;
-    color: var(--apple-on-surface);
+    color: var(--stayora-on-surface);
     word-break: break-word;
 }
 
-.apple-modal-desc {
-    font-family: var(--apple-font-text);
+.stayora-modal-desc {
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     line-height: 1.5;
     color: #6e6e73;
     margin: 0 0 24px;
 }
 
-.apple-modal-actions {
+.stayora-modal-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
-.apple-modal-cancel,
-.apple-modal-confirm {
-    font-family: var(--apple-font-text);
+.stayora-modal-cancel,
+.stayora-modal-confirm {
+    font-family: var(--stayora-font-text);
     font-size: 14.5px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -1021,33 +1021,33 @@ body.apple-modal-open {
     transition: background-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
 }
 
-.apple-modal-cancel {
-    color: var(--apple-on-surface);
-    background-color: var(--apple-surface);
+.stayora-modal-cancel {
+    color: var(--stayora-on-surface);
+    background-color: var(--stayora-surface);
 }
 
-.apple-modal-cancel:hover {
+.stayora-modal-cancel:hover {
     background-color: #e8e8ed;
 }
 
-.apple-modal-cancel:focus-visible {
+.stayora-modal-cancel:focus-visible {
     outline: none;
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.22);
 }
 
-.apple-modal-confirm {
-    color: var(--apple-neutral);
-    background-color: var(--apple-error);
+.stayora-modal-confirm {
+    color: var(--stayora-neutral);
+    background-color: var(--stayora-error);
     box-shadow: 0 4px 14px rgba(215, 0, 21, 0.24);
 }
 
-.apple-modal-confirm:hover {
+.stayora-modal-confirm:hover {
     background-color: #b80012;
     box-shadow: 0 6px 18px rgba(215, 0, 21, 0.32);
 }
 
-.apple-modal-confirm:active,
-.apple-modal-cancel:active {
+.stayora-modal-confirm:active,
+.stayora-modal-cancel:active {
     transform: scale(0.97);
 }
 
@@ -1063,7 +1063,7 @@ body.apple-modal-open {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -1096,7 +1096,7 @@ body.apple-modal-open {
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     color: #ffffff;
-    background-color: var(--apple-primary);
+    background-color: var(--stayora-primary);
     border-radius: 9999px;
 }
 
@@ -1134,7 +1134,7 @@ body.apple-modal-open {
 }
 
 .host-filter-select {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13.5px;
     font-weight: 600;
     color: #1d1d1f;
@@ -1160,8 +1160,8 @@ body.apple-modal-open {
 
 .host-filter-select:focus {
     outline: none;
-    background-color: var(--apple-neutral);
-    border-color: var(--apple-primary);
+    background-color: var(--stayora-neutral);
+    border-color: var(--stayora-primary);
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
 }
 
@@ -1172,7 +1172,7 @@ body.apple-modal-open {
 }
 
 .host-booking-title-link:hover {
-    color: var(--apple-primary);
+    color: var(--stayora-primary);
 }
 
 .host-price-cancelled {
@@ -1200,7 +1200,7 @@ body.apple-modal-open {
     justify-content: center;
     font-size: 13.5px;
     font-weight: 600;
-    color: var(--apple-primary);
+    color: var(--stayora-primary);
     background-color: rgba(0, 113, 227, 0.08);
     text-decoration: none;
     padding: 9px 18px;
@@ -1209,11 +1209,11 @@ body.apple-modal-open {
 }
 
 .host-contact-guest-btn:hover {
-    background-color: var(--apple-primary);
+    background-color: var(--stayora-primary);
     color: #ffffff;
 }
 
-.apple-modal-confirm:disabled {
+.stayora-modal-confirm:disabled {
     opacity: 0.65;
     cursor: not-allowed;
     box-shadow: none;
@@ -1348,7 +1348,7 @@ body.apple-modal-open {
 .host-welcome-eyebrow {
     display: inline-block;
     margin: 0 0 8px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -1358,7 +1358,7 @@ body.apple-modal-open {
 
 .host-welcome-title {
     margin: 0 0 8px;
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 23px;
     font-weight: 650;
     line-height: 1.2;
@@ -1369,7 +1369,7 @@ body.apple-modal-open {
 .host-welcome-subtitle {
     margin: 0 auto 22px;
     max-width: 360px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13.5px;
     line-height: 1.52;
     color: #6e6e73;
@@ -1434,7 +1434,7 @@ body.apple-modal-open {
 
 .host-welcome-step-text h3 {
     margin: 0 0 2px;
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.3;
@@ -1444,7 +1444,7 @@ body.apple-modal-open {
 
 .host-welcome-step-text p {
     margin: 0;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 12.5px;
     line-height: 1.45;
     color: #6e6e73;
@@ -1458,7 +1458,7 @@ body.apple-modal-open {
 
 .host-welcome-btn-secondary,
 .host-welcome-btn-primary {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14px;
     font-weight: 500;
     letter-spacing: -0.01em;

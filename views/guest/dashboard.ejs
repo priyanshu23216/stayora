@@ -193,14 +193,14 @@
 
 <div
     id="cancelBookingModal"
-    class="apple-modal-backdrop guest-cancel-backdrop"
+    class="stayora-modal-backdrop guest-cancel-backdrop"
     role="dialog"
     aria-modal="true"
     aria-labelledby="cancelModalTitle"
     aria-describedby="cancelModalProperty"
     hidden
 >
-    <div class="apple-modal guest-cancel-modal">
+    <div class="stayora-modal guest-cancel-modal">
         <div class="guest-cancel-grabber" aria-hidden="true"></div>
 
         <button
@@ -270,17 +270,17 @@
 
 <div
     id="reviewBookingModal"
-    class="apple-modal-backdrop"
+    class="stayora-modal-backdrop"
     role="dialog"
     aria-modal="true"
     aria-labelledby="reviewModalTitle"
     hidden
 >
-    <div class="apple-modal guest-review-modal">
+    <div class="stayora-modal guest-review-modal">
         <div class="guest-review-icon" aria-hidden="true">&#9733;</div>
 
-        <h2 id="reviewModalTitle" class="apple-modal-title">Rate your stay</h2>
-        <p id="reviewModalProperty" class="apple-modal-desc"></p>
+        <h2 id="reviewModalTitle" class="stayora-modal-title">Rate your stay</h2>
+        <p id="reviewModalProperty" class="stayora-modal-desc"></p>
 
         <form id="reviewBookingForm" method="POST" action="">
             <input type="hidden" name="_csrf" value="<%= csrfToken %>">
@@ -313,8 +313,8 @@
                 <span id="reviewCharCount" class="review-char-count">0 / 1000</span>
             </div>
 
-            <div class="apple-modal-actions">
-                <button type="button" id="reviewModalCancelBtn" class="apple-modal-cancel">Cancel</button>
+            <div class="stayora-modal-actions">
+                <button type="button" id="reviewModalCancelBtn" class="stayora-modal-cancel">Cancel</button>
                 <button type="submit" id="reviewModalSubmitBtn" class="guest-review-submit-btn">Submit Review</button>
             </div>
         </form>
@@ -324,14 +324,14 @@
 <% if (typeof bookingConfirmed !== "undefined" && bookingConfirmed) { %>
 <div
     id="bookingConfirmedModal"
-    class="apple-modal-backdrop guest-cancel-backdrop guest-confirmed-backdrop"
+    class="stayora-modal-backdrop guest-cancel-backdrop guest-confirmed-backdrop"
     role="dialog"
     aria-modal="true"
     aria-labelledby="confirmedModalTitle"
     aria-describedby="confirmedModalSubtitle"
     hidden
 >
-    <div class="apple-modal guest-cancel-modal guest-confirmed-modal">
+    <div class="stayora-modal guest-cancel-modal guest-confirmed-modal">
         <div class="guest-cancel-grabber" aria-hidden="true"></div>
 
         <button

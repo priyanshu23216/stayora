@@ -607,14 +607,14 @@
     border-radius: var(--us-radius-card, 16px);
     overflow: hidden;
     box-shadow: var(--us-shadow-float, 0 8px 24px rgba(31, 27, 22, 0.08));
-    animation: appleMapPreviewIn 220ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+    animation: stayoraMapPreviewIn 220ms var(--us-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
 }
 
 .listings-map-preview[hidden] {
     display: none;
 }
 
-@keyframes appleMapPreviewIn {
+@keyframes stayoraMapPreviewIn {
     from {
         opacity: 0;
         transform: translate3d(0, 10px, 0);

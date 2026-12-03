@@ -6,36 +6,36 @@
    ========================================================================== */
 
 /* 1. Inline Activity Spinner (Buttons & Status Bar) */
-.apple-spinner {
+.stayora-spinner {
     position: relative;
     display: inline-block;
-    width: var(--apple-spinner-size, 16px);
-    height: var(--apple-spinner-size, 16px);
+    width: var(--stayora-spinner-size, 16px);
+    height: var(--stayora-spinner-size, 16px);
     flex-shrink: 0;
     color: currentColor;
     vertical-align: middle;
 }
 
-.apple-spinner-sm {
-    --apple-spinner-size: 14px;
+.stayora-spinner-sm {
+    --stayora-spinner-size: 14px;
 }
 
-.apple-spinner-md {
-    --apple-spinner-size: 16px;
+.stayora-spinner-md {
+    --stayora-spinner-size: 16px;
 }
 
-.apple-spinner-lg {
-    --apple-spinner-size: 20px;
+.stayora-spinner-lg {
+    --stayora-spinner-size: 20px;
 }
 
-.apple-spinner-tick {
+.stayora-spinner-tick {
     position: absolute;
     inset: 0;
     opacity: 0.16;
-    animation: appleSpinnerFade 0.96s linear infinite;
+    animation: stayoraSpinnerFade 0.96s linear infinite;
 }
 
-.apple-spinner-tick::before {
+.stayora-spinner-tick::before {
     content: "";
     display: block;
     width: 11%;
@@ -45,20 +45,20 @@
     background-color: currentColor;
 }
 
-.apple-spinner-tick:nth-child(1) { transform: rotate(0deg); animation-delay: -0.88s; }
-.apple-spinner-tick:nth-child(2) { transform: rotate(30deg); animation-delay: -0.80s; }
-.apple-spinner-tick:nth-child(3) { transform: rotate(60deg); animation-delay: -0.72s; }
-.apple-spinner-tick:nth-child(4) { transform: rotate(90deg); animation-delay: -0.64s; }
-.apple-spinner-tick:nth-child(5) { transform: rotate(120deg); animation-delay: -0.56s; }
-.apple-spinner-tick:nth-child(6) { transform: rotate(150deg); animation-delay: -0.48s; }
-.apple-spinner-tick:nth-child(7) { transform: rotate(180deg); animation-delay: -0.40s; }
-.apple-spinner-tick:nth-child(8) { transform: rotate(210deg); animation-delay: -0.32s; }
-.apple-spinner-tick:nth-child(9) { transform: rotate(240deg); animation-delay: -0.24s; }
-.apple-spinner-tick:nth-child(10) { transform: rotate(270deg); animation-delay: -0.16s; }
-.apple-spinner-tick:nth-child(11) { transform: rotate(300deg); animation-delay: -0.08s; }
-.apple-spinner-tick:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
+.stayora-spinner-tick:nth-child(1) { transform: rotate(0deg); animation-delay: -0.88s; }
+.stayora-spinner-tick:nth-child(2) { transform: rotate(30deg); animation-delay: -0.80s; }
+.stayora-spinner-tick:nth-child(3) { transform: rotate(60deg); animation-delay: -0.72s; }
+.stayora-spinner-tick:nth-child(4) { transform: rotate(90deg); animation-delay: -0.64s; }
+.stayora-spinner-tick:nth-child(5) { transform: rotate(120deg); animation-delay: -0.56s; }
+.stayora-spinner-tick:nth-child(6) { transform: rotate(150deg); animation-delay: -0.48s; }
+.stayora-spinner-tick:nth-child(7) { transform: rotate(180deg); animation-delay: -0.40s; }
+.stayora-spinner-tick:nth-child(8) { transform: rotate(210deg); animation-delay: -0.32s; }
+.stayora-spinner-tick:nth-child(9) { transform: rotate(240deg); animation-delay: -0.24s; }
+.stayora-spinner-tick:nth-child(10) { transform: rotate(270deg); animation-delay: -0.16s; }
+.stayora-spinner-tick:nth-child(11) { transform: rotate(300deg); animation-delay: -0.08s; }
+.stayora-spinner-tick:nth-child(12) { transform: rotate(330deg); animation-delay: 0s; }
 
-@keyframes appleSpinnerFade {
+@keyframes stayoraSpinnerFade {
     0% {
         opacity: 1;
     }
@@ -67,7 +67,7 @@
     }
 }
 
-.is-apple-loading {
+.is-stayora-loading {
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
@@ -77,12 +77,12 @@
     pointer-events: none;
 }
 
-.is-apple-loading .booking-btn-spinner,
-.is-apple-loading .guest-btn-spinner {
+.is-stayora-loading .booking-btn-spinner,
+.is-stayora-loading .guest-btn-spinner {
     display: none !important;
 }
 
-.apple-btn-loading-text {
+.stayora-btn-loading-text {
     display: inline-block;
     line-height: 1.2;
 }
@@ -147,7 +147,7 @@
     transform: translate3d(-50%, 0, 0);
 }
 
-.stayora-status-pill .apple-spinner {
+.stayora-status-pill .stayora-spinner {
     color: var(--us-accent, #1b4d7e);
 }
 
@@ -211,7 +211,7 @@
     }
 }
 
-.apple-skeleton-block {
+.stayora-skeleton-block {
     background: linear-gradient(
         105deg,
         #efe9df 28%,
@@ -449,7 +449,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
         display: none !important;
     }
 
-    .apple-skeleton-block {
+    .stayora-skeleton-block {
         animation: none;
         background: #efe9df;
     }

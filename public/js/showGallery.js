@@ -25,19 +25,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const lightbox = document.createElement("div");
-    lightbox.className = "apple-lightbox";
+    lightbox.className = "stayora-lightbox";
     lightbox.setAttribute("role", "dialog");
     lightbox.setAttribute("aria-modal", "true");
     lightbox.setAttribute("aria-label", "Fullscreen photo viewer");
     lightbox.setAttribute("aria-hidden", "true");
 
     lightbox.innerHTML = `
-        <div class="apple-lb-topbar">
-            <div class="apple-lb-meta">
-                <span class="apple-lb-counter" id="appleLbCounter">1 / 1</span>
-                <span class="apple-lb-caption" id="appleLbCaption"></span>
+        <div class="stayora-lb-topbar">
+            <div class="stayora-lb-meta">
+                <span class="stayora-lb-counter" id="stayoraLbCounter">1 / 1</span>
+                <span class="stayora-lb-caption" id="stayoraLbCaption"></span>
             </div>
-            <button type="button" class="apple-lb-close" id="appleLbClose" aria-label="Close fullscreen viewer">
+            <button type="button" class="stayora-lb-close" id="stayoraLbClose" aria-label="Close fullscreen viewer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -45,37 +45,37 @@ document.addEventListener("DOMContentLoaded", () => {
             </button>
         </div>
 
-        <div class="apple-lb-stage" id="appleLbStage">
-            <button type="button" class="apple-lb-nav apple-lb-prev" id="appleLbPrev" aria-label="Previous photo">
+        <div class="stayora-lb-stage" id="stayoraLbStage">
+            <button type="button" class="stayora-lb-nav stayora-lb-prev" id="stayoraLbPrev" aria-label="Previous photo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </button>
 
-            <figure class="apple-lb-figure">
-                <img src="" alt="" class="apple-lb-img" id="appleLbImg">
+            <figure class="stayora-lb-figure">
+                <img src="" alt="" class="stayora-lb-img" id="stayoraLbImg">
             </figure>
 
-            <button type="button" class="apple-lb-nav apple-lb-next" id="appleLbNext" aria-label="Next photo">
+            <button type="button" class="stayora-lb-nav stayora-lb-next" id="stayoraLbNext" aria-label="Next photo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
             </button>
         </div>
 
-        <div class="apple-lb-strip" id="appleLbStrip" aria-label="Photo thumbnails"></div>
+        <div class="stayora-lb-strip" id="stayoraLbStrip" aria-label="Photo thumbnails"></div>
     `;
 
     document.body.appendChild(lightbox);
 
-    const counterEl = document.getElementById("appleLbCounter");
-    const captionEl = document.getElementById("appleLbCaption");
-    const closeBtn = document.getElementById("appleLbClose");
-    const stageEl = document.getElementById("appleLbStage");
-    const prevBtn = document.getElementById("appleLbPrev");
-    const nextBtn = document.getElementById("appleLbNext");
-    const mainImg = document.getElementById("appleLbImg");
-    const stripEl = document.getElementById("appleLbStrip");
+    const counterEl = document.getElementById("stayoraLbCounter");
+    const captionEl = document.getElementById("stayoraLbCaption");
+    const closeBtn = document.getElementById("stayoraLbClose");
+    const stageEl = document.getElementById("stayoraLbStage");
+    const prevBtn = document.getElementById("stayoraLbPrev");
+    const nextBtn = document.getElementById("stayoraLbNext");
+    const mainImg = document.getElementById("stayoraLbImg");
+    const stripEl = document.getElementById("stayoraLbStrip");
 
     let currentPhotos = [];
     let currentIndex = 0;
@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
         currentPhotos.forEach((photo, idx) => {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "apple-lb-thumb";
+            btn.className = "stayora-lb-thumb";
             btn.setAttribute("aria-label", `View photo ${idx + 1}`);
             if (idx === currentIndex) btn.classList.add("is-active");
 
@@ -140,7 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
         prevBtn.hidden = !hasMultiple;
         nextBtn.hidden = !hasMultiple;
 
-        const thumbs = stripEl.querySelectorAll(".apple-lb-thumb");
+        const thumbs = stripEl.querySelectorAll(".stayora-lb-thumb");
         thumbs.forEach((thumb, idx) => {
             const active = idx === currentIndex;
             thumb.classList.toggle("is-active", active);
@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     stageEl.addEventListener("click", (event) => {
-        if (event.target === stageEl || event.target.classList.contains("apple-lb-figure")) {
+        if (event.target === stageEl || event.target.classList.contains("stayora-lb-figure")) {
             closeLightbox();
         }
     });

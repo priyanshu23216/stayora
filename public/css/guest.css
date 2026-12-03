@@ -4,7 +4,7 @@ body:has(.guest-page) {
         #f5f5f7;
 }
 
-@keyframes appleBookingRise {
+@keyframes stayoraBookingRise {
     from {
         opacity: 0;
         transform: translate3d(0, 14px, 0);
@@ -20,8 +20,8 @@ body:has(.guest-page) {
     max-width: 1160px;
     margin: 0 auto;
     padding: 32px 20px 92px;
-    font-family: var(--apple-font-text);
-    color: var(--apple-on-surface);
+    font-family: var(--stayora-font-text);
+    color: var(--stayora-on-surface);
     -webkit-font-smoothing: antialiased;
 }
 
@@ -32,7 +32,7 @@ body:has(.guest-page) {
     justify-content: space-between;
     gap: 18px;
     margin-bottom: 28px;
-    animation: appleBookingRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: stayoraBookingRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .guest-eyebrow {
@@ -51,7 +51,7 @@ body:has(.guest-page) {
 }
 
 .guest-title {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: clamp(30px, 4.2vw, 44px);
     font-weight: 600;
     letter-spacing: -0.022em;
@@ -74,7 +74,7 @@ body:has(.guest-page) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14.5px;
     font-weight: 500;
     letter-spacing: -0.012em;
@@ -89,9 +89,9 @@ body:has(.guest-page) {
         0 8px 20px -4px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
     transition:
-        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-explore-btn:hover,
@@ -131,11 +131,11 @@ body:has(.guest-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 12px 28px -12px rgba(15, 23, 42, 0.06);
-    animation: appleBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: stayoraBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     transition:
-        transform 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.38s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        transform 0.38s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.38s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-kpi-card:nth-child(2) { animation-delay: 0.04s; }
@@ -164,7 +164,7 @@ body:has(.guest-page) {
 }
 
 .guest-kpi-value {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: clamp(28px, 3.2vw, 36px);
     font-weight: 600;
     letter-spacing: -0.026em;
@@ -174,7 +174,7 @@ body:has(.guest-page) {
 }
 
 .guest-kpi-upcoming .guest-kpi-value {
-    color: var(--apple-primary);
+    color: var(--stayora-primary);
 }
 
 .guest-kpi-completed .guest-kpi-value {
@@ -182,7 +182,7 @@ body:has(.guest-page) {
 }
 
 .guest-kpi-cancelled .guest-kpi-value {
-    color: var(--apple-error);
+    color: var(--stayora-error);
 }
 
 .guest-tabs-wrap {
@@ -218,10 +218,10 @@ body:has(.guest-page) {
     border-radius: 9999px;
     white-space: nowrap;
     transition:
-        background-color 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.22s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .guest-tab:hover {
@@ -273,7 +273,7 @@ body:has(.guest-page) {
 
 .guest-empty h2 {
     margin: 0 0 10px;
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 24px;
     font-weight: 600;
     letter-spacing: -0.022em;
@@ -303,11 +303,11 @@ body:has(.guest-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 14px 34px -14px rgba(15, 23, 42, 0.07);
-    animation: appleBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation: stayoraBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     transition:
-        transform 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.42s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.28s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        transform 0.42s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.42s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-bookings-list .guest-booking-card:nth-child(2) { animation-delay: 0.05s; }
@@ -346,8 +346,8 @@ body:has(.guest-page) {
     height: 100%;
     object-fit: cover;
     display: block;
-    animation: stayoraImgFade 0.45s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
-    transition: transform 0.72s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+    animation: stayoraImgFade 0.45s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
+    transition: transform 0.72s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-booking-card:hover .guest-booking-img {
@@ -384,7 +384,7 @@ body:has(.guest-page) {
 .guest-status-confirmed,
 .guest-status-pending {
     background-color: rgba(255, 255, 255, 0.9);
-    color: var(--apple-primary);
+    color: var(--stayora-primary);
 }
 
 .guest-status-ongoing {
@@ -399,7 +399,7 @@ body:has(.guest-page) {
 
 .guest-status-cancelled {
     background-color: rgba(255, 255, 255, 0.9);
-    color: var(--apple-error);
+    color: var(--stayora-error);
 }
 
 .guest-booking-body {
@@ -428,7 +428,7 @@ body:has(.guest-page) {
 
 .guest-booking-title {
     margin: 0 0 5px;
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 21px;
     font-weight: 600;
     letter-spacing: -0.022em;
@@ -462,7 +462,7 @@ body:has(.guest-page) {
 }
 
 .guest-booking-price {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 22px;
     font-weight: 600;
     letter-spacing: -0.024em;
@@ -499,7 +499,7 @@ body:has(.guest-page) {
 }
 
 .guest-host-link {
-    color: var(--apple-primary);
+    color: var(--stayora-primary);
     text-decoration: none;
     transition: color 0.18s ease;
 }
@@ -550,9 +550,9 @@ body:has(.guest-page) {
     padding: 9px 18px;
     border-radius: 9999px;
     transition:
-        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .guest-btn-secondary:hover {
@@ -566,26 +566,26 @@ body:has(.guest-page) {
 }
 
 .guest-btn-danger {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13.5px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    color: var(--apple-error);
+    color: var(--stayora-error);
     background-color: rgba(215, 0, 21, 0.075);
     border: 1px solid rgba(215, 0, 21, 0.16);
     padding: 9px 18px;
     border-radius: 9999px;
     cursor: pointer;
     transition:
-        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .guest-btn-danger:hover {
-    background-color: var(--apple-error);
-    border-color: var(--apple-error);
+    background-color: var(--stayora-error);
+    border-color: var(--stayora-error);
     color: #ffffff;
 }
 
@@ -721,7 +721,7 @@ body:has(.guest-page) {
 
 .guest-cancel-title {
     margin: 0 0 6px;
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 21px;
     font-weight: 650;
     line-height: 1.24;
@@ -732,7 +732,7 @@ body:has(.guest-page) {
 .guest-cancel-subtitle {
     margin: 0 auto 22px;
     max-width: 340px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13.5px;
     line-height: 1.5;
     color: #6e6e73;
@@ -755,7 +755,7 @@ body:has(.guest-page) {
 .guest-modal-policy-label {
     display: block;
     margin: 0 0 5px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 10.5px;
     font-weight: 600;
     text-transform: uppercase;
@@ -765,7 +765,7 @@ body:has(.guest-page) {
 
 .guest-cancel-stay-name {
     margin: 0 0 2px;
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.35;
@@ -775,7 +775,7 @@ body:has(.guest-page) {
 
 .guest-cancel-stay-meta {
     margin: 0;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 12.5px;
     line-height: 1.45;
     color: #6e6e73;
@@ -784,7 +784,7 @@ body:has(.guest-page) {
 
 .guest-modal-policy-text {
     margin: 0;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13px;
     line-height: 1.5;
     color: #424245;
@@ -808,7 +808,7 @@ body:has(.guest-page) {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -824,7 +824,7 @@ body:has(.guest-page) {
 }
 
 .guest-cancel-refund-amount {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 14.5px;
     font-weight: 700;
     letter-spacing: -0.015em;
@@ -834,7 +834,7 @@ body:has(.guest-page) {
 
 .guest-modal-refund-note {
     margin: 0;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 12.5px;
     line-height: 1.48;
     color: #6e6e73;
@@ -890,7 +890,7 @@ body:has(.guest-page) {
 
 .guest-cancel-btn-keep,
 .guest-cancel-btn-confirm {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14.5px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -1045,7 +1045,7 @@ body:has(.guest-page) {
     }
 }
 
-@keyframes applePayRippleOuter {
+@keyframes stayoraPayRippleOuter {
     0% {
         transform: scale(0.86);
         opacity: 0.42;
@@ -1059,7 +1059,7 @@ body:has(.guest-page) {
     }
 }
 
-@keyframes applePayRippleInner {
+@keyframes stayoraPayRippleInner {
     0% {
         transform: scale(0.9);
         opacity: 0.48;
@@ -1092,11 +1092,11 @@ body:has(.guest-page) {
 }
 
 .guest-confirmed-backdrop.is-open .guest-confirmed-ripple-1 {
-    animation: applePayRippleOuter 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+    animation: stayoraPayRippleOuter 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
 }
 
 .guest-confirmed-backdrop.is-open .guest-confirmed-ripple-2 {
-    animation: applePayRippleInner 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
+    animation: stayoraPayRippleInner 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
 }
 
 .guest-confirmed-ring-svg {
@@ -1165,7 +1165,7 @@ body:has(.guest-page) {
     stroke-dashoffset: 0;
 }
 
-/* Subtle Apple-paced staggered reveal inside the confirmation modal */
+/* Subtle smooth staggered reveal inside the confirmation modal */
 .guest-confirmed-modal .guest-cancel-title,
 .guest-confirmed-modal .guest-cancel-subtitle,
 .guest-confirmed-card,
@@ -1216,7 +1216,7 @@ body:has(.guest-page) {
 
 .guest-confirmed-date-val {
     margin: 0;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13.5px;
     font-weight: 600;
     line-height: 1.35;
@@ -1246,7 +1246,7 @@ body:has(.guest-page) {
 }
 
 .guest-confirmed-price {
-    font-family: var(--apple-font-display);
+    font-family: var(--stayora-font-display);
     font-size: 17px;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -1262,7 +1262,7 @@ body:has(.guest-page) {
     background-color: #0071e3;
     background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 60%);
     color: #ffffff;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 15px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -1296,7 +1296,7 @@ body:has(.guest-page) {
 }
 
 .guest-btn-review {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 13.5px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -1310,9 +1310,9 @@ body:has(.guest-page) {
         0 6px 16px -3px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
-        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-btn-review:hover {
@@ -1377,8 +1377,8 @@ body:has(.guest-page) {
     color: #d1d1d6;
     cursor: pointer;
     transition:
-        color 0.2s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
 }
 
 .review-star-btn.is-selected {
@@ -1418,7 +1418,7 @@ body:has(.guest-page) {
 .review-comment-textarea {
     width: 100%;
     box-sizing: border-box;
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14.5px;
     line-height: 1.54;
     color: #1d1d1f;
@@ -1429,15 +1429,15 @@ body:has(.guest-page) {
     resize: vertical;
     min-height: 108px;
     transition:
-        border-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.26s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .review-comment-textarea:focus {
     outline: none;
     background-color: #ffffff;
-    border-color: var(--apple-primary);
+    border-color: var(--stayora-primary);
     box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.13);
 }
 
@@ -1451,7 +1451,7 @@ body:has(.guest-page) {
 }
 
 .guest-review-submit-btn {
-    font-family: var(--apple-font-text);
+    font-family: var(--stayora-font-text);
     font-size: 14.5px;
     font-weight: 500;
     letter-spacing: -0.01em;
@@ -1465,9 +1465,9 @@ body:has(.guest-page) {
         0 6px 18px -3px rgba(0, 113, 227, 0.34),
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
-        background-color 0.22s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-apple-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
-        box-shadow 0.24s var(--ease-apple-out, cubic-bezier(0.16, 1, 0.3, 1));
+        background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-review-submit-btn:hover {

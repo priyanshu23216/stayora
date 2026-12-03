@@ -104,7 +104,7 @@
 
             <div class="filter-group <%= activeCity ? 'has-active-filter' : '' %>" data-filter-select data-searchable="true">
                 <input type="hidden" name="city" value="<%= activeCity %>">
-                <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <button type="button" class="stayora-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -113,48 +113,48 @@
                     </span>
                     <span class="filter-control">
                         <span class="filter-label">Destination</span>
-                        <span class="apple-select-value"><%= activeCityLabel %></span>
+                        <span class="stayora-select-value"><%= activeCityLabel %></span>
                     </span>
-                    <svg class="apple-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="stayora-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
-                <div class="apple-select-menu apple-select-menu-wide" role="listbox" aria-label="Destination">
-                    <div class="apple-menu-search-wrap">
-                        <svg class="apple-menu-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <div class="stayora-select-menu stayora-select-menu-wide" role="listbox" aria-label="Destination">
+                    <div class="stayora-menu-search-wrap">
+                        <svg class="stayora-menu-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="7"></circle>
                             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                         </svg>
-                        <input type="text" class="apple-menu-search-input" placeholder="Filter city..." autocomplete="off" aria-label="Filter destination cities">
+                        <input type="text" class="stayora-menu-search-input" placeholder="Filter city..." autocomplete="off" aria-label="Filter destination cities">
                     </div>
-                    <div class="apple-menu-scroll">
+                    <div class="stayora-menu-scroll">
                         <% for (const opt of destinationOptions) { %>
                             <button
                                 type="button"
-                                class="apple-select-option <%= activeCity.toLowerCase() === opt.value.toLowerCase() ? 'is-selected' : '' %>"
+                                class="stayora-select-option <%= activeCity.toLowerCase() === opt.value.toLowerCase() ? 'is-selected' : '' %>"
                                 role="option"
                                 aria-selected="<%= activeCity.toLowerCase() === opt.value.toLowerCase() ? 'true' : 'false' %>"
                                 data-value="<%= opt.value %>"
                                 data-label="<%= opt.label %>"
                                 data-search="<%= (opt.label + ' ' + opt.sub).toLowerCase() %>"
                             >
-                                <span class="apple-option-copy">
-                                    <span class="apple-option-title"><%= opt.label %></span>
-                                    <span class="apple-option-sub"><%= opt.sub %></span>
+                                <span class="stayora-option-copy">
+                                    <span class="stayora-option-title"><%= opt.label %></span>
+                                    <span class="stayora-option-sub"><%= opt.sub %></span>
                                 </span>
-                                <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="stayora-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="20 6 9 17 4 12"></polyline>
                                 </svg>
                             </button>
                         <% } %>
-                        <div class="apple-menu-empty" hidden>No matching city</div>
+                        <div class="stayora-menu-empty" hidden>No matching city</div>
                     </div>
                 </div>
             </div>
 
             <div class="filter-group <%= activeType !== 'All Types' ? 'has-active-filter' : '' %>" data-filter-select>
                 <input type="hidden" name="type" value="<%= activeType %>">
-                <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <button type="button" class="stayora-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 10.5 12 3l9 7.5"></path>
@@ -164,28 +164,28 @@
                     </span>
                     <span class="filter-control">
                         <span class="filter-label">Property Type</span>
-                        <span class="apple-select-value"><%= activeTypeLabel %></span>
+                        <span class="stayora-select-value"><%= activeTypeLabel %></span>
                     </span>
-                    <svg class="apple-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="stayora-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
-                <div class="apple-select-menu" role="listbox" aria-label="Property Type">
-                    <div class="apple-menu-kicker">Property Type</div>
+                <div class="stayora-select-menu" role="listbox" aria-label="Property Type">
+                    <div class="stayora-menu-kicker">Property Type</div>
                     <% for (const opt of typeOptions) { %>
                         <button
                             type="button"
-                            class="apple-select-option <%= activeType === opt.value ? 'is-selected' : '' %>"
+                            class="stayora-select-option <%= activeType === opt.value ? 'is-selected' : '' %>"
                             role="option"
                             aria-selected="<%= activeType === opt.value ? 'true' : 'false' %>"
                             data-value="<%= opt.value %>"
                             data-label="<%= opt.label %>"
                         >
-                            <span class="apple-option-copy">
-                                <span class="apple-option-title"><%= opt.label %></span>
-                                <span class="apple-option-sub"><%= opt.sub %></span>
+                            <span class="stayora-option-copy">
+                                <span class="stayora-option-title"><%= opt.label %></span>
+                                <span class="stayora-option-sub"><%= opt.sub %></span>
                             </span>
-                            <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="stayora-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
                         </button>
@@ -195,7 +195,7 @@
 
             <div class="filter-group <%= activePrice !== 'Any Price' ? 'has-active-filter' : '' %>" data-filter-select>
                 <input type="hidden" name="price" value="<%= activePrice %>">
-                <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <button type="button" class="stayora-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M6 4h12"></path>
@@ -206,28 +206,28 @@
                     </span>
                     <span class="filter-control">
                         <span class="filter-label">Price Range</span>
-                        <span class="apple-select-value"><%= activePriceLabel %></span>
+                        <span class="stayora-select-value"><%= activePriceLabel %></span>
                     </span>
-                    <svg class="apple-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="stayora-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
-                <div class="apple-select-menu" role="listbox" aria-label="Price Range">
-                    <div class="apple-menu-kicker">Nightly Budget</div>
+                <div class="stayora-select-menu" role="listbox" aria-label="Price Range">
+                    <div class="stayora-menu-kicker">Nightly Budget</div>
                     <% for (const opt of priceOptions) { %>
                         <button
                             type="button"
-                            class="apple-select-option <%= activePrice === opt.value ? 'is-selected' : '' %>"
+                            class="stayora-select-option <%= activePrice === opt.value ? 'is-selected' : '' %>"
                             role="option"
                             aria-selected="<%= activePrice === opt.value ? 'true' : 'false' %>"
                             data-value="<%= opt.value %>"
                             data-label="<%= opt.label %>"
                         >
-                            <span class="apple-option-copy">
-                                <span class="apple-option-title"><%= opt.label %></span>
-                                <span class="apple-option-sub"><%= opt.sub %></span>
+                            <span class="stayora-option-copy">
+                                <span class="stayora-option-title"><%= opt.label %></span>
+                                <span class="stayora-option-sub"><%= opt.sub %></span>
                             </span>
-                            <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="stayora-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
                         </button>
@@ -237,7 +237,7 @@
 
             <div class="filter-group" data-filter-select>
                 <input type="hidden" name="sort" value="<%= activeSort %>">
-                <button type="button" class="apple-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <button type="button" class="stayora-select-trigger" aria-haspopup="listbox" aria-expanded="false">
                     <span class="filter-icon" aria-hidden="true">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -247,28 +247,28 @@
                     </span>
                     <span class="filter-control">
                         <span class="filter-label">Sort By</span>
-                        <span class="apple-select-value"><%= activeSortLabel %></span>
+                        <span class="stayora-select-value"><%= activeSortLabel %></span>
                     </span>
-                    <svg class="apple-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="stayora-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                 </button>
-                <div class="apple-select-menu" role="listbox" aria-label="Sort By">
-                    <div class="apple-menu-kicker">Sort Order</div>
+                <div class="stayora-select-menu" role="listbox" aria-label="Sort By">
+                    <div class="stayora-menu-kicker">Sort Order</div>
                     <% for (const opt of sortOptions) { %>
                         <button
                             type="button"
-                            class="apple-select-option <%= activeSort === opt.value ? 'is-selected' : '' %>"
+                            class="stayora-select-option <%= activeSort === opt.value ? 'is-selected' : '' %>"
                             role="option"
                             aria-selected="<%= activeSort === opt.value ? 'true' : 'false' %>"
                             data-value="<%= opt.value %>"
                             data-label="<%= opt.label %>"
                         >
-                            <span class="apple-option-copy">
-                                <span class="apple-option-title"><%= opt.label %></span>
-                                <span class="apple-option-sub"><%= opt.sub %></span>
+                            <span class="stayora-option-copy">
+                                <span class="stayora-option-title"><%= opt.label %></span>
+                                <span class="stayora-option-sub"><%= opt.sub %></span>
                             </span>
-                            <svg class="apple-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="stayora-option-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polyline points="20 6 9 17 4 12"></polyline>
                             </svg>
                         </button>
@@ -440,7 +440,7 @@
 </nav>
 
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="/css/apple-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
+<link rel="stylesheet" href="/css/stayora-map.css<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>">
 <script src="/vendor/leaflet/leaflet.js" defer></script>
 <script src="/js/listingsFilter.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
 <script src="/js/listingsMap.js<%= typeof assetVersion !== "undefined" && assetVersion ? "?v=" + assetVersion : "" %>" defer></script>
