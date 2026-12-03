@@ -52,7 +52,7 @@
                 id="navSearchInput"
                 autocomplete="off"
                 class="nav-search-input"
-                placeholder="Search destinations, cities..."
+                placeholder="Search cities or destinations"
                 aria-label="Search destinations or cities"
                 aria-autocomplete="list"
                 aria-expanded="false"
@@ -70,8 +70,8 @@
 
             <div class="nav-search-popover" id="navSearchPopover" role="listbox" aria-label="Destination suggestions">
                 <div class="nav-popover-header">
-                    <span class="nav-popover-kicker" id="navPopoverKicker">Popular Destinations</span>
-                    <span class="nav-popover-count" id="navPopoverCount"><%= navDestinations.length %> cities</span>
+                    <span class="nav-popover-kicker" id="navPopoverKicker">Popular destinations</span>
+                    <span class="nav-popover-count" id="navPopoverCount">Pan India</span>
                 </div>
 
                 <div class="nav-popover-list" id="navPopoverList">
@@ -104,8 +104,8 @@
                 </div>
 
                 <div class="nav-popover-footer">
-                    <a href="/listings" class="nav-popover-foot-link">All Stays</a>
-                    <a href="/destinations" class="nav-popover-foot-link nav-popover-foot-primary">Explore Destinations &rarr;</a>
+                    <a href="/listings" class="nav-popover-foot-link">All stays</a>
+                    <a href="/destinations" class="nav-popover-foot-link nav-popover-foot-primary">Explore Pan India &rarr;</a>
                 </div>
             </div>
         </form>
@@ -129,10 +129,10 @@
             <% if (currentUser && currentUser.ROLE === 'guest') { %>
                 <form action="/listings/update/host" method="POST" style="display:inline;margin:0;">
                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                    <button type="submit" class="nav-host-btn" style="cursor:pointer;">+ Become a Host</button>
+                    <button type="submit" class="nav-host-btn" style="cursor:pointer;">Host a stay</button>
                 </form>
             <% } else if (!currentUser) { %>
-                <a href="/listings/update/host" class="nav-host-btn">+ Become a Host</a>
+                <a href="/listings/update/host" class="nav-host-btn">Host a stay</a>
             <% } %>
 
             <% if (currentUser) { %>
@@ -177,12 +177,12 @@
                                         <rect x="14" y="14" width="7" height="7"></rect>
                                         <rect x="3" y="14" width="7" height="7"></rect>
                                     </svg>
-                                    <span>Admin Panel</span>
+                                    <span>Admin panel</span>
                                 </a>
                             </div>
                         <% } else { %>
                             <div class="nav-profile-group">
-                                <span class="nav-profile-group-label">Trips &amp; Shortlist</span>
+                                <span class="nav-profile-group-label">Trips &amp; shortlist</span>
                                 <a href="/guest/dashboard" class="nav-profile-item" role="menuitem">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <rect x="3" y="4" width="18" height="18" rx="2"></rect>
@@ -190,13 +190,13 @@
                                         <line x1="8" y1="2" x2="8" y2="6"></line>
                                         <line x1="3" y1="10" x2="21" y2="10"></line>
                                     </svg>
-                                    <span>My Bookings</span>
+                                    <span>My bookings</span>
                                 </a>
                                 <a href="/guest/wishlist" class="nav-profile-item" role="menuitem">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
                                     </svg>
-                                    <span>Saved Stays</span>
+                                    <span>Saved stays</span>
                                 </a>
                             </div>
 
@@ -209,7 +209,7 @@
                                             <path d="M3 10.5 12 3l9 7.5"></path>
                                             <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
                                         </svg>
-                                        <span>Host Dashboard</span>
+                                        <span>Host dashboard</span>
                                     </a>
                                     <a href="/host/bookings" class="nav-profile-item" role="menuitem">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -218,7 +218,7 @@
                                             <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                                             <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                                         </svg>
-                                        <span>Guest Bookings</span>
+                                        <span>Guest bookings</span>
                                     </a>
                                     <a href="/host/listings/new" class="nav-profile-item" role="menuitem">
                                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -226,7 +226,7 @@
                                             <line x1="12" y1="8" x2="12" y2="16"></line>
                                             <line x1="8" y1="12" x2="16" y2="12"></line>
                                         </svg>
-                                        <span>List a New Stay</span>
+                                        <span>List a stay</span>
                                     </a>
                                 </div>
                             <% } %>

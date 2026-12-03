@@ -1,13 +1,13 @@
-<footer class="footer" aria-label="Stayora Directory">
+<footer class="footer" aria-label="Stayora directory">
     <div class="footer-shell">
 
         <nav class="footer-directory" aria-label="Footer navigation">
 
             <div class="footer-col">
                 <div class="footer-section">
-                    <h3 class="footer-heading">Explore Stays</h3>
+                    <h3 class="footer-heading">Explore stays</h3>
                     <ul class="footer-list">
-                        <li><a href="/listings">All Properties</a></li>
+                        <li><a href="/listings">All properties</a></li>
                         <li><a href="/listings?type=hotel">Hotels</a></li>
                         <li><a href="/listings?type=resort">Resorts</a></li>
                         <li><a href="/listings?type=villa">Villas</a></li>
@@ -21,14 +21,14 @@
                     <h3 class="footer-heading">Discover</h3>
                     <ul class="footer-list">
                         <li><a href="/categories">Categories</a></li>
-                        <li><a href="/destinations">Popular Destinations</a></li>
+                        <li><a href="/destinations">Popular destinations</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-col">
                 <div class="footer-section">
-                    <h3 class="footer-heading">Top Destinations</h3>
+                    <h3 class="footer-heading">Top destinations</h3>
                     <ul class="footer-list">
                         <li><a href="/listings?city=Goa">Goa</a></li>
                         <li><a href="/listings?city=Udaipur">Udaipur</a></li>
@@ -48,61 +48,61 @@
                     <ul class="footer-list">
                         <% if (currentUser) { %>
                             <% if (currentUser.ROLE !== 'admin') { %>
-                                <li><a href="/guest/dashboard">My Bookings</a></li>
+                                <li><a href="/guest/dashboard">My bookings</a></li>
                             <% } %>
                             <% if (currentUser.ROLE === 'host') { %>
-                                <li><a href="/host/dashboard">Host Dashboard</a></li>
+                                <li><a href="/host/dashboard">Host dashboard</a></li>
                             <% } else if (currentUser.ROLE === 'admin') { %>
-                                <li><a href="/admin/dashboard">Admin Panel</a></li>
+                                <li><a href="/admin/dashboard">Admin panel</a></li>
                             <% } %>
                         <% } else { %>
                             <li><a href="/authenticate/login">Log in</a></li>
-                            <li><a href="/authenticate/signup">Create Account</a></li>
-                            <li><a href="/authenticate/forgot-password">Reset Password</a></li>
+                            <li><a href="/authenticate/signup">Create account</a></li>
+                            <li><a href="/authenticate/forgot-password">Reset password</a></li>
                         <% } %>
                     </ul>
                 </div>
 
                 <div class="footer-section">
-                    <h3 class="footer-heading">By Budget &amp; Rating</h3>
+                    <h3 class="footer-heading">By budget &amp; rating</h3>
                     <ul class="footer-list">
-                        <li><a href="/listings?sort=Top+Rated">Top Rated Stays</a></li>
+                        <li><a href="/listings?sort=Top+Rated">Top rated stays</a></li>
                         <li><a href="/listings?price=under_3000">Under &#8377;3,000</a></li>
                         <li><a href="/listings?price=5000_10000">&#8377;5,000 - &#8377;10,000</a></li>
-                        <li><a href="/listings?price=above_20000">Luxury Stays</a></li>
+                        <li><a href="/listings?price=above_20000">Luxury stays</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="footer-col">
                 <div class="footer-section">
-                    <h3 class="footer-heading">For Hosts</h3>
+                    <h3 class="footer-heading">For hosts</h3>
                     <ul class="footer-list">
                         <li>
                             <% if (currentUser && currentUser.ROLE === 'host') { %>
-                                <a href="/host/dashboard">List Your Property</a>
+                                <a href="/host/dashboard">List your property</a>
                             <% } else if (currentUser && currentUser.ROLE !== 'admin') { %>
                                 <form action="/listings/update/host" method="POST" class="footer-inline-form">
                                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                                    <button type="submit" class="footer-link-btn">List Your Property</button>
+                                    <button type="submit" class="footer-link-btn">List your property</button>
                                 </form>
                             <% } else { %>
-                                <a href="/listings/update/host">List Your Property</a>
+                                <a href="/listings/update/host">List your property</a>
                             <% } %>
                         </li>
-                        <li><a href="/help#hosting-guide">Hosting Guide</a></li>
+                        <li><a href="/help#hosting-guide">Hosting guide</a></li>
                         <% if (currentUser && currentUser.ROLE === 'host') { %>
-                            <li><a href="/host/bookings">Guest Bookings</a></li>
+                            <li><a href="/host/bookings">Guest bookings</a></li>
                         <% } %>
                     </ul>
                 </div>
 
                 <div class="footer-section">
-                    <h3 class="footer-heading">Trust &amp; Standards</h3>
+                    <h3 class="footer-heading">Trust &amp; standards</h3>
                     <ul class="footer-list">
-                        <li><a href="/listings">Verified Properties</a></li>
-                        <li><a href="/help#faq-policies">Cancellation Policies</a></li>
-                        <li><a href="/privacy">Data Protection</a></li>
+                        <li><a href="/listings">Verified properties</a></li>
+                        <li><a href="/help#faq-policies">Cancellation policies</a></li>
+                        <li><a href="/privacy">Data protection</a></li>
                     </ul>
                 </div>
             </div>
@@ -111,11 +111,11 @@
                 <div class="footer-section">
                     <h3 class="footer-heading">About Stayora</h3>
                     <ul class="footer-list">
-                        <li><a href="/about">About Us</a></li>
-                        <li><a href="/help">Help Centre</a></li>
-                        <li><a href="/contact">Contact Us</a></li>
-                        <li><a href="/privacy">Privacy Policy</a></li>
-                        <li><a href="/terms">Terms &amp; Conditions</a></li>
+                        <li><a href="/about">About us</a></li>
+                        <li><a href="/help">Help centre</a></li>
+                        <li><a href="/contact">Contact us</a></li>
+                        <li><a href="/privacy">Privacy policy</a></li>
+                        <li><a href="/terms">Terms &amp; conditions</a></li>
                     </ul>
                 </div>
 
@@ -131,20 +131,20 @@
         </nav>
 
         <div class="footer-more-ways">
-            More ways to stay: <a href="/listings">Explore all stays</a>, browse <a href="/destinations">popular destinations</a>, or email <a href="mailto:support@bookstayora.in">support@bookstayora.in</a>.
+            More ways to stay: <a href="/listings">explore all stays</a>, browse <a href="/destinations">popular destinations</a>, or email <a href="mailto:support@bookstayora.in">support@bookstayora.in</a>.
         </div>
 
         <div class="footer-legal">
             <div class="footer-legal-left">
                 <p class="footer-copyright">
                     <%- include('./brand-mark.ejs') %>
-                    <span>Copyright &copy; <%= new Date().getFullYear() %> Stayora Inc. All rights reserved.</span>
+                    <span>&copy; <%= new Date().getFullYear() %> Stayora &middot; All rights reserved</span>
                 </p>
 
                 <ul class="footer-legal-links">
-                    <li><a href="/privacy">Privacy Policy</a></li>
-                    <li><a href="/terms">Terms of Use</a></li>
-                    <li><a href="/help">Help Centre</a></li>
+                    <li><a href="/privacy">Privacy policy</a></li>
+                    <li><a href="/terms">Terms of use</a></li>
+                    <li><a href="/help">Help centre</a></li>
                     <li><a href="/contact">Contact</a></li>
                 </ul>
             </div>

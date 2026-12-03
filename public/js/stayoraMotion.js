@@ -246,10 +246,10 @@
             }, 360);
         };
 
-        window.setTimeout(dismissIntro, 470);
+        window.setTimeout(dismissIntro, 600);
         window.setTimeout(() => {
             if (!dismissed) dismissIntro();
-        }, 900);
+        }, 1050);
     }
 
     function countFormFiles(form) {

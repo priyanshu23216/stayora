@@ -518,7 +518,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 kickerEl.textContent = q ? "Matching Destinations" : "Popular Destinations";
             }
             if (countEl) {
-                countEl.textContent = `${visibleCount} ${visibleCount === 1 ? "city" : "cities"}`;
+                countEl.textContent =
+                    q === "" ? "Pan India" : `${visibleCount} ${visibleCount === 1 ? "city" : "cities"}`;
             }
             if (emptyEl && queryEl) {
                 emptyEl.hidden = visibleCount > 0;
