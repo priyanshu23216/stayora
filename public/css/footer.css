@@ -173,9 +173,15 @@
 }
 
 .footer-copyright .brand-mark-svg {
-    width: 17px;
-    height: 15px;
-    color: var(--us-text-primary, #1f1b16);
+    width: 24px;
+    height: 24px;
+    padding: 3.5px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #1a1613 55%, #120f0d 100%);
+    border: 1px solid rgba(215, 189, 143, 0.24);
+    box-shadow: 0 1px 3px rgba(20, 17, 15, 0.2);
+    color: #d7bd8f;
 }
 
 .footer-legal-links {

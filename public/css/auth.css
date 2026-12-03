@@ -342,20 +342,26 @@ body:has(.otp-screen) {
 .otp-brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-family: var(--apple-font-display);
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: #1d1d1f;
+    gap: 10px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #1f1b16;
     text-decoration: none;
 }
 
 .otp-brand .brand-mark-svg {
-    width: 28px;
-    height: 25px;
+    width: 34px;
+    height: 34px;
+    padding: 5.5px;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #1a1613 55%, #120f0d 100%);
+    border: 1px solid rgba(215, 189, 143, 0.26);
+    box-shadow: 0 2px 8px rgba(20, 17, 15, 0.2);
     flex-shrink: 0;
-    color: #1d1d1f;
+    color: #d7bd8f;
 }
 
 .otp-brand span {

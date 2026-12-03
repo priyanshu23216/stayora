@@ -12,13 +12,13 @@
         const _pageDesc = (typeof ogDescription !== "undefined" && ogDescription)
             ? ogDescription
             : "Admin-verified villas, resorts, and boutique hotels Pan India. Upfront nightly rates, zero platform fee, and instant confirmation on Stayora.";
-        const _rawImg = (typeof ogImage !== "undefined" && ogImage) ? ogImage : `${_siteUrl}/images/og-cover.png?v=2`;
+        const _rawImg = (typeof ogImage !== "undefined" && ogImage) ? ogImage : `${_siteUrl}/images/og-cover.png?v=3`;
         const _pageImg = /^https?:\/\//i.test(_rawImg) ? _rawImg : `${_siteUrl}${_rawImg.startsWith("/") ? "" : "/"}${_rawImg}`;
         const _pageUrl = `${_siteUrl}${(typeof canonicalPath !== "undefined" && canonicalPath) ? canonicalPath : "/"}`;
     %>
     <title><%= _pageTitle %></title>
     <meta name="description" content="<%= _pageDesc %>">
-    <meta name="theme-color" content="#161513">
+    <meta name="theme-color" content="#1a1613">
     <meta name="csrf-token" content="<%= typeof csrfToken !== 'undefined' && csrfToken ? csrfToken : '' %>">
     <meta name="stayora-auth" content="<%= typeof currentUser !== 'undefined' && currentUser && currentUser.ROLE !== 'admin' ? '1' : '0' %>">
     <link rel="canonical" href="<%= _pageUrl %>">
@@ -42,7 +42,7 @@
     <meta name="twitter:image" content="<%= _pageImg %>">
     <meta name="twitter:image:alt" content="<%= _pageTitle %>">
 
-    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Inter:opsz,wght@14..32,300..800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -72,6 +72,11 @@
 
     <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
         <defs>
+            <linearGradient id="stayora-warm-foil" x1="8%" y1="6%" x2="92%" y2="94%">
+                <stop offset="0%" stop-color="#ecdbb7" />
+                <stop offset="52%" stop-color="#d7bd8f" />
+                <stop offset="100%" stop-color="#bba070" />
+            </linearGradient>
             <filter id="liquid-glass-lens" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
                 <feTurbulence type="fractalNoise" baseFrequency="0.008 0.014" numOctaves="2" seed="7" result="noise" />
                 <feGaussianBlur in="noise" stdDeviation="2.5" result="smoothNoise" />

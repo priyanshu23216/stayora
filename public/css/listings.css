@@ -738,9 +738,14 @@ body:has(.listings-filters) {
 }
 
 .listings-eyebrow .brand-mark-svg {
-    width: 15.5px;
-    height: 14px;
-    color: currentColor;
+    width: 20px;
+    height: 20px;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 5px;
+    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #1a1613 55%, #120f0d 100%);
+    border: 1px solid rgba(215, 189, 143, 0.24);
+    color: #d7bd8f;
 }
 
 .listings-heading {

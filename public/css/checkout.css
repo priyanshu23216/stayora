@@ -116,12 +116,13 @@ body {
 }
 
 .st-mark {
-    width: 32px;
-    height: 32px;
-    border-radius: 8px;
-    background-color: var(--st-raised-bg);
-    border: 1px solid var(--st-border);
-    color: var(--st-accent);
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #1a1613 55%, #120f0d 100%);
+    border: 1px solid rgba(215, 189, 143, 0.28);
+    box-shadow: 0 2px 8px rgba(20, 17, 15, 0.18);
+    color: #d7bd8f;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -129,15 +130,23 @@ body {
 }
 
 .st-mark .brand-mark-svg {
-    width: 20px;
-    height: 18px;
+    width: 22px;
+    height: 20px;
+    color: #d7bd8f;
+}
+
+.st-mark .brand-mark-svg path,
+.st-mark .brand-mark-svg circle,
+.st-mark .brand-mark-svg rect {
+    fill: url(#stayora-warm-foil);
 }
 
 .st-brand-name {
-    font-size: 15px;
-    font-weight: 600;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 20px;
+    font-weight: 400;
     color: var(--st-text);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
 }
 
 .st-chip {

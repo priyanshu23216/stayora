@@ -320,26 +320,39 @@ body:has(.hero) .site-header.is-scrolled::before {
 .nav-logo {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     font-family: var(--stayora-font-serif);
     font-size: 23px;
     font-weight: 400;
     letter-spacing: -0.02em;
-    color: #efe9de;
+    color: #ebd9b4;
     text-decoration: none;
     white-space: nowrap;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-logo:hover {
+    color: #f4e7cb;
 }
 
 .brand-mark-svg {
     display: inline-block;
     vertical-align: middle;
     flex-shrink: 0;
+    color: #d7bd8f;
+}
+
+.brand-mark-svg path,
+.brand-mark-svg circle,
+.brand-mark-svg rect {
+    fill: url(#stayora-warm-foil);
 }
 
 .nav-logo .brand-mark-svg {
-    width: 28px;
-    height: 25px;
-    color: #ffffff;
+    width: 30px;
+    height: 27px;
+    color: #e2cda1;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
 }
 
 .nav-logo span {
