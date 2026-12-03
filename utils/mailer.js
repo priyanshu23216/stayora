@@ -5,32 +5,35 @@ const DEFAULT_FROM = "Stayora <noreply@bookstayora.in>";
 const DEFAULT_SUPPORT_EMAIL = "support@bookstayora.in";
 
 const FONT_DISPLAY =
-    "'SF Pro Display', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+    "Georgia, 'Newsreader', 'Times New Roman', serif";
 const FONT_TEXT =
-    "'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif";
+    "'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
 const FONT_MONO =
-    "'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace";
+    "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace";
 
 const TOKENS = {
-    primary: "#0066cc",
-    primaryFocus: "#0071e3",
-    primaryOnDark: "#2997ff",
-    ink: "#1d1d1f",
-    bodyOnDark: "#ffffff",
-    bodyMuted: "#cccccc",
-    inkMuted80: "#333333",
-    inkMuted48: "#7a7a7a",
-    dividerSoft: "#f0f0f0",
-    hairline: "#e0e0e0",
-    canvas: "#ffffff",
-    canvasParchment: "#f5f5f7",
-    surfacePearl: "#fafafc",
-    surfaceTile1: "#272729",
-    surfaceTile2: "#2a2a2c",
-    surfaceTile3: "#252527",
-    surfaceBlack: "#000000",
-    onPrimary: "#ffffff",
-    onDark: "#ffffff",
+    primary: "#1b4d7e",
+    primaryFocus: "#153e66",
+    primaryOnDark: "#d7bd8f",
+    ink: "#1f1b16",
+    bodyOnDark: "#fdfbf7",
+    bodyMuted: "#cfc6b8",
+    inkMuted80: "#5e554a",
+    inkMuted48: "#7b7266",
+    dividerSoft: "#efeae1",
+    hairline: "#e5dfd5",
+    canvas: "#fdfbf7",
+    canvasParchment: "#f7f4ee",
+    surfacePearl: "#efe9df",
+    surfaceNav: "#1b4d7e",
+    surfaceTile1: "#1f1b16",
+    surfaceTileBorder: "#362f28",
+    surfaceTile2: "#26211c",
+    surfaceTile3: "#1b1713",
+    surfaceBlack: "#1b4d7e",
+    onPrimary: "#fdfbf7",
+    onDark: "#fdfbf7",
+    goldSoft: "#ecdbb7",
 };
 
 function escapeHtml(value) {
@@ -53,7 +56,7 @@ function getSupportEmail() {
 function renderEyebrow(text, onDark = false) {
     const color = onDark ? TOKENS.primaryOnDark : TOKENS.primary;
     return `
-        <p style="margin: 0 0 12px; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: -0.224px; color: ${color};">
+        <p style="margin: 0 0 12px; font-family: ${FONT_MONO}; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0.02em; color: ${color};">
             ${escapeHtml(text)}
         </p>
     `;
@@ -64,8 +67,8 @@ function renderPrimaryPill(href, label, align = "center") {
     return `
         <table role="presentation" border="0" cellspacing="0" cellpadding="0" style="${marginStyle}">
             <tr>
-                <td align="center" style="border-radius: 9999px; background-color: ${TOKENS.primary};">
-                    <a href="${href}" target="_blank" rel="noopener noreferrer" style="display: inline-block; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 22px; letter-spacing: -0.374px; color: ${TOKENS.onPrimary}; text-decoration: none; padding: 11px 24px; border-radius: 9999px;">
+                <td align="center" style="border-radius: 8px; background-color: ${TOKENS.primary};">
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" style="display: inline-block; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 500; line-height: 20px; letter-spacing: 0; color: ${TOKENS.onPrimary}; text-decoration: none; padding: 12px 24px; border-radius: 8px;">
                         ${escapeHtml(label)}
                     </a>
                 </td>
@@ -85,23 +88,21 @@ function renderUtilityCard({ sectionTitle = "", rows = [] }) {
                 !isLast && !visibleRows[idx + 1]?.dividerTop
                     ? `border-bottom: 1px solid ${TOKENS.dividerSoft};`
                     : "";
-            const padding = isEmphasis ? "16px 24px" : "14px 24px";
+            const padding = isEmphasis ? "16px 24px" : "12px 24px";
             const labelColor = isEmphasis ? TOKENS.ink : TOKENS.inkMuted48;
-            const labelWeight = isEmphasis ? "600" : "400";
-            const labelSize = isEmphasis ? "17px" : "14px";
-            const labelTracking = isEmphasis ? "-0.374px" : "-0.224px";
+            const labelWeight = isEmphasis ? "500" : "400";
+            const labelSize = isEmphasis ? "15px" : "14px";
             const valueColor = row.valueColor || TOKENS.ink;
             const valueWeight = isEmphasis ? "600" : row.valueWeight || "400";
-            const valueSize = isEmphasis ? "17px" : "14px";
-            const valueTracking = isEmphasis ? "-0.374px" : "-0.224px";
+            const valueSize = isEmphasis ? "16px" : "14px";
             const valueFont = row.mono ? FONT_MONO : FONT_TEXT;
 
             return `
                 <tr>
-                    <td style="padding: ${padding}; ${borderTop} ${borderBottom} font-family: ${FONT_TEXT}; font-size: ${labelSize}; font-weight: ${labelWeight}; line-height: 21px; letter-spacing: ${labelTracking}; color: ${labelColor}; vertical-align: top;">
+                    <td style="padding: ${padding}; ${borderTop} ${borderBottom} font-family: ${FONT_TEXT}; font-size: ${labelSize}; font-weight: ${labelWeight}; line-height: 20px; letter-spacing: 0; color: ${labelColor}; vertical-align: top;">
                         ${row.label}
                     </td>
-                    <td align="right" style="padding: ${padding}; ${borderTop} ${borderBottom} font-family: ${valueFont}; font-size: ${valueSize}; font-weight: ${valueWeight}; line-height: 21px; letter-spacing: ${valueTracking}; color: ${valueColor}; font-variant-numeric: tabular-nums; vertical-align: top;">
+                    <td align="right" style="padding: ${padding}; ${borderTop} ${borderBottom} font-family: ${valueFont}; font-size: ${valueSize}; font-weight: ${valueWeight}; line-height: 20px; letter-spacing: 0; color: ${valueColor}; font-variant-numeric: tabular-nums; vertical-align: top;">
                         ${row.value}
                     </td>
                 </tr>
@@ -110,10 +111,10 @@ function renderUtilityCard({ sectionTitle = "", rows = [] }) {
         .join("");
 
     return `
-        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 18px; border-collapse: separate; overflow: hidden;">
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 12px; border-collapse: separate; overflow: hidden;">
             ${sectionTitle ? `
             <tr>
-                <td colspan="2" style="padding: 16px 24px 12px; border-bottom: 1px solid ${TOKENS.dividerSoft}; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: -0.224px; color: ${TOKENS.ink};">
+                <td colspan="2" style="padding: 16px 24px 12px; border-bottom: 1px solid ${TOKENS.dividerSoft}; font-family: ${FONT_MONO}; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0.02em; color: ${TOKENS.inkMuted48};">
                     ${escapeHtml(sectionTitle)}
                 </td>
             </tr>
@@ -125,15 +126,15 @@ function renderUtilityCard({ sectionTitle = "", rows = [] }) {
 
 function renderUtilityNoteCard({ title = "", bodyHtml }) {
     return `
-        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 18px; border-collapse: separate;">
+        <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 12px; border-collapse: separate;">
             <tr>
-                <td style="padding: 24px; text-align: left;">
+                <td style="padding: 20px 24px; text-align: left;">
                     ${title ? `
-                    <p style="margin: 0 0 8px; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: -0.224px; color: ${TOKENS.ink};">
+                    <p style="margin: 0 0 8px; font-family: ${FONT_MONO}; font-size: 12px; font-weight: 500; line-height: 16px; letter-spacing: 0.02em; color: ${TOKENS.inkMuted48};">
                         ${escapeHtml(title)}
                     </p>
                     ` : ""}
-                    <div style="margin: 0; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                    <div style="margin: 0; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                         ${bodyHtml}
                     </div>
                 </td>
@@ -142,7 +143,7 @@ function renderUtilityNoteCard({ title = "", bodyHtml }) {
     `;
 }
 
-function renderTile({ bg = TOKENS.canvas, padding = "48px 40px", contentHtml, borderTop = "" }) {
+function renderTile({ bg = TOKENS.canvas, padding = "40px 40px", contentHtml, borderTop = "" }) {
     const borderRule = borderTop ? `border-top: 1px solid ${borderTop};` : "";
     return `
         <tr>
@@ -170,7 +171,7 @@ function renderEmailLayout({
     const year = new Date().getFullYear();
 
     const defaultFooterNote = `This is an automated message from Stayora. Need help? Contact <a href="mailto:${safeSupportEmail}" style="color: ${TOKENS.primary}; text-decoration: none;">${safeSupportEmail}</a>.`;
-    const navStatusColor = navStatusAccent ? TOKENS.primaryOnDark : TOKENS.bodyMuted;
+    const navStatusColor = navStatusAccent ? TOKENS.goldSoft : "#d8e2ec";
 
     return `<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
@@ -204,17 +205,22 @@ function renderEmailLayout({
             .email-shell {
                 padding: 0 !important;
             }
+            .email-container {
+                border-radius: 0 !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+            }
             .email-nav {
-                padding: 0 20px !important;
+                padding: 0 24px !important;
             }
             .email-tile {
-                padding: 36px 24px !important;
+                padding: 32px 24px !important;
             }
             .email-footer {
-                padding: 32px 24px 36px !important;
+                padding: 28px 24px 32px !important;
             }
             .email-headline {
-                font-size: 28px !important;
+                font-size: 26px !important;
                 line-height: 32px !important;
             }
             .email-otp {
@@ -234,17 +240,17 @@ function renderEmailLayout({
 
     <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvasParchment};">
         <tr>
-            <td align="center" class="email-shell" style="padding: 24px 12px 32px;">
-                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width: ${maxWidth}px; background-color: ${TOKENS.canvas}; border-collapse: collapse;">
+            <td align="center" class="email-shell" style="padding: 28px 16px 36px;">
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" class="email-container" style="max-width: ${maxWidth}px; background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 16px; border-collapse: separate; overflow: hidden;">
                     <tr>
-                        <td class="email-nav" height="44" style="background-color: ${TOKENS.surfaceBlack}; padding: 0 32px; height: 44px;">
+                        <td class="email-nav" height="52" style="background-color: ${TOKENS.surfaceNav}; padding: 0 32px; height: 52px;">
                             <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                                 <tr>
-                                    <td align="left" valign="middle" style="font-family: ${FONT_DISPLAY}; font-size: 16px; font-weight: 600; line-height: 16px; letter-spacing: -0.28px; color: ${TOKENS.onDark};">
+                                    <td align="left" valign="middle" style="font-family: ${FONT_DISPLAY}; font-size: 18px; font-weight: 400; line-height: 20px; letter-spacing: 0.01em; color: ${TOKENS.goldSoft};">
                                         Stayora
                                     </td>
                                     ${safeNavStatus ? `
-                                    <td align="right" valign="middle" style="font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 12px; letter-spacing: -0.12px; color: ${navStatusColor};">
+                                    <td align="right" valign="middle" style="font-family: ${FONT_MONO}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0.02em; color: ${navStatusColor};">
                                         ${safeNavStatus}
                                     </td>
                                     ` : ""}
@@ -256,12 +262,12 @@ function renderEmailLayout({
                     ${tilesHtml}
 
                     <tr>
-                        <td class="email-footer" style="background-color: ${TOKENS.canvasParchment}; padding: 36px 40px 40px; border-top: 1px solid ${TOKENS.hairline};">
-                            <p style="margin: 0 0 10px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 18px; letter-spacing: -0.12px; color: ${TOKENS.inkMuted80};">
+                        <td class="email-footer" style="background-color: ${TOKENS.surfacePearl}; padding: 28px 40px 32px; border-top: 1px solid ${TOKENS.hairline};">
+                            <p style="margin: 0 0 8px; font-family: ${FONT_TEXT}; font-size: 13px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                                 ${footerNoteHtml || defaultFooterNote}
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: -0.12px; color: ${TOKENS.inkMuted48};">
-                                &copy; ${year} Stayora. All rights reserved.
+                            <p style="margin: 0; font-family: ${FONT_MONO}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
+                                &copy; ${year} Stayora &middot; bookstayora.in
                             </p>
                         </td>
                     </tr>
@@ -323,10 +329,10 @@ export const sendOtpEmail = async (toEmail, otp, refCode = "") => {
             contentHtml: `
                 <div style="text-align: center;">
                     ${renderEyebrow("Account Verification", false)}
-                    <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                    <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                         Verify your account.
                     </h1>
-                    <p style="margin: 0 auto; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                    <p style="margin: 0 auto; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                         Enter the 6-digit verification code below to continue on Stayora.
                     </p>
                 </div>
@@ -337,13 +343,13 @@ export const sendOtpEmail = async (toEmail, otp, refCode = "") => {
             padding: "44px 40px",
             contentHtml: `
                 <div style="text-align: center;">
-                    <p style="margin: 0 0 12px; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.bodyMuted};">
+                    <p style="margin: 0 0 12px; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.bodyMuted};">
                         Verification Code
                     </p>
                     <p class="email-otp" style="margin: 0 0 16px; font-family: ${FONT_MONO}; font-size: 40px; font-weight: 600; line-height: 44px; letter-spacing: 10px; padding-left: 10px; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
                         ${safeOtp}
                     </p>
-                    <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.bodyMuted};">
+                    <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.bodyMuted};">
                         Valid for <strong style="font-weight: 600; color: ${TOKENS.bodyOnDark};">10 minutes</strong>${safeRef ? ` &middot; Ref <span style="font-family: ${FONT_MONO}; color: ${TOKENS.primaryOnDark};">${safeRef}</span>` : ""}
                     </p>
                 </div>
@@ -353,7 +359,7 @@ export const sendOtpEmail = async (toEmail, otp, refCode = "") => {
             bg: TOKENS.canvas,
             padding: "28px 40px",
             contentHtml: `
-                <p style="margin: 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted48};">
+                <p style="margin: 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
                     If you didn&rsquo;t request this code, you can safely ignore this email.
                 </p>
             `,
@@ -397,10 +403,10 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
             padding: "48px 40px 40px",
             contentHtml: `
                 ${renderEyebrow("Booking Confirmed", false)}
-                <h1 class="email-headline" style="margin: 0 0 12px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                <h1 class="email-headline" style="margin: 0 0 12px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                     Your stay is confirmed.
                 </h1>
-                <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                     Everything is ready for your upcoming stay at <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hotelName}</strong>.
                 </p>
             `,
@@ -411,19 +417,19 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
             contentHtml: `
                 <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0">
                     <tr>
-                        <td width="50%" style="padding-right: 20px; border-right: 1px solid #3d3d40; vertical-align: top;">
-                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: -0.12px; color: ${TOKENS.bodyMuted};">
+                        <td width="50%" style="padding-right: 20px; border-right: 1px solid ${TOKENS.surfaceTileBorder}; vertical-align: top;">
+                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0.02em; color: ${TOKENS.bodyMuted};">
                                 Check-In
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 600; line-height: 25px; letter-spacing: 0.231px; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
+                            <p style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 400; line-height: 26px; letter-spacing: 0; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
                                 ${safe.checkIn}
                             </p>
                         </td>
                         <td width="50%" style="padding-left: 24px; vertical-align: top;">
-                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: -0.12px; color: ${TOKENS.bodyMuted};">
+                            <p style="margin: 0 0 6px; font-family: ${FONT_TEXT}; font-size: 12px; font-weight: 400; line-height: 16px; letter-spacing: 0.02em; color: ${TOKENS.bodyMuted};">
                                 Check-Out
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 600; line-height: 25px; letter-spacing: 0.231px; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
+                            <p style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 400; line-height: 26px; letter-spacing: 0; color: ${TOKENS.bodyOnDark}; font-variant-numeric: tabular-nums;">
                                 ${safe.checkOut}
                             </p>
                         </td>
@@ -515,10 +521,10 @@ export const sendBookingCancellation = async (toEmail, booking) => {
             padding: "48px 40px 40px",
             contentHtml: `
                 ${renderEyebrow("Reservation Update", false)}
-                <h1 class="email-headline" style="margin: 0 0 12px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                <h1 class="email-headline" style="margin: 0 0 12px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                     Your booking has been cancelled.
                 </h1>
-                <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                     Your reservation at <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hotelName}</strong> has been cancelled as requested.
                 </p>
             `,
@@ -595,16 +601,16 @@ export const resetPassEmail = async (toEmail, message) => {
                   contentHtml: `
                       <div style="text-align: center;">
                           ${renderEyebrow("Password Reset", false)}
-                          <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                          <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                               Reset your password.
                           </h1>
-                          <p style="margin: 0 auto 28px; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                          <p style="margin: 0 auto 28px; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                               We received a request to reset the password for your Stayora account. Select the button below to choose a new password.
                           </p>
                           <div style="margin-bottom: 20px;">
                               ${renderPrimaryPill(safeMessage, "Reset Password", "center")}
                           </div>
-                          <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted48};">
+                          <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
                               This link expires in <strong style="font-weight: 600; color: ${TOKENS.ink};">10 minutes</strong>.
                           </p>
                       </div>
@@ -618,7 +624,7 @@ export const resetPassEmail = async (toEmail, message) => {
                       ${renderUtilityNoteCard({
                           title: "Direct Link",
                           bodyHtml: `
-                              <p style="margin: 0 0 8px; font-size: 14px; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted48};">
+                              <p style="margin: 0 0 8px; font-size: 14px; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
                                   If the button doesn&rsquo;t open, copy and paste this link into your browser:
                               </p>
                               <p style="margin: 0; font-family: ${FONT_MONO}; font-size: 12px; line-height: 18px; word-break: break-all;">
@@ -626,7 +632,7 @@ export const resetPassEmail = async (toEmail, message) => {
                               </p>
                           `,
                       })}
-                      <p style="margin: 20px 0 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted48};">
+                      <p style="margin: 20px 0 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
                           If you didn&rsquo;t request this, you can safely ignore this email. Your account remains secure.
                       </p>
                   `,
@@ -639,7 +645,7 @@ export const resetPassEmail = async (toEmail, message) => {
                   contentHtml: `
                       <div style="text-align: center;">
                           ${renderEyebrow("Account Notice", false)}
-                          <h1 class="email-headline" style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                          <h1 class="email-headline" style="margin: 0; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                               Sign-in notice.
                           </h1>
                       </div>
@@ -653,7 +659,7 @@ export const resetPassEmail = async (toEmail, message) => {
                       ${renderUtilityNoteCard({
                           bodyHtml: `<p style="margin: 0; color: ${TOKENS.ink};">${safeMessage}</p>`,
                       })}
-                      <p style="margin: 20px 0 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted48};">
+                      <p style="margin: 20px 0 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
                           If you didn&rsquo;t request this, you can safely ignore this email. Your account remains secure.
                       </p>
                   `,
@@ -683,10 +689,10 @@ export const passChangeAlertEmail = async (toEmail) => {
             contentHtml: `
                 <div style="text-align: center;">
                     ${renderEyebrow("Security Alert", false)}
-                    <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                    <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                         Your password was changed.
                     </h1>
-                    <p style="margin: 0 auto; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                    <p style="margin: 0 auto; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                         This is a confirmation that the password for your Stayora account was recently updated.
                     </p>
                 </div>
@@ -697,10 +703,10 @@ export const passChangeAlertEmail = async (toEmail) => {
             padding: "36px 40px",
             contentHtml: `
                 <div style="text-align: center;">
-                    <p style="margin: 0 0 10px; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 600; line-height: 25px; letter-spacing: 0.231px; color: ${TOKENS.bodyOnDark};">
+                    <p style="margin: 0 0 10px; font-family: ${FONT_DISPLAY}; font-size: 21px; font-weight: 400; line-height: 26px; letter-spacing: 0; color: ${TOKENS.bodyOnDark};">
                         Didn&rsquo;t make this change?
                     </p>
-                    <p style="margin: 0 auto; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.bodyMuted};">
+                    <p style="margin: 0 auto; max-width: 440px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.bodyMuted};">
                         Sign in to Stayora using your usual method and reset your password immediately to keep your account protected.
                     </p>
                 </div>
@@ -710,7 +716,7 @@ export const passChangeAlertEmail = async (toEmail) => {
             bg: TOKENS.canvas,
             padding: "28px 40px",
             contentHtml: `
-                <p style="margin: 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted48};">
+                <p style="margin: 0; text-align: center; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted48};">
                     For your security, never share your password or verification codes with anyone.
                 </p>
             `,
@@ -748,10 +754,10 @@ export const sendPropertyApprovedEmail = async (toEmail, property) => {
             padding: "48px 40px 44px",
             contentHtml: `
                 ${renderEyebrow("Listing Approved", false)}
-                <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                     Your listing is now live.
                 </h1>
-                <p style="margin: 0 0 28px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                <p style="margin: 0 0 28px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                     Hi <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hostName}</strong>, your property <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.title}</strong> has passed verification and is now live for guests to book on Stayora.
                 </p>
                 ${renderPrimaryPill(safe.listingUrl, "View Live Listing", "left")}
@@ -812,10 +818,10 @@ export const sendPropertyRejectedEmail = async (toEmail, property) => {
             padding: "48px 40px 44px",
             contentHtml: `
                 ${renderEyebrow("Review Update", false)}
-                <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.ink};">
                     Updates needed for your listing.
                 </h1>
-                <p style="margin: 0 0 28px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.inkMuted80};">
+                <p style="margin: 0 0 28px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                     Hi <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.hostName}</strong>, your property <strong style="font-weight: 600; color: ${TOKENS.ink};">${safe.title}</strong> could not be approved (or has been unlisted) after review. Review the notes below to update and resubmit.
                 </p>
                 ${renderPrimaryPill(safe.editUrl, "Edit & Update Listing", "left")}
@@ -886,16 +892,16 @@ export const sendHostWelcomeEmail = async (toEmail, hostName = "") => {
             contentHtml: `
                 <div style="text-align: center;">
                     ${renderEyebrow("Stayora Hosting", true)}
-                    <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 34px; font-weight: 600; line-height: 38px; letter-spacing: -0.374px; color: ${TOKENS.bodyOnDark};">
+                    <h1 class="email-headline" style="margin: 0 0 14px; font-family: ${FONT_DISPLAY}; font-size: 30px; font-weight: 400; line-height: 36px; letter-spacing: -0.01em; color: ${TOKENS.bodyOnDark};">
                         Welcome to Stayora Hosting.
                     </h1>
-                    <p style="margin: 0 auto 28px; max-width: 450px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 25px; letter-spacing: -0.374px; color: ${TOKENS.bodyMuted};">
+                    <p style="margin: 0 auto 28px; max-width: 450px; font-family: ${FONT_TEXT}; font-size: 15px; font-weight: 400; line-height: 24px; letter-spacing: 0; color: ${TOKENS.bodyMuted};">
                         ${greeting} You&rsquo;re ready to list properties and welcome guests while keeping full access to your personal trips.
                     </p>
                     <div style="margin-bottom: 18px;">
                         ${renderPrimaryPill(safe.newListingUrl, "List Your First Stay", "center")}
                     </div>
-                    <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 24px; letter-spacing: -0.374px;">
+                    <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 400; line-height: 24px; letter-spacing: 0;">
                         <a href="${safe.dashboardUrl}" target="_blank" rel="noopener noreferrer" style="color: ${TOKENS.primaryOnDark}; text-decoration: none;">Open Host Dashboard &rsaquo;</a>
                     </p>
                 </div>
@@ -905,9 +911,9 @@ export const sendHostWelcomeEmail = async (toEmail, hostName = "") => {
             bg: TOKENS.canvasParchment,
             padding: "36px 40px 40px",
             contentHtml: `
-                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 18px; border-collapse: separate; overflow: hidden;">
+                <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: ${TOKENS.canvas}; border: 1px solid ${TOKENS.hairline}; border-radius: 12px; border-collapse: separate; overflow: hidden;">
                     <tr>
-                        <td colspan="2" style="padding: 16px 24px 12px; border-bottom: 1px solid ${TOKENS.dividerSoft}; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: -0.224px; color: ${TOKENS.ink};">
+                        <td colspan="2" style="padding: 16px 24px 12px; border-bottom: 1px solid ${TOKENS.dividerSoft}; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 600; line-height: 18px; letter-spacing: 0; color: ${TOKENS.ink};">
                             Getting Started
                         </td>
                     </tr>
@@ -916,10 +922,10 @@ export const sendHostWelcomeEmail = async (toEmail, hostName = "") => {
                             01
                         </td>
                         <td valign="top" style="padding: 16px 24px 16px 8px; border-bottom: 1px solid ${TOKENS.dividerSoft};">
-                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: 0; color: ${TOKENS.ink};">
                                 List your stay
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted80};">
+                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                                 Add photos, room categories, nightly rates, and your cancellation policy.
                             </p>
                         </td>
@@ -929,10 +935,10 @@ export const sendHostWelcomeEmail = async (toEmail, hostName = "") => {
                             02
                         </td>
                         <td valign="top" style="padding: 16px 24px 16px 8px; border-bottom: 1px solid ${TOKENS.dividerSoft};">
-                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: 0; color: ${TOKENS.ink};">
                                 Quick verification
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted80};">
+                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                                 Our team reviews every listing so guests can book with complete confidence.
                             </p>
                         </td>
@@ -942,10 +948,10 @@ export const sendHostWelcomeEmail = async (toEmail, hostName = "") => {
                             03
                         </td>
                         <td valign="top" style="padding: 16px 24px 16px 8px;">
-                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: -0.374px; color: ${TOKENS.ink};">
+                            <p style="margin: 0 0 4px; font-family: ${FONT_TEXT}; font-size: 17px; font-weight: 600; line-height: 21px; letter-spacing: 0; color: ${TOKENS.ink};">
                                 Go live &amp; host
                             </p>
-                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: -0.224px; color: ${TOKENS.inkMuted80};">
+                            <p style="margin: 0; font-family: ${FONT_TEXT}; font-size: 14px; font-weight: 400; line-height: 20px; letter-spacing: 0; color: ${TOKENS.inkMuted80};">
                                 Receive bookings and manage upcoming stays from your Host Dashboard.
                             </p>
                         </td>
