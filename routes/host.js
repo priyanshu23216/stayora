@@ -2,6 +2,7 @@ import express from "express";
 import multer from "multer";
 import { v4 as uuidv4 } from "uuid";
 import db from "../config/db.js";
+import redis from "../config/redis.js";
 import upload from "../config/multer.js";
 import { isLoggedIn, isHost, isValidUuid } from "../middlewares/auth.js";
 import { verifyCsrfToken } from "../middlewares/csrf.js";
@@ -127,6 +128,66 @@ async function syncPropertyRoomStats(connection, propertyId) {
 function formatSqlTime(timeStr) {
     return timeStr.length === 5 ? `${timeStr}:00` : timeStr;
 }
+
+/* ==========================================================================
+   0. PINCODE GEOCODING (Auto-fetch lat/lng for Host Map Picker)
+   ========================================================================== */
+
+hostRouter.get("/geocode", async (req, res) => {
+    try {
+        const pincode = String(req.query.pincode || "").trim();
+        if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+            return res.status(400).json({ found: false });
+        }
+
+        // Step 1: Check if pincode is already cached in Redis
+        const cacheKey = `geocode:pin:${pincode}`;
+        let cached = null;
+        try {
+            cached = await redis.get(cacheKey);
+        } catch (err) {
+            // Redis unavailable -> fall through to live lookup
+        }
+
+        if (cached) {
+            return res.json(JSON.parse(cached));
+        }
+
+        // Step 2: Cache miss -> fetch lat & lng from OpenStreetMap Nominatim
+        const url = `https://nominatim.openstreetmap.org/search?postalcode=${pincode}&countrycodes=in&format=json&limit=1`;
+        const response = await fetch(url, {
+            headers: { "User-Agent": "Stayora/1.0 (+https://bookstayora.in)" },
+            signal: AbortSignal.timeout(4000),
+        });
+
+        if (!response.ok) {
+            return res.json({ found: false });
+        }
+
+        const results = await response.json();
+        if (!results.length) {
+            return res.json({ found: false });
+        }
+
+        const lat = Number(results[0].lat);
+        const lng = Number(results[0].lon);
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+            return res.json({ found: false });
+        }
+
+        // Step 3: Save in Redis for 30 days and return JSON
+        const payload = { found: true, lat, lng };
+        try {
+            await redis.set(cacheKey, JSON.stringify(payload), "EX", 2592000);
+        } catch (err) {
+            // Skip caching if Redis is temporarily unavailable
+        }
+
+        return res.json(payload);
+    } catch (err) {
+        return res.json({ found: false });
+    }
+});
 
 // Helper 5: Safe rollback wrapper
 async function safeRollback(connection) {

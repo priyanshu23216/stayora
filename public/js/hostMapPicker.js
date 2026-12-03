@@ -61,6 +61,7 @@
         const latInput = document.getElementById("latitude");
         const lngInput = document.getElementById("longitude");
         const cityInput = document.getElementById("city");
+        const pincodeInput = document.getElementById("pincode");
         const statusEl = document.getElementById("hostMapStatus");
         const clearBtn = document.getElementById("hostMapClearBtn");
 
@@ -105,6 +106,7 @@
 
         let marker = null;
         let radiusCircle = null;
+        let lastPin = pincodeInput ? pincodeInput.value.trim() : "";
 
         function updateStatus(lat, lng) {
             if (!statusEl) return;
@@ -177,6 +179,7 @@
             }
             latInput.value = "";
             lngInput.value = "";
+            lastPin = "";
             updateStatus(null, null);
         }
 
@@ -228,6 +231,45 @@
                         map.flyTo(coords, 12, { duration: 0.65 });
                     }
                 }, 300);
+            });
+        }
+
+        if (pincodeInput) {
+            let pinTimer = null;
+
+            pincodeInput.addEventListener("input", () => {
+                if (pinTimer) window.clearTimeout(pinTimer);
+
+                const pin = pincodeInput.value.trim();
+                if (!/^[1-9][0-9]{5}$/.test(pin) || pin === lastPin) return;
+
+                pinTimer = window.setTimeout(async () => {
+                    if (statusEl) {
+                        statusEl.textContent = `Locating pincode ${pin}...`;
+                    }
+
+                    try {
+                        const res = await fetch(`/host/geocode?pincode=${pin}`);
+                        if (!res.ok) {
+                            throw new Error("Geocode request failed");
+                        }
+
+                        const data = await res.json();
+                        if (pincodeInput.value.trim() !== pin) return;
+
+                        if (data.found) {
+                            lastPin = pin;
+                            setPin(data.lat, data.lng, true);
+                            map.flyTo([data.lat, data.lng], 13, { duration: 0.7 });
+                        } else if (statusEl) {
+                            statusEl.textContent = "Pincode not found. Click on the map to pin manually.";
+                        }
+                    } catch (err) {
+                        if (statusEl) {
+                            statusEl.textContent = "Could not locate pincode. Click on the map to pin manually.";
+                        }
+                    }
+                }, 350);
             });
         }
     });
