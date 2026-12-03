@@ -214,7 +214,9 @@
                         required
                     >
                 </div>
+            </div>
 
+            <div class="host-field-grid host-time-row">
                 <div class="host-field">
                     <label for="checkInTime">Check-in Time</label>
                     <input
@@ -236,14 +238,62 @@
                         required
                     >
                 </div>
+            </div>
 
-                <div class="host-field">
-                    <label for="cancellationPolicy">Cancellation Policy</label>
-                    <select id="cancellationPolicy" name="cancellationPolicy" required>
-                        <option value="Flexible - Free cancellation up to 24 hours before check-in">Flexible (24h before check-in)</option>
-                        <option value="Moderate - 100% refund up to 5 days, 60% up to 3 days, 50% up to 48 hours before check-in">Moderate (5d: 100%, 3d: 60%, 48h: 50%)</option>
-                        <option value="Strict - 50% refund up to 7 days before check-in">Strict (7 days before check-in)</option>
-                    </select>
+            <div class="host-policy-section" role="radiogroup" aria-labelledby="cancellationPolicyHeading">
+                <span class="host-policy-heading" id="cancellationPolicyHeading">Cancellation Policy</span>
+                <div class="host-policy-grid">
+                    <label class="host-policy-card">
+                        <input
+                            type="radio"
+                            name="cancellationPolicy"
+                            value="Flexible - Free cancellation up to 24 hours before check-in"
+                            class="host-policy-radio"
+                            checked
+                            required
+                        >
+                        <span class="host-policy-surface">
+                            <span class="host-policy-top">
+                                <span class="host-policy-title">Flexible</span>
+                                <span class="host-policy-dot" aria-hidden="true"></span>
+                            </span>
+                            <span class="host-policy-desc">Full refund up to 24 hours before check-in.</span>
+                        </span>
+                    </label>
+
+                    <label class="host-policy-card">
+                        <input
+                            type="radio"
+                            name="cancellationPolicy"
+                            value="Moderate - 100% refund up to 5 days, 60% up to 3 days, 50% up to 48 hours before check-in"
+                            class="host-policy-radio"
+                            required
+                        >
+                        <span class="host-policy-surface">
+                            <span class="host-policy-top">
+                                <span class="host-policy-title">Moderate</span>
+                                <span class="host-policy-dot" aria-hidden="true"></span>
+                            </span>
+                            <span class="host-policy-desc">100% up to 5 days &middot; 60% up to 3 days &middot; 50% up to 48 hours.</span>
+                        </span>
+                    </label>
+
+                    <label class="host-policy-card">
+                        <input
+                            type="radio"
+                            name="cancellationPolicy"
+                            value="Strict - 50% refund up to 7 days before check-in"
+                            class="host-policy-radio"
+                            required
+                        >
+                        <span class="host-policy-surface">
+                            <span class="host-policy-top">
+                                <span class="host-policy-title">Strict</span>
+                                <span class="host-policy-dot" aria-hidden="true"></span>
+                            </span>
+                            <span class="host-policy-desc">50% refund up to 7 days before check-in.</span>
+                        </span>
+                    </label>
                 </div>
             </div>
         </div>
