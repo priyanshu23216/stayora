@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { buildShortBookingRef, generateBookingConfirmationPdf } from "./bookingPdf.js";
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 const DEFAULT_FROM = "Stayora <noreply@bookstayora.in>";
@@ -279,7 +280,7 @@ function renderEmailLayout({
 </html>`;
 }
 
-async function sendEmail({ to, subject, html, replyTo }) {
+async function sendEmail({ to, subject, html, replyTo, attachments = [] }) {
     const apiKey = process.env.RESEND_API_KEY;
     if (!apiKey) {
         throw new Error("RESEND_API_KEY is not configured in environment variables");
@@ -294,6 +295,10 @@ async function sendEmail({ to, subject, html, replyTo }) {
 
     if (replyTo) {
         payload.reply_to = replyTo;
+    }
+
+    if (Array.isArray(attachments) && attachments.length > 0) {
+        payload.attachments = attachments;
     }
 
     const response = await fetch(RESEND_API_URL, {
@@ -479,6 +484,19 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
         }),
     ].join("");
 
+    let attachments = [];
+    try {
+        const pdfBuffer = await generateBookingConfirmationPdf(booking);
+        const shortRef = buildShortBookingRef(booking.bookingId);
+        attachments.push({
+            filename: `Stayora-Booking-${shortRef}.pdf`,
+            content: pdfBuffer.toString("base64"),
+            content_type: "application/pdf",
+        });
+    } catch (pdfErr) {
+        console.error("Booking confirmation PDF generation failed (sending HTML email without attachment):", pdfErr);
+    }
+
     return await sendEmail({
         to: toEmail,
         replyTo: supportEmail,
@@ -492,6 +510,7 @@ export const sendBookingConfirmation = async (toEmail, booking) => {
             tilesHtml,
             footerNoteHtml: `Need to make changes or have questions? Reply to this email or contact <a href="mailto:${safeSupportEmail}" style="color: ${TOKENS.primary}; text-decoration: none;">${safeSupportEmail}</a>.`,
         }),
+        attachments,
     });
 };
 

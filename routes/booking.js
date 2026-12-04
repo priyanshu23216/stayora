@@ -458,6 +458,7 @@ bookingRouter.post("/checkout/:token/confirm", bookingRateLimiter, async (req, r
         const roomResult = await connection.execute(
             `SELECT rooms.*,
                     properties.title AS property_title,
+                    properties.PROPERTY_TYPE AS property_type,
                     properties.location AS property_location,
                     properties.city AS property_city,
                     properties.state AS property_state,
@@ -468,6 +469,7 @@ bookingRouter.post("/checkout/:token/confirm", bookingRateLimiter, async (req, r
                     properties.verification_status,
                     properties.HOST_ID,
                     properties.check_in_time,
+                    properties.check_out_time,
                     properties.cancellation_policy
              FROM rooms
              JOIN properties ON rooms.property_id = properties.ID
@@ -633,16 +635,26 @@ bookingRouter.post("/checkout/:token/confirm", bookingRateLimiter, async (req, r
                 return sendBookingConfirmation(req.user.EMAIL, {
                     bookingId: bookingId,
                     hotelName: room.property_title,
+                    propertyType: room.property_type,
+                    city: room.property_city,
                     address: fullAddress,
                     directionsUrl: directionsUrl,
                     roomType: room.ROOM_TYPE,
                     roomsCount: roomsCount,
+                    nights: nights,
+                    pricePerNight: Number(room.PRICE_PER_NIGHT),
                     checkIn: checkIn,
                     checkOut: checkOut,
+                    checkInTime: formatTime12Hour(room.check_in_time, "12:00:00"),
+                    checkOutTime: formatTime12Hour(room.check_out_time, "11:00:00"),
                     guests: guests,
                     totalPrice: totalAmount,
+                    guestName: req.user.NAME,
+                    guestEmail: req.user.EMAIL,
                     hostName: host.NAME,
                     hostEmail: host.EMAIL,
+                    cancellationPolicy: policySnapshot,
+                    orderRef: orderId,
                 });
             })
             .catch((emailErr) => {
