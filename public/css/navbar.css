@@ -198,12 +198,12 @@ body:has(.hero) .site-header {
 .nav-logo {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 22px;
+    font-size: 23px;
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.036em;
     color: #1b4d7e;
     text-decoration: none;
     white-space: nowrap;
@@ -228,8 +228,8 @@ body:has(.hero) .site-header {
 }
 
 .nav-logo .brand-mark-svg {
-    width: 30px;
-    height: 27px;
+    width: 32px;
+    height: 29px;
     padding: 0;
     border: none;
     border-radius: 0;
@@ -275,14 +275,17 @@ body:has(.hero) .site-header {
     order: 3;
     flex: 1 1 100%;
     max-width: 100%;
+    min-height: 46px;
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     background: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.13);
-    box-shadow: 0 2px 8px rgba(31, 27, 22, 0.05);
+    box-shadow:
+        0 2px 10px rgba(15, 23, 42, 0.06),
+        0 1px 2px rgba(15, 23, 42, 0.04);
     border-radius: 9999px;
-    padding: 4px 5px 4px 15px;
+    padding: 5px 6px 5px 18px;
     transition:
         border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
@@ -293,7 +296,9 @@ body:has(.hero) .site-header {
 .nav-search:hover {
     background: #ffffff;
     border-color: rgba(31, 27, 22, 0.24);
-    box-shadow: 0 4px 14px rgba(31, 27, 22, 0.08);
+    box-shadow:
+        0 6px 18px rgba(15, 23, 42, 0.09),
+        0 1px 3px rgba(15, 23, 42, 0.05);
 }
 
 .nav-search:focus-within,
@@ -302,14 +307,14 @@ body:has(.hero) .site-header {
     border-color: #1b4d7e;
     box-shadow:
         0 0 0 3px rgba(27, 77, 126, 0.12),
-        0 8px 22px rgba(31, 27, 22, 0.08);
+        0 8px 24px rgba(15, 23, 42, 0.09);
 }
 
 .nav-search-pin {
     position: relative;
     z-index: 1;
-    width: 15px;
-    height: 15px;
+    width: 16px;
+    height: 16px;
     color: #5e554a;
     flex-shrink: 0;
 }
@@ -324,17 +329,17 @@ body:has(.hero) .site-header {
     background: transparent;
     color-scheme: light;
     font-family: var(--stayora-font-text);
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 400;
     line-height: 20px;
-    letter-spacing: 0;
-    color: #1f1b16;
+    letter-spacing: -0.005em;
+    color: #171512;
     padding-right: 4px;
 }
 
 .nav-search-input::placeholder {
     color: #7b7266;
-    transition: color 0.24s var(--ease-stayora-out), transform 0.28s var(--ease-stayora-out);
+    transition: color 0.2s var(--ease-stayora-out);
 }
 
 .nav-search:focus-within .nav-search-input::placeholder {
@@ -346,12 +351,12 @@ body:has(.hero) .site-header {
     position: relative;
     z-index: 1;
     font-family: var(--stayora-font-mono);
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 500;
-    color: #6b6155;
-    background-color: #efe9df;
+    color: #5e554a;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.08);
-    padding: 3px 8px;
+    padding: 4px 9px;
     border-radius: 9999px;
     white-space: nowrap;
     flex-shrink: 0;
@@ -392,13 +397,13 @@ body:has(.hero) .site-header {
 .nav-search-btn {
     position: relative;
     z-index: 1;
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     border: 1px solid #1b4d7e;
     border-radius: 9999px;
     background: #1b4d7e;
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(27, 77, 126, 0.2);
+    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.22);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -426,9 +431,9 @@ body:has(.hero) .site-header {
 .nav-search-btn svg {
     position: relative;
     z-index: 1;
-    width: 14px;
-    height: 14px;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 15px;
+    height: 15px;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-search-btn:hover svg {
@@ -765,14 +770,14 @@ body:has(.hero) .site-header {
 
 .nav-link {
     font-family: var(--stayora-font-text);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0;
-    color: #3d3730;
+    line-height: 18px;
+    letter-spacing: -0.008em;
+    color: #2d2823;
     text-decoration: none;
     text-align: center;
-    padding: 8px 13px;
+    padding: 10px 15px;
     border-radius: 9999px;
     white-space: nowrap;
     transition: color 0.18s ease;
@@ -786,19 +791,19 @@ body:has(.hero) .site-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 34px;
+    min-height: 40px;
     font-family: var(--stayora-font-text);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
-    letter-spacing: 0;
-    color: #1f1b16;
+    letter-spacing: -0.008em;
+    color: #171512;
     text-decoration: none;
     text-align: center;
-    padding: 0 15px;
+    padding: 0 18px;
     border-radius: 9999px;
-    border: 1px solid rgba(31, 27, 22, 0.14);
-    background-color: #f4efe6;
+    border: 1px solid rgba(31, 27, 22, 0.13);
+    background-color: #f4f4f2;
     white-space: nowrap;
     transition:
         background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -808,8 +813,8 @@ body:has(.hero) .site-header {
 }
 
 .nav-host-btn:hover {
-    background-color: #eae2d5;
-    border-color: rgba(31, 27, 22, 0.26);
+    background-color: #eaeae6;
+    border-color: rgba(31, 27, 22, 0.24);
     color: #171512;
     transform: translateY(-1px);
 }
@@ -822,16 +827,16 @@ body:has(.hero) .site-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 34px;
+    min-height: 40px;
     font-family: var(--stayora-font-text);
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: -0.008em;
     color: #1b4d7e;
     text-decoration: none;
     text-align: center;
-    padding: 0 15px;
+    padding: 0 18px;
     border-radius: 9999px;
     border: 1px solid rgba(27, 77, 126, 0.22);
     background-color: rgba(27, 77, 126, 0.08);
@@ -860,15 +865,15 @@ body:has(.hero) .site-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 36px;
+    min-height: 40px;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: -0.008em;
     text-decoration: none;
     text-align: center;
-    padding: 0 18px;
+    padding: 0 20px;
     border-radius: 9999px;
     white-space: nowrap;
     transition:
@@ -885,33 +890,33 @@ body:has(.hero) .site-header {
 
 .nav-btn-login {
     background-color: #ffffff;
-    color: #1f1b16;
+    color: #171512;
     border: 1px solid rgba(31, 27, 22, 0.16);
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .nav-btn-primary {
     background-color: #1b4d7e;
     color: #ffffff;
     border: 1px solid #1b4d7e;
-    font-weight: 500;
+    font-weight: 600;
     box-shadow: 0 2px 8px rgba(27, 77, 126, 0.22);
 }
 
 .nav-btn-outline {
     background-color: #ffffff;
-    color: #1f1b16;
+    color: #171512;
     border: 1px solid rgba(31, 27, 22, 0.16);
-    box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 @media (hover: hover) and (pointer: fine) {
     .nav-btn-login:hover,
     .nav-btn-outline:hover {
-        background-color: #f4efe6;
+        background-color: #f4f4f2;
         border-color: rgba(31, 27, 22, 0.28);
         color: #171512;
-        box-shadow: 0 3px 10px rgba(31, 27, 22, 0.06);
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
         transform: translateY(-1px);
     }
 
@@ -927,8 +932,9 @@ body:has(.hero) .site-header {
 @media (min-width: 901px) {
     .navbar {
         flex-wrap: nowrap;
-        padding: 10px 28px;
-        gap: 20px;
+        max-width: 1380px;
+        padding: 13px 32px;
+        gap: 24px;
     }
 
     .nav-toggle {
@@ -937,8 +943,8 @@ body:has(.hero) .site-header {
 
     .nav-search {
         order: 0;
-        flex: 1 1 300px;
-        max-width: 430px;
+        flex: 1 1 320px;
+        max-width: 480px;
         margin: 0 auto;
     }
 
@@ -954,9 +960,19 @@ body:has(.hero) .site-header {
     }
 }
 
+@media (min-width: 1280px) {
+    .navbar {
+        padding: 14px 36px;
+    }
+
+    .nav-search {
+        max-width: 500px;
+    }
+}
+
 .flash-stack {
     position: fixed;
-    top: 80px;
+    top: 86px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1500;
@@ -1131,19 +1147,20 @@ body:has(.hero) .site-header {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 9px;
     width: 100%;
-    padding: 5px 12px 5px 6px;
+    min-height: 40px;
+    padding: 5px 14px 5px 7px;
     border-radius: 9999px;
     border: 1px solid rgba(31, 27, 22, 0.14);
     background-color: #ffffff;
-    box-shadow: 0 1px 3px rgba(31, 27, 22, 0.05);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     color: #171512;
     font-family: var(--stayora-font-text);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 500;
-    line-height: 16px;
-    letter-spacing: 0;
+    line-height: 18px;
+    letter-spacing: -0.008em;
     cursor: pointer;
     white-space: nowrap;
     transition:
@@ -1155,9 +1172,9 @@ body:has(.hero) .site-header {
 
 .nav-profile-trigger:hover,
 .nav-profile.is-open .nav-profile-trigger {
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border-color: rgba(27, 77, 126, 0.3);
-    box-shadow: 0 4px 12px rgba(31, 27, 22, 0.07);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
 }
 
 .nav-profile-trigger:active {
@@ -1166,8 +1183,8 @@ body:has(.hero) .site-header {
 
 .nav-profile-avatar,
 .nav-profile-initial {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 9999px;
     flex-shrink: 0;
 }
@@ -1186,7 +1203,7 @@ body:has(.hero) .site-header {
     background: #1b4d7e;
     color: #ffffff;
     font-family: var(--stayora-font-display);
-    font-size: 12px;
+    font-size: 13px;
     font-weight: 600;
     line-height: 1;
 }

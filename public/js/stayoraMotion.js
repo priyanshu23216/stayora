@@ -196,28 +196,8 @@
         statusPill.classList.remove("is-visible");
     }
 
-    function observeImages(root) {
-        if (prefersReducedMotion) return;
-        const container = root || document;
-        const images = container.querySelectorAll(
-            ".listing-img, .destination-img, .gallery-img, .room-main-img, .guest-booking-img"
-        );
-
-        images.forEach((img) => {
-            if (img.complete && img.naturalWidth > 0) {
-                return;
-            }
-
-            img.classList.add("is-img-loading");
-
-            const reveal = () => {
-                img.classList.remove("is-img-loading");
-                img.classList.add("is-img-loaded");
-            };
-
-            img.addEventListener("load", reveal, { once: true });
-            img.addEventListener("error", reveal, { once: true });
-        });
+    function observeImages() {
+        // Images decode natively off-main-thread via decoding="async" with zero JS opacity gating
     }
 
     function initBrandIntro() {

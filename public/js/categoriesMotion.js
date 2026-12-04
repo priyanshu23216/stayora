@@ -72,53 +72,26 @@
         sections.forEach((section) => spyObserver.observe(section));
     }
 
-    if (dock) {
-        const dockWrap = dock.parentElement;
-        let rafPending = false;
-
-        const updateStuckState = () => {
-            rafPending = false;
-            if (!dockWrap) return;
-            const rect = dockWrap.getBoundingClientRect();
-            dock.classList.toggle("is-stuck", rect.top <= 74);
-        };
-
-        window.addEventListener(
-            "scroll",
-            () => {
-                if (rafPending) return;
-                rafPending = true;
-                window.requestAnimationFrame(updateStuckState);
-            },
-            { passive: true }
-        );
-        updateStuckState();
+    if (dock && "IntersectionObserver" in window) {
+        const sentinel = document.createElement("div");
+        sentinel.setAttribute("aria-hidden", "true");
+        sentinel.style.cssText = "position:relative;height:1px;width:100%;pointer-events:none;";
+        if (dock.parentElement) {
+            dock.parentElement.insertBefore(sentinel, dock);
+            const stickyObserver = new IntersectionObserver(
+                (entries) => {
+                    const entry = entries[0];
+                    if (entry) {
+                        dock.classList.toggle("is-stuck", !entry.isIntersecting);
+                    }
+                },
+                { rootMargin: "-74px 0px 0px 0px", threshold: 0 }
+            );
+            stickyObserver.observe(sentinel);
+        }
     }
 
-    if (!prefersReducedMotion && "IntersectionObserver" in window && revealEls.length > 0) {
-        root.classList.add("has-cat-motion");
-
-        const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add("is-revealed");
-                    observer.unobserve(entry.target);
-                });
-            },
-            {
-                rootMargin: "0px 0px -8% 0px",
-                threshold: 0.06,
-            }
-        );
-
-        revealEls.forEach((el, index) => {
-            if (index === 0) {
-
-                el.classList.add("is-revealed");
-            } else {
-                revealObserver.observe(el);
-            }
-        });
-    }
+    revealEls.forEach((el) => {
+        el.classList.add("is-revealed");
+    });
 })();
