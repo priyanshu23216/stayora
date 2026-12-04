@@ -30,7 +30,6 @@ body:has(.admin-page) {
     justify-content: space-between;
     gap: 16px;
     margin-bottom: 26px;
-    animation: adminPageRise 0.54s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
 }
 
 .admin-eyebrow {
@@ -81,16 +80,11 @@ body:has(.admin-page) {
     text-decoration: none;
     color: inherit;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.015);
-    animation: adminPageRise 0.58s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
     transition:
-        transform 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.22s ease;
+        transform 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.2s ease;
 }
-
-.admin-kpi-card:nth-child(2) { animation-delay: 0.04s; }
-.admin-kpi-card:nth-child(3) { animation-delay: 0.08s; }
-.admin-kpi-card:nth-child(4) { animation-delay: 0.12s; }
 
 a.admin-kpi-card:hover {
     transform: translateY(-3px);

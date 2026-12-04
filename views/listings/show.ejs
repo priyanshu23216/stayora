@@ -73,14 +73,14 @@
             aria-label="View <%= property.title %> main photo in fullscreen"
             style="view-transition-name: stay-photo-<%= property.ID %>;"
         >
-            <img src="<%= property.image %>" alt="<%= property.title %>" class="gallery-img">
+            <img src="<%= property.image %>" alt="<%= property.title %>" class="gallery-img" fetchpriority="high" decoding="async">
         </div>
 
         <% if (propertyImages.length > 0) { %>
             <div class="gallery-side">
                 <% for (let i = 0; i < propertyImages.length && i < 4; i++) { %>
                     <div class="gallery-side-item" data-gallery-index="<%= i + 1 %>" tabindex="0" role="button" aria-label="View <%= property.title %> photo <%= i + 1 %> in fullscreen">
-                        <img src="<%= propertyImages[i].IMAGE_URL %>" alt="<%= property.title %> photo <%= i + 1 %>" class="gallery-img">
+                        <img src="<%= propertyImages[i].IMAGE_URL %>" alt="<%= property.title %> photo <%= i + 1 %>" class="gallery-img" loading="lazy" decoding="async">
                     </div>
                 <% } %>
             </div>
@@ -103,11 +103,20 @@
 
             <section class="show-host-bar">
                 <div class="host-info-left">
-                    <% if (host.avatar_url) { %>
-                        <img src="<%= host.avatar_url %>" alt="<%= host.NAME %>" class="host-avatar-img">
-                    <% } else { %>
-                        <div class="host-avatar-fallback"><%= host.NAME.charAt(0).toUpperCase() %></div>
-                    <% } %>
+                    <div class="host-avatar-wrap">
+                        <% if (host.avatar_url) { %>
+                            <img src="<%= host.avatar_url %>" alt="<%= host.NAME %>" class="host-avatar-img" loading="lazy" decoding="async">
+                        <% } else { %>
+                            <div class="host-avatar-fallback"><%= host.NAME.charAt(0).toUpperCase() %></div>
+                        <% } %>
+                        <% if (host.is_host_verified === 1) { %>
+                            <span class="host-avatar-seal" title="Verified Host" aria-label="Verified Host">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                        <% } %>
+                    </div>
 
                     <div class="host-text">
                         <div class="host-name-row">
@@ -241,17 +250,17 @@
 
                         <div class="room-media">
                             <% if (room.images.length > 0) { %>
-                                <img src="<%= room.images[0].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img">
+                                <img src="<%= room.images[0].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img" loading="lazy" decoding="async">
 
                                 <% if (room.images.length > 1) { %>
                                     <div class="room-thumbs">
                                         <% for (let k = 1; k < room.images.length; k++) { %>
-                                            <img src="<%= room.images[k].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %> extra photo" class="room-thumb-img">
+                                            <img src="<%= room.images[k].IMAGE_URL %>" alt="<%= room.ROOM_TYPE %> extra photo" class="room-thumb-img" loading="lazy" decoding="async">
                                         <% } %>
                                     </div>
                                 <% } %>
                             <% } else { %>
-                                <img src="<%= property.image %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img">
+                                <img src="<%= property.image %>" alt="<%= room.ROOM_TYPE %>" class="room-main-img" loading="lazy" decoding="async">
                             <% } %>
                         </div>
 
@@ -353,7 +362,7 @@
                     <article class="review-card">
                         <div class="review-user-row">
                             <% if (reviewItem.reviewer_avatar) { %>
-                                <img src="<%= reviewItem.reviewer_avatar %>" alt="<%= reviewItem.reviewer_name %>" class="reviewer-avatar-img">
+                                <img src="<%= reviewItem.reviewer_avatar %>" alt="<%= reviewItem.reviewer_name %>" class="reviewer-avatar-img" loading="lazy" decoding="async">
                             <% } else { %>
                                 <div class="reviewer-avatar-fallback">
                                     <%= reviewItem.reviewer_name.charAt(0).toUpperCase() %>
@@ -401,7 +410,7 @@
                     <article class="similar-stay-card">
                         <div class="listing-media-wrap">
                             <a href="/listings/<%= rec.ID %>" class="similar-stay-media" aria-label="View <%= rec.title %>">
-                                <img src="<%= rec.image %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy">
+                                <img src="<%= rec.image %>" alt="<%= rec.title %>" class="listing-img similar-stay-img" loading="lazy" decoding="async">
                                 <span class="similar-stay-type"><%= rec.PROPERTY_TYPE %></span>
                             </a>
                             <% if (!currentUser || currentUser.ROLE !== 'admin') { %>

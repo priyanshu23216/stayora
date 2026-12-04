@@ -25,15 +25,14 @@ pageRouter.get("/categories", async (req, res, next) => {
     try {
         const cacheKey = "categories:all";
 
-        // Step 1: Check if categories data is already stored in Redis cache (fall back to MySQL if Redis is down)
-        let cachedData = null;
-        try {
-            cachedData = await redis.get(cacheKey);
-        } catch (cacheErr) {
-            console.error("Categories cache read error (falling back to MySQL):", cacheErr.message);
-        }
-
-        const savedPropertyIds = await getSavedPropertyIds(req.user);
+        // Step 1: Check Redis cache and user wishlist in parallel (fall back to MySQL if Redis is down)
+        const [cachedData, savedPropertyIds] = await Promise.all([
+            redis.get(cacheKey).catch((cacheErr) => {
+                console.error("Categories cache read error (falling back to MySQL):", cacheErr.message);
+                return null;
+            }),
+            getSavedPropertyIds(req.user),
+        ]);
 
         if (cachedData) {
             const parsedCategories = JSON.parse(cachedData);
@@ -54,34 +53,30 @@ pageRouter.get("/categories", async (req, res, next) => {
             { type: "hostel", heading: "Hostels", description: "Budget-friendly social stays for solo travellers and backpackers." }
         ];
 
-        const categories = [];
+        // Step 3: Fetch 4 approved properties for all 6 categories in parallel (1 round-trip instead of 6 sequential)
+        const categories = await Promise.all(
+            categoryList.map(async (categoryItem) => {
+                const [properties] = await db.execute(
+                    `SELECT ID, title, image, city, state, price_per_night, PROPERTY_TYPE
+                     FROM properties
+                     WHERE PROPERTY_TYPE = ? AND verification_status = 'approved'
+                     ORDER BY price_per_night ASC
+                     LIMIT 4`,
+                    [categoryItem.type]
+                );
+                return {
+                    type: categoryItem.type,
+                    heading: categoryItem.heading,
+                    description: categoryItem.description,
+                    properties,
+                };
+            })
+        );
 
-        // Step 3: Fetch 4 approved properties for each category
-        for (let categoryItem of categoryList) {
-            const result = await db.execute(
-                `SELECT ID, title, image, city, state, price_per_night, PROPERTY_TYPE
-                 FROM properties
-                 WHERE PROPERTY_TYPE = ? AND verification_status = 'approved'
-                 ORDER BY price_per_night ASC
-                 LIMIT 4`,
-                [categoryItem.type]
-            );
-            const properties = result[0];
-
-            categories.push({
-                type: categoryItem.type,
-                heading: categoryItem.heading,
-                description: categoryItem.description,
-                properties: properties
-            });
-        }
-
-        // Step 4: Save the categories array in Redis cache for 10 minutes (600 seconds)
-        try {
-            await redis.set(cacheKey, JSON.stringify(categories), "EX", 600);
-        } catch (cacheErr) {
+        // Step 4: Save the categories array in Redis cache in background (never blocks HTML render)
+        redis.set(cacheKey, JSON.stringify(categories), "EX", 600).catch((cacheErr) => {
             console.error("Categories cache write error:", cacheErr.message);
-        }
+        });
 
         // Step 5: Render the categories EJS page
         return res.render("pages/categories", {
@@ -128,38 +123,37 @@ pageRouter.get("/destinations", async (req, res, next) => {
              LIMIT 12`
         );
 
-        // Step 3: Pick 1 cover photo for each destination city
-        const destinations = [];
-        for (let row of cityRows) {
-            const [imageRows] = await db.execute(
-                `SELECT image
-                 FROM properties
-                 WHERE city = ? AND verification_status = 'approved'
-                 ORDER BY price_per_night DESC
-                 LIMIT 1`,
-                [row.city]
-            );
+        // Step 3: Pick 1 cover photo for each destination city in parallel (eliminates 12 sequential DB round-trips)
+        const destinations = await Promise.all(
+            cityRows.map(async (row) => {
+                const [imageRows] = await db.execute(
+                    `SELECT image
+                     FROM properties
+                     WHERE city = ? AND verification_status = 'approved'
+                     ORDER BY price_per_night DESC
+                     LIMIT 1`,
+                    [row.city]
+                );
 
-            let coverImage = "/images/hero-villa.jpg";
-            if (imageRows.length > 0 && imageRows[0].image) {
-                coverImage = imageRows[0].image;
-            }
+                const coverImage =
+                    imageRows.length > 0 && imageRows[0].image
+                        ? imageRows[0].image
+                        : "/images/hero-villa.jpg";
 
-            destinations.push({
-                city: row.city,
-                state: row.state,
-                stayCount: Number(row.stay_count || 0),
-                minPrice: Number(row.min_price || 0).toLocaleString("en-IN"),
-                image: coverImage,
-            });
-        }
+                return {
+                    city: row.city,
+                    state: row.state,
+                    stayCount: Number(row.stay_count || 0),
+                    minPrice: Number(row.min_price || 0).toLocaleString("en-IN"),
+                    image: coverImage,
+                };
+            })
+        );
 
-        // Step 4: Save destinations in Redis cache for 10 minutes (600 seconds)
-        try {
-            await redis.set(cacheKey, JSON.stringify(destinations), "EX", 600);
-        } catch (cacheErr) {
+        // Step 4: Save destinations in Redis cache in background (never blocks HTML render)
+        redis.set(cacheKey, JSON.stringify(destinations), "EX", 600).catch((cacheErr) => {
             console.error("Destinations cache write error:", cacheErr.message);
-        }
+        });
 
         // Step 5: Render the Popular Destinations EJS page
         return res.render("pages/destinations", {

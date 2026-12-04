@@ -1,6 +1,6 @@
 /* ==========================================================================
-   STAYORA PROPERTY DETAIL VIEW — WARM LIMESTONE EDITORIAL FOLIO
-   Silky GPU-Composited Motion · Newsreader + Instrument Sans + IBM Plex Mono
+   STAYORA PROPERTY DETAIL VIEW â€” WARM LIMESTONE EDITORIAL FOLIO
+   Silky GPU-Composited Motion Â· Newsreader + Instrument Sans + IBM Plex Mono
    ========================================================================== */
 
 html {
@@ -8,7 +8,7 @@ html {
 }
 
 body:has(.show-page) {
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
 }
 
 .show-page {
@@ -32,7 +32,7 @@ body:has(.show-page) {
     font-size: 13.5px;
     font-weight: 500;
     color: #4a433a;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.12);
     padding: 7px 14px;
     border-radius: 8px;
@@ -61,7 +61,6 @@ body:has(.show-page) {
 
 .show-header {
     margin-bottom: 22px;
-    animation: showPageRise 0.52s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .show-title-row {
@@ -120,7 +119,7 @@ body:has(.show-page) {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     padding: 5px 12px;
     border-radius: 8px;
@@ -162,13 +161,12 @@ body:has(.show-page) {
     grid-template-columns: 1fr;
     gap: 10px;
     padding: 10px;
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 18px;
     box-shadow: 0 2px 10px rgba(31, 27, 22, 0.04);
     overflow: hidden;
     margin-bottom: 28px;
-    animation: showPageRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
 }
 
 .gallery-main {
@@ -178,9 +176,7 @@ body:has(.show-page) {
     min-height: 0;
     min-width: 0;
     border-radius: 12px;
-    background: linear-gradient(110deg, #efe9df 30%, #f7f4ee 50%, #efe9df 70%);
-    background-size: 200% 100%;
-    animation: stayoraShimmer 1.6s ease-in-out infinite;
+    background-color: #f4f4f2;
     overflow: hidden;
     cursor: zoom-in;
 }
@@ -200,9 +196,7 @@ body:has(.show-page) {
     min-height: 0;
     min-width: 0;
     border-radius: 10px;
-    background: linear-gradient(110deg, #efe9df 30%, #f7f4ee 50%, #efe9df 70%);
-    background-size: 200% 100%;
-    animation: stayoraShimmer 1.6s ease-in-out infinite;
+    background-color: #f4f4f2;
     overflow: hidden;
     cursor: zoom-in;
 }
@@ -217,11 +211,9 @@ body:has(.show-page) {
     gap: 8px;
     padding: 8px 14px;
     border-radius: 8px;
-    background-color: rgba(20, 17, 15, 0.8);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background-color: rgba(20, 18, 15, 0.9);
     border: 1px solid rgba(235, 217, 180, 0.28);
-    box-shadow: 0 8px 22px rgba(10, 8, 6, 0.28);
+    box-shadow: 0 6px 18px rgba(10, 8, 6, 0.26);
     color: #f4eee2;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 13px;
@@ -260,9 +252,7 @@ body:has(.show-page) {
     height: 100%;
     object-fit: cover;
     display: block;
-    transform: translate3d(0, 0, 0) scale(1);
-    will-change: transform;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gallery-main::after,
@@ -302,7 +292,7 @@ body:has(.show-page) {
 
 .show-host-bar,
 .show-section {
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 16px;
     padding: 24px 20px;
@@ -324,29 +314,63 @@ body:has(.show-page) {
     gap: 16px;
 }
 
-.host-avatar-img,
-.host-avatar-fallback {
-    width: 54px;
-    height: 54px;
-    border-radius: 12px;
+.host-avatar-wrap {
+    position: relative;
+    width: 60px;
+    height: 60px;
     flex-shrink: 0;
 }
 
+.host-avatar-img,
+.host-avatar-fallback {
+    width: 60px;
+    height: 60px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+    border: 2px solid #ffffff;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 8px 20px -4px rgba(15, 23, 42, 0.16);
+}
+
 .host-avatar-img {
+    display: block;
     object-fit: cover;
-    border: 1px solid rgba(31, 27, 22, 0.12);
+    object-position: center 20%;
+    background-color: #f4f4f2;
 }
 
 .host-avatar-fallback {
-    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #181411 60%, #120f0d 100%);
-    border: 1px solid rgba(215, 189, 143, 0.28);
-    color: #ebd9b4;
-    font-family: 'Newsreader', Georgia, serif;
+    background: linear-gradient(145deg, #2b2926 0%, #171512 100%);
+    color: #ffffff;
+    font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 22px;
-    font-weight: 400;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     display: flex;
     align-items: center;
     justify-content: center;
+}
+
+.host-avatar-seal {
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 9999px;
+    background-color: #1b4d7e;
+    color: #ffffff;
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.32);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.host-avatar-seal svg {
+    width: 11px;
+    height: 11px;
 }
 
 .host-name-row {
@@ -414,7 +438,7 @@ body:has(.show-page) {
     font-size: 12px;
     font-weight: 500;
     color: #5e554a;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.1);
     padding: 5px 12px;
     border-radius: 6px;
@@ -449,7 +473,7 @@ body:has(.show-page) {
     font-size: 14px;
     font-weight: 500;
     color: #1f1b16;
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border: 1px solid rgba(31, 27, 22, 0.08);
     padding: 10px 13px;
     border-radius: 10px;
@@ -483,7 +507,7 @@ body:has(.show-page) {
 }
 
 .policy-card {
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border: 1px solid rgba(31, 27, 22, 0.08);
     border-radius: 12px;
     padding: 15px 16px;
@@ -508,7 +532,7 @@ body:has(.show-page) {
 
 /* Sticky Booking Summary Card */
 .show-page .booking-summary-card {
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.12);
     border-radius: 16px;
     padding: 24px;
@@ -564,7 +588,7 @@ body:has(.show-page) {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     color: #1f1b16;
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border: 1px solid rgba(31, 27, 22, 0.1);
     padding: 6px 11px;
     border-radius: 8px;
@@ -657,7 +681,7 @@ body:has(.show-page) {
     min-height: 46px;
     background-color: #1b4d7e;
     border: 1px solid #1b4d7e;
-    color: #fdfbf7;
+    color: #ffffff;
     font-size: 15px;
     font-weight: 500;
     padding: 11px 22px;
@@ -694,16 +718,16 @@ body:has(.show-page) {
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 14px;
     padding: 16px;
-    will-change: transform;
+    contain: layout style;
     transition:
-        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-media {
@@ -719,11 +743,9 @@ body:has(.show-page) {
     object-fit: cover;
     border-radius: 10px;
     display: block;
-    background: linear-gradient(110deg, #efe9df 30%, #f7f4ee 50%, #efe9df 70%);
-    background-size: 200% 100%;
-    animation: stayoraShimmer 1.6s ease-in-out infinite;
+    background-color: #f4f4f2;
     cursor: zoom-in;
-    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .room-thumbs {
@@ -738,7 +760,7 @@ body:has(.show-page) {
     object-fit: cover;
     border-radius: 8px;
     display: block;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     cursor: zoom-in;
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
 }
@@ -780,7 +802,7 @@ body:has(.show-page) {
 
 .room-price-box {
     text-align: right;
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 10px;
     padding: 8px 14px;
@@ -819,7 +841,7 @@ body:has(.show-page) {
     font-size: 12.5px;
     font-weight: 500;
     color: #4a433a;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.08);
     padding: 4px 10px;
     border-radius: 6px;
@@ -839,7 +861,7 @@ body:has(.show-page) {
     min-height: 44px;
     background-color: #1b4d7e;
     border: 1px solid #1b4d7e;
-    color: #fdfbf7;
+    color: #ffffff;
     font-size: 14.5px;
     font-weight: 500;
     padding: 10px 22px;
@@ -856,7 +878,7 @@ body:has(.show-page) {
 }
 
 .room-book-disabled {
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border-color: rgba(31, 27, 22, 0.12);
     color: #7b7266;
     cursor: not-allowed;
@@ -867,7 +889,7 @@ body:has(.show-page) {
    ========================================================================== */
 
 .location-card {
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border: 1px solid rgba(31, 27, 22, 0.09);
     border-radius: 12px;
     padding: 18px 20px;
@@ -903,7 +925,7 @@ body:has(.show-page) {
 }
 
 .review-card {
-    background-color: #f7f4ee;
+    background-color: #fafaf9;
     border: 1px solid rgba(31, 27, 22, 0.09);
     border-radius: 12px;
     padding: 20px;
@@ -923,23 +945,30 @@ body:has(.show-page) {
 
 .reviewer-avatar-img,
 .reviewer-avatar-fallback {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
     flex-shrink: 0;
+    border: 2px solid #ffffff;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.1);
 }
 
 .reviewer-avatar-img {
+    display: block;
     object-fit: cover;
+    object-position: center 20%;
+    background-color: #f4f4f2;
 }
 
 .reviewer-avatar-fallback {
-    background-color: #efe9df;
-    border: 1px solid rgba(31, 27, 22, 0.1);
+    background-color: #edf3f8;
     color: #1b4d7e;
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 17px;
-    font-weight: 400;
+    font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -989,9 +1018,7 @@ body.lightbox-open {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    background-color: rgba(16, 13, 11, 0.94);
-    backdrop-filter: saturate(160%) blur(22px);
-    -webkit-backdrop-filter: saturate(160%) blur(22px);
+    background-color: rgba(16, 13, 11, 0.96);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1103,10 +1130,9 @@ body.lightbox-open {
     box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
     transform: translate3d(0, 0, 0) scale(0.965);
     opacity: 0;
-    will-change: transform, opacity;
     transition:
-        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stayora-lightbox.is-open .stayora-lb-img {
@@ -1129,9 +1155,7 @@ body.lightbox-open {
     height: 44px;
     border-radius: 10px;
     border: 1px solid rgba(235, 217, 180, 0.24);
-    background-color: rgba(22, 18, 15, 0.78);
-    backdrop-filter: saturate(160%) blur(14px);
-    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background-color: rgba(22, 18, 15, 0.9);
     color: #f4eee2;
     display: inline-flex;
     align-items: center;
@@ -1230,9 +1254,7 @@ body.lightbox-open {
     gap: 12px;
     padding: 12px 14px 12px 16px;
     border-radius: 14px;
-    background: rgba(253, 251, 247, 0.94);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.14);
     box-shadow: 0 16px 38px -8px rgba(31, 27, 22, 0.22);
     opacity: 0;
@@ -1284,7 +1306,7 @@ body.lightbox-open {
     padding: 11px 18px;
     border-radius: 8px;
     background-color: #1b4d7e;
-    color: #fdfbf7;
+    color: #ffffff;
     font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 14px;
     font-weight: 500;
@@ -1358,18 +1380,18 @@ body.lightbox-open {
 .similar-stay-card {
     flex: 0 0 80%;
     scroll-snap-align: start;
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
-    will-change: transform;
+    contain: layout style;
     transition:
-        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .similar-stay-card:active {
@@ -1382,7 +1404,7 @@ body.lightbox-open {
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
 }
 
 .similar-stay-img {
@@ -1400,9 +1422,7 @@ body.lightbox-open {
     left: 12px;
     padding: 4px 10px;
     border-radius: 7px;
-    background-color: rgba(20, 17, 15, 0.72);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background-color: rgba(20, 18, 15, 0.84);
     border: 1px solid rgba(235, 217, 180, 0.22);
     font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 11px;
@@ -1503,7 +1523,7 @@ body.lightbox-open {
 
 @media (hover: hover) and (pointer: fine) {
     .back-link:hover {
-        background-color: #e6dfd2;
+        background-color: #eaeae6;
         border-color: rgba(31, 27, 22, 0.22);
         color: #1f1b16;
         transform: translate3d(-2px, 0, 0);
@@ -1526,14 +1546,14 @@ body.lightbox-open {
     }
 
     .amenity-item:hover {
-        background-color: #efe9df;
+        background-color: #f4f4f2;
         border-color: rgba(27, 77, 126, 0.2);
         transform: translate3d(0, -1px, 0);
     }
 
     .amenity-item:hover .amenity-check {
         background-color: #1b4d7e;
-        color: #fdfbf7;
+        color: #ffffff;
     }
 
     .summary-cta-btn:hover,
@@ -1544,7 +1564,7 @@ body.lightbox-open {
     }
 
     .room-card:hover {
-        background-color: #fdfbf7;
+        background-color: #ffffff;
         transform: translate3d(0, -3px, 0);
         border-color: rgba(27, 77, 126, 0.22);
         box-shadow: 0 14px 32px -14px rgba(31, 27, 22, 0.12);
@@ -1552,16 +1572,14 @@ body.lightbox-open {
 
     .room-main-img:hover {
         transform: translate3d(0, 0, 0) scale(1.025);
-        filter: brightness(1.03);
     }
 
     .room-thumb-img:hover {
         transform: scale(1.03);
-        filter: brightness(1.04);
     }
 
     .review-card:hover {
-        background-color: #fdfbf7;
+        background-color: #ffffff;
         border-color: rgba(31, 27, 22, 0.16);
         transform: translate3d(0, -2px, 0);
         box-shadow: 0 12px 28px -12px rgba(31, 27, 22, 0.08);

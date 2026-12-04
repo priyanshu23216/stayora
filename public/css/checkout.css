@@ -12,16 +12,16 @@
 }
 
 :root {
-    /* Warm Limestone Light Ramp */
-    --st-page-bg: #f7f4ee;
-    --st-shell-bg: #fdfbf7;
-    --st-topbar-bg: #fdfbf7;
-    --st-left-bg: #f2ede4;
-    --st-right-bg: #fdfbf7;
-    --st-card-bg: #fdfbf7;
-    --st-inset-bg: #f7f4ee;
-    --st-raised-bg: #efe9df;
-    --st-raised-hover: #e6dfd2;
+    /* Bright Porcelain Light Ramp */
+    --st-page-bg: #fafaf9;
+    --st-shell-bg: #ffffff;
+    --st-topbar-bg: #ffffff;
+    --st-left-bg: #f4f4f2;
+    --st-right-bg: #ffffff;
+    --st-card-bg: #ffffff;
+    --st-inset-bg: #fafaf9;
+    --st-raised-bg: #f4f4f2;
+    --st-raised-hover: #eaeae6;
 
     --st-border: rgba(31, 27, 22, 0.1);
     --st-border-strong: rgba(31, 27, 22, 0.18);
@@ -111,42 +111,43 @@ body {
 .st-brand {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
 }
 
 .st-mark {
-    width: 34px;
-    height: 34px;
-    border-radius: 9px;
-    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #1a1613 55%, #120f0d 100%);
-    border: 1px solid rgba(215, 189, 143, 0.28);
-    box-shadow: 0 2px 8px rgba(20, 17, 15, 0.18);
-    color: #d7bd8f;
-    display: flex;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    color: #1b4d7e;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }
 
 .st-mark .brand-mark-svg {
-    width: 22px;
-    height: 20px;
-    color: #d7bd8f;
+    width: 28px;
+    height: 25px;
+    color: #1b4d7e;
 }
 
 .st-mark .brand-mark-svg path,
 .st-mark .brand-mark-svg circle,
 .st-mark .brand-mark-svg rect {
-    fill: url(#stayora-warm-foil);
+    fill: currentColor;
 }
 
 .st-brand-name {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 20px;
-    font-weight: 400;
-    color: var(--st-text);
-    letter-spacing: -0.015em;
+    font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1;
+    color: #1b4d7e;
+    letter-spacing: -0.035em;
 }
 
 .st-chip {

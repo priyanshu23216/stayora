@@ -321,7 +321,7 @@
                             aria-label="View <%= item.title %>"
                             style="view-transition-name: stay-photo-<%= item.ID %>;"
                         >
-                            <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy">
+                            <img src="<%= item.image %>" alt="<%= item.title %>" class="listing-img" loading="lazy" decoding="async">
                             <span class="listing-type"><%= item.PROPERTY_TYPE %></span>
                         </a>
                         <% if (!currentUser || currentUser.ROLE !== 'admin') { %>
@@ -376,7 +376,7 @@
         <article class="listings-map-preview" id="listingsMapPreview" hidden aria-label="Selected stay preview">
             <button type="button" class="listings-map-preview-close" id="listingsMapPreviewClose" aria-label="Close preview">&times;</button>
             <a href="/listings" class="listings-map-preview-media" id="mapPreviewMediaLink">
-                <img src="" alt="" class="listings-map-preview-img" id="mapPreviewImg">
+                <img src="" alt="" class="listings-map-preview-img" id="mapPreviewImg" decoding="async">
                 <span class="listings-map-preview-type" id="mapPreviewType"></span>
             </a>
             <div class="listings-map-preview-body">

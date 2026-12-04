@@ -62,14 +62,13 @@ lists.get("/", async (req, res, next) => {
         const cityKey = city ? city.toLowerCase() : "all";
         const cacheKey = `listings:v${cacheVersion}:${cityKey}:${type}:${price}:${sort}:${page}`;
 
-        let cachedValue = null;
-        try {
-            cachedValue = await redis.get(cacheKey);
-        } catch (cacheErr) {
-            console.error("Listings cache read error (falling back to MySQL):", cacheErr.message);
-        }
-
-        const savedPropertyIds = await getSavedPropertyIds(req.user);
+        const [cachedValue, savedPropertyIds] = await Promise.all([
+            redis.get(cacheKey).catch((cacheErr) => {
+                console.error("Listings cache read error (falling back to MySQL):", cacheErr.message);
+                return null;
+            }),
+            getSavedPropertyIds(req.user),
+        ]);
 
         if (cachedValue) {
             const parsedObj = JSON.parse(cachedValue);
@@ -157,19 +156,19 @@ lists.get("/", async (req, res, next) => {
 
         const listings = result[0];
 
-        // Step 7: Save non-empty results in Redis for 10 minutes (skip empty results to save Redis memory)
+        // Step 7: Save non-empty results in Redis in background (never blocks HTML render)
         if (listings.length > 0) {
             const finalCacheKey = `listings:v${cacheVersion}:${cityKey}:${type}:${price}:${sort}:${page}`;
-            try {
-                await redis.set(
+            redis
+                .set(
                     finalCacheKey,
                     JSON.stringify({ listings: listings, totalPages: totalPages, currentPage: page }),
                     "EX",
                     600
-                );
-            } catch (cacheErr) {
-                console.error("Listings cache write error:", cacheErr.message);
-            }
+                )
+                .catch((cacheErr) => {
+                    console.error("Listings cache write error:", cacheErr.message);
+                });
         }
 
         return res.render("listings/listings", {

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   STAYORA LOADING, INTRO SPLASH & SKELETON SYSTEM — UNSLOPPED
-   Warm Stone Intro (#161513) · Warm Limestone Skeletons (#f7f4ee / #fdfbf7)
+   STAYORA LOADING, INTRO SPLASH & SKELETON SYSTEM â€” UNSLOPPED
+   Warm Stone Intro (#161513) Â· Warm Limestone Skeletons (#fafaf9 / #ffffff)
    Deep Coastal Blue Accent (#1b4d7e / #8fc0ea on dark)
    Single Easing: cubic-bezier(0.22, 1, 0.36, 1)
    ========================================================================== */
@@ -214,16 +214,16 @@
 .stayora-skeleton-block {
     background: linear-gradient(
         105deg,
-        #efe9df 28%,
-        #f7f4ee 48%,
-        #efe9df 68%
+        #f4f4f2 28%,
+        #fafaf9 48%,
+        #f4f4f2 68%
     );
     background-size: 240% 100%;
     animation: stayoraSkeletonSheen 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .listing-skeleton-card {
-    background-color: var(--us-card, #fdfbf7);
+    background-color: var(--us-card, #ffffff);
     border: 1px solid var(--us-hairline, rgba(31, 27, 22, 0.1));
     border-radius: 16px;
     overflow: hidden;
@@ -370,22 +370,21 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
 
 .stayora-intro-brand {
     display: inline-flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
     gap: 10px;
-    font-family: "Newsreader", Georgia, "Times New Roman", serif;
-    font-size: clamp(32px, 6vw, 42px);
-    font-weight: 400;
-    letter-spacing: -0.022em;
-    line-height: 1.05;
-    color: #ebd9b4;
+    font-family: "Instrument Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(28px, 5vw, 36px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: #ffffff;
 }
 
 .stayora-intro-brand .brand-mark-svg {
-    width: 56px;
-    height: 50px;
-    color: #e2cda1;
-    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+    width: 40px;
+    height: 36px;
+    color: #8fc0ea;
     flex-shrink: 0;
 }
 
@@ -451,7 +450,7 @@ html.stayora-intro-pending .stayora-intro.is-exiting {
 
     .stayora-skeleton-block {
         animation: none;
-        background: #efe9df;
+        background: #f4f4f2;
     }
 
     .stayora-status-pill,

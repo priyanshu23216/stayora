@@ -151,7 +151,7 @@
                         aria-controls="navProfileMenu"
                     >
                         <% if (currentUser.avatar_url) { %>
-                            <img src="<%= currentUser.avatar_url %>" alt="<%= navFirstName %>" class="nav-profile-avatar">
+                            <img src="<%= currentUser.avatar_url %>" alt="<%= navFirstName %>" class="nav-profile-avatar" decoding="async">
                         <% } else { %>
                             <span class="nav-profile-initial" aria-hidden="true"><%= navInitial %></span>
                         <% } %>

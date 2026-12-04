@@ -1,5 +1,5 @@
 /* ==========================================================================
-   STAYORA APP SYSTEM — UNSLOPPED (WARM LIMESTONE + DEEP COASTAL BLUE)
+   STAYORA APP SYSTEM Ã¢â‚¬â€ UNSLOPPED (WARM LIMESTONE + DEEP COASTAL BLUE)
    Applies consistently across Listings, Property Detail, Booking, Guest
    Dashboard, Saved Stays, Host Portal, and Admin Moderation.
    Navbar (.site-header / .navbar), Footer (.footer), and Booking Confirmed
@@ -7,17 +7,17 @@
    ========================================================================== */
 
 :root {
-    --us-bg: #f7f4ee;
-    --us-card: #fdfbf7;
-    --us-raised: #efe9df;
-    --us-raised-hover: #e6dfd2;
+    --us-bg: #fafaf9;
+    --us-card: #ffffff;
+    --us-raised: #f4f4f2;
+    --us-raised-hover: #eaeae6;
     --us-hairline: rgba(31, 27, 22, 0.1);
     --us-hairline-strong: rgba(31, 27, 22, 0.18);
     --us-text-primary: #1f1b16;
     --us-text-secondary: #5e554a;
     --us-text-muted: #7b7266;
 
-    /* Single Brand Accent (Deep Coastal Blue — 8.5:1 on white) */
+    /* Single Brand Accent (Deep Coastal Blue Ã¢â‚¬â€ 8.5:1 on white) */
     --us-accent: #1b4d7e;
     --us-accent-hover: #153e66;
     --us-accent-soft: rgba(27, 77, 126, 0.08);
@@ -41,12 +41,25 @@
 
     /* Nested Radii & Motion */
     --us-radius-sm: 6px;
-    --us-radius-control: 8px;
-    --us-radius-panel: 12px;
-    --us-radius-card: 16px;
+    --us-radius-control: 10px;
+    --us-radius-panel: 14px;
+    --us-radius-card: 18px;
     --us-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-stayora-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-stayora-out: cubic-bezier(0.22, 1, 0.36, 1);
     --us-shadow-sm: 0 1px 2px rgba(31, 27, 22, 0.04);
     --us-shadow-float: 0 8px 24px rgba(31, 27, 22, 0.08);
+}
+
+html {
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+    background-color: #ecdbb7;
+    color: #171512;
 }
 
 /* ==========================================================================
@@ -81,20 +94,22 @@ body:has(.destinations-page) {
     color: var(--us-text-primary);
 }
 
-/* Remove decorative ambient washes inside pages & empty states (keep .filter-form::before cursor light!) */
+/* Remove decorative ambient washes & cursor spotlights across all app surfaces */
 .listings-section::before,
 .show-page::before,
 .booking-page::before,
 .guest-page::before,
 .no-listings::before,
-.guest-empty::before {
+.guest-empty::before,
+.filter-form::before,
+.stayora-select-menu::after {
     display: none !important;
     background: none !important;
 }
 
 /* ==========================================================================
-   2. TYPOGRAPHY HIERARCHY (Newsreader Page Titles · Instrument Sans · IBM Plex Mono)
-   Zero Negative Tracking on Small Text · Sentence Case Everywhere
+   2. TYPOGRAPHY HIERARCHY (Newsreader Page Titles Ã‚Â· Instrument Sans Ã‚Â· IBM Plex Mono)
+   Zero Negative Tracking on Small Text Ã‚Â· Sentence Case Everywhere
    ========================================================================== */
 
 .listings-heading,
@@ -156,9 +171,9 @@ body:has(.destinations-page) {
 .room-title,
 .summary-room-name {
     font-family: var(--us-font-ui) !important;
-    font-weight: 500 !important;
-    letter-spacing: 0 !important;
-    color: var(--us-text-primary) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.015em !important;
+    color: #171512 !important;
 }
 
 .show-description,
@@ -225,14 +240,25 @@ body:has(.destinations-page) {
     font-variant-numeric: tabular-nums !important;
 }
 
+.listing-price,
+.summary-price,
+.room-price,
+.guest-booking-price,
+.price-total-row {
+    font-family: var(--us-font-ui) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.018em !important;
+    color: #171512 !important;
+}
+
 .guest-kpi-value,
 .admin-kpi-value {
     font-family: var(--us-font-ui) !important;
-    font-size: clamp(20px, 5vw, 28px) !important;
-    font-weight: 500 !important;
-    line-height: 1.15 !important;
-    letter-spacing: -0.02em !important;
-    color: var(--us-text-primary) !important;
+    font-size: clamp(22px, 5vw, 30px) !important;
+    font-weight: 600 !important;
+    line-height: 1.1 !important;
+    letter-spacing: -0.025em !important;
+    color: #171512 !important;
     word-break: break-word;
 }
 
@@ -268,12 +294,14 @@ body:has(.destinations-page) {
 .no-listings {
     background: var(--us-card) !important;
     background-image: none !important;
-    border: 1px solid var(--us-hairline) !important;
+    border: 1px solid rgba(31, 27, 22, 0.085) !important;
     border-radius: var(--us-radius-card) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
     transition:
-        border-color 160ms var(--us-ease),
-        background-color 160ms var(--us-ease) !important;
+        border-color 200ms var(--us-ease),
+        background-color 200ms var(--us-ease),
+        box-shadow 240ms var(--us-ease),
+        transform 240ms var(--us-ease) !important;
 }
 
 .listing-card:hover,
@@ -282,19 +310,26 @@ body:has(.destinations-page) {
 a.admin-kpi-card:hover,
 .admin-listing-card:hover,
 .host-listing-card:hover,
-.room-card:hover,
+.room-card:hover {
+    border-color: rgba(27, 77, 126, 0.18) !important;
+    box-shadow:
+        0 14px 32px -12px rgba(15, 23, 42, 0.1),
+        0 4px 10px -2px rgba(15, 23, 42, 0.04) !important;
+    transform: translate3d(0, -2px, 0) !important;
+}
+
 .host-card:hover {
-    border-color: var(--us-hairline-strong) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    border-color: rgba(31, 27, 22, 0.14) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04) !important;
     transform: none !important;
 }
 
-/* Nested media radii (16px outer card -> 8px inner photo) */
+/* Nested media radii (18px outer card -> 12px inner photo) */
 .show-gallery {
     background-color: var(--us-card) !important;
-    border: 1px solid var(--us-hairline) !important;
+    border: 1px solid rgba(31, 27, 22, 0.085) !important;
     border-radius: var(--us-radius-card) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035) !important;
     padding: 8px !important;
 }
 
@@ -306,7 +341,7 @@ a.admin-kpi-card:hover,
 .host-cover-wrap,
 .host-gallery-thumb,
 .guest-booking-media {
-    border-radius: var(--us-radius-control) !important;
+    border-radius: 12px !important;
     box-shadow: none !important;
 }
 
@@ -314,9 +349,14 @@ a.admin-kpi-card:hover,
     border-radius: var(--us-radius-card) var(--us-radius-card) 0 0 !important;
 }
 
+.listing-card .listing-img,
+.guest-booking-card .guest-booking-img {
+    transition: transform 420ms var(--us-ease) !important;
+}
+
 .listing-card:hover .listing-img,
 .guest-booking-card:hover .guest-booking-img {
-    transform: none !important;
+    transform: scale(1.03) !important;
 }
 
 /* Policy, fact, and inset sub-boxes inside cards */
@@ -338,11 +378,11 @@ a.admin-kpi-card:hover,
 }
 
 /* ==========================================================================
-   4. FILTER BAR, DROPDOWNS & INPUTS (12px Toolbar · 8px Controls — No Giant Pills)
+   4. FILTER BAR, DROPDOWNS & INPUTS (12px Toolbar Ã‚Â· 8px Controls Ã¢â‚¬â€ No Giant Pills)
    ========================================================================== */
 
 .filter-form {
-    background: #fdfbf7 !important;
+    background: #ffffff !important;
     border: 1px solid rgba(31, 27, 22, 0.12) !important;
     border-radius: 14px !important;
     padding: 8px 10px !important;
@@ -365,7 +405,7 @@ a.admin-kpi-card:hover,
 
 .filter-icon {
     color: #5e554a !important;
-    background-color: #efe9df !important;
+    background-color: #f4f4f2 !important;
     border: 1px solid rgba(31, 27, 22, 0.08) !important;
     border-radius: 8px !important;
 }
@@ -394,74 +434,120 @@ a.admin-kpi-card:hover,
     }
 }
 
-/* Dark Frosted Dropdown Menu for Listings Filter Bar */
+/* Crisp White Dropdown Menu for Listings Filter Bar (matches Navbar & Page) */
 .stayora-select-menu {
     max-width: calc(100vw - 32px) !important;
-    background: linear-gradient(
-        180deg,
-        rgba(38, 38, 44, 0.92) 0%,
-        rgba(20, 20, 24, 0.96) 100%
-    ) !important;
-    backdrop-filter: saturate(220%) blur(28px) !important;
-    -webkit-backdrop-filter: saturate(220%) blur(28px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(31, 27, 22, 0.1) !important;
     border-radius: 16px !important;
     box-shadow:
-        0 24px 56px -12px rgba(0, 0, 0, 0.52),
-        0 0 0 1px rgba(0, 0, 0, 0.28),
-        inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+        0 18px 44px -8px rgba(15, 23, 42, 0.14),
+        0 4px 12px -2px rgba(15, 23, 42, 0.06) !important;
+}
+
+.stayora-select-menu::before {
+    display: none !important;
+}
+
+.stayora-menu-liquid-pill {
+    background: #f4f4f2 !important;
+    border: 1px solid rgba(31, 27, 22, 0.06) !important;
+    box-shadow: none !important;
 }
 
 .stayora-menu-kicker {
-    color: rgba(255, 255, 255, 0.56) !important;
-    border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+    color: #7b7266 !important;
+    border-bottom-color: rgba(31, 27, 22, 0.08) !important;
+}
+
+.stayora-menu-search-icon {
+    color: #7b7266 !important;
+}
+
+.stayora-menu-search-wrap:focus-within .stayora-menu-search-icon {
+    color: #1b4d7e !important;
 }
 
 .stayora-menu-search-input {
-    background: rgba(255, 255, 255, 0.1) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: #fafaf9 !important;
+    border: 1px solid rgba(31, 27, 22, 0.14) !important;
     border-radius: 10px !important;
-    color: #ffffff !important;
+    color: #171512 !important;
     font-family: var(--us-font-ui) !important;
     font-size: 13.5px !important;
+    box-shadow: none !important;
 }
 
 .stayora-menu-search-input::placeholder {
-    color: rgba(255, 255, 255, 0.5) !important;
+    color: #8a8278 !important;
 }
 
 .stayora-menu-search-input:focus {
-    background: rgba(255, 255, 255, 0.14) !important;
-    border-color: rgba(143, 192, 234, 0.72) !important;
+    background: #ffffff !important;
+    border-color: #1b4d7e !important;
+    box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.12) !important;
     outline: none !important;
+}
+
+.stayora-menu-scroll {
+    scrollbar-color: rgba(31, 27, 22, 0.18) transparent !important;
+}
+
+.stayora-menu-scroll::-webkit-scrollbar-thumb {
+    background-color: rgba(31, 27, 22, 0.18) !important;
+}
+
+.stayora-menu-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(31, 27, 22, 0.32) !important;
+}
+
+.stayora-menu-empty {
+    color: #6b6155 !important;
 }
 
 .stayora-select-option {
     border-radius: 10px !important;
     background: transparent !important;
-    color: rgba(255, 255, 255, 0.94) !important;
+    color: #171512 !important;
 }
 
 .stayora-select-option .stayora-option-title {
-    color: rgba(255, 255, 255, 0.94) !important;
+    color: #171512 !important;
 }
 
 .stayora-select-option .stayora-option-sub {
-    color: rgba(255, 255, 255, 0.58) !important;
+    color: #6b6155 !important;
 }
 
-.stayora-select-option:hover {
+.stayora-select-option:hover,
+.stayora-select-option.is-highlighted {
     background-color: transparent !important;
-    color: #ffffff !important;
+    color: #171512 !important;
+}
+
+.stayora-select-option:hover .stayora-option-title,
+.stayora-select-option.is-highlighted .stayora-option-title {
+    color: #171512 !important;
+}
+
+.stayora-select-option:hover .stayora-option-sub,
+.stayora-select-option.is-highlighted .stayora-option-sub {
+    color: #4a4239 !important;
 }
 
 .stayora-select-option.is-selected {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    color: #ffffff !important;
+    background-color: rgba(27, 77, 126, 0.08) !important;
+    color: #1b4d7e !important;
+}
+
+.stayora-select-option.is-selected .stayora-option-title {
+    color: #1b4d7e !important;
 }
 
 .stayora-select-option.is-selected .stayora-option-check {
-    color: #8fc0ea !important;
+    color: #1b4d7e !important;
 }
 
 .filter-bar-liquid-pill {
@@ -520,7 +606,7 @@ a.admin-kpi-card:hover,
 }
 
 /* ==========================================================================
-   5. BUTTONS & CONTROLS (8px Radius · Single Accent #1b4d7e · No Glossy Gradients)
+   5. BUTTONS & CONTROLS (Airbnb Pill Radius · Deep Coastal Blue #1b4d7e)
    ========================================================================== */
 
 .filter-btn,
@@ -540,15 +626,16 @@ a.admin-kpi-card:hover,
     background-image: none !important;
     color: #ffffff !important;
     border: 1px solid transparent !important;
-    border-radius: var(--us-radius-control) !important;
+    border-radius: 9999px !important;
     font-family: var(--us-font-ui) !important;
     font-size: 14px !important;
     font-weight: 500 !important;
-    letter-spacing: 0 !important;
-    box-shadow: none !important;
+    letter-spacing: -0.005em !important;
+    box-shadow: 0 2px 8px rgba(27, 77, 126, 0.2) !important;
     transition:
-        background-color 160ms var(--us-ease),
-        transform 140ms var(--us-ease) !important;
+        background-color 180ms var(--us-ease),
+        box-shadow 180ms var(--us-ease),
+        transform 160ms var(--us-ease) !important;
 }
 
 .filter-btn:hover,
@@ -567,11 +654,11 @@ a.admin-kpi-card:hover,
     background: var(--us-accent-hover) !important;
     background-image: none !important;
     color: #ffffff !important;
-    box-shadow: none !important;
-    transform: none !important;
+    box-shadow: 0 6px 16px rgba(27, 77, 126, 0.26) !important;
+    transform: translateY(-1px) !important;
 }
 
-/* Secondary / Outline Controls (Raised Warm Surface + Quiet Hairline, 8px Radius) */
+/* Secondary / Outline Controls (Crisp Pill Surface + Quiet Hairline) */
 .listing-explore-pill,
 .view-more-btn,
 .back-link,
@@ -585,23 +672,24 @@ a.admin-kpi-card:hover,
 .admin-unverify-btn,
 .host-welcome-btn-secondary,
 .gallery-view-all-btn {
-    background: var(--us-raised) !important;
+    background: #ffffff !important;
     background-image: none !important;
-    border: 1px solid var(--us-hairline) !important;
-    border-radius: var(--us-radius-control) !important;
-    color: var(--us-text-primary) !important;
+    border: 1px solid rgba(31, 27, 22, 0.14) !important;
+    border-radius: 9999px !important;
+    color: #171512 !important;
     font-family: var(--us-font-ui) !important;
-    font-size: 14px !important;
+    font-size: 13.5px !important;
     font-weight: 500 !important;
-    letter-spacing: 0 !important;
-    box-shadow: none !important;
+    letter-spacing: -0.005em !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     transition:
-        background-color 160ms var(--us-ease),
-        border-color 160ms var(--us-ease),
-        color 160ms var(--us-ease),
-        transform 140ms var(--us-ease) !important;
+        background-color 180ms var(--us-ease),
+        border-color 180ms var(--us-ease),
+        color 180ms var(--us-ease),
+        box-shadow 180ms var(--us-ease),
+        transform 160ms var(--us-ease) !important;
 }
 
 .listing-card:hover .listing-explore-pill,
@@ -618,33 +706,34 @@ a.admin-kpi-card:hover,
 .admin-unverify-btn:hover,
 .host-welcome-btn-secondary:hover,
 .gallery-view-all-btn:hover {
-    background: var(--us-raised-hover) !important;
-    border-color: var(--us-hairline-strong) !important;
-    color: var(--us-text-primary) !important;
-    box-shadow: none !important;
-    transform: none !important;
+    background: #f4f4f2 !important;
+    border-color: rgba(31, 27, 22, 0.26) !important;
+    color: #171512 !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07) !important;
+    transform: translateY(-1px) !important;
 }
 
 .gallery-view-all-btn {
-    background: rgba(253, 251, 247, 0.92) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
 }
 
-/* Approve & Destructive Actions (Toned Semantic, 8px Radius) */
+/* Approve & Destructive Actions (Toned Semantic Pills) */
 .admin-approve-btn {
     background: var(--us-positive) !important;
     background-image: none !important;
     color: #ffffff !important;
     border: 1px solid transparent !important;
-    border-radius: var(--us-radius-control) !important;
+    border-radius: 9999px !important;
     font-family: var(--us-font-ui) !important;
     font-size: 14px !important;
     font-weight: 500 !important;
-    box-shadow: none !important;
+    box-shadow: 0 2px 8px rgba(21, 128, 61, 0.2) !important;
+    transition: background-color 180ms var(--us-ease), transform 160ms var(--us-ease) !important;
 }
 
 .admin-approve-btn:hover {
     background: #126a32 !important;
-    transform: none !important;
+    transform: translateY(-1px) !important;
 }
 
 .host-delete-btn,
@@ -653,17 +742,18 @@ a.admin-kpi-card:hover,
     background-image: none !important;
     color: var(--us-danger) !important;
     border: 1px solid var(--us-danger-border) !important;
-    border-radius: var(--us-radius-control) !important;
+    border-radius: 9999px !important;
     font-family: var(--us-font-ui) !important;
     font-size: 14px !important;
     font-weight: 500 !important;
     box-shadow: none !important;
+    transition: background-color 180ms var(--us-ease), transform 160ms var(--us-ease) !important;
 }
 
 .host-delete-btn:hover,
 .guest-cancel-btn:hover {
     background: #fae2e2 !important;
-    transform: none !important;
+    transform: translateY(-1px) !important;
 }
 
 /* Subtle 0.98 press feedback across controls */
@@ -689,16 +779,16 @@ a.admin-kpi-card:hover,
 }
 
 /* ==========================================================================
-   6. SEGMENTED TABS & VIEW TOGGLES (10px Warm Tray · 6px Active Surface Step)
+   6. SEGMENTED TABS & VIEW TOGGLES (10px Warm Tray Ã‚Â· 6px Active Surface Step)
    ========================================================================== */
 
 .guest-tabs,
 .admin-tabs,
 .listings-view-toggle {
-    background-color: var(--us-raised) !important;
+    background-color: #f0f0ed !important;
     background-image: none !important;
-    border: 1px solid var(--us-hairline) !important;
-    border-radius: 10px !important;
+    border: 1px solid rgba(31, 27, 22, 0.08) !important;
+    border-radius: 9999px !important;
     padding: 4px !important;
     box-shadow: none !important;
     max-width: 100%;
@@ -714,7 +804,7 @@ a.admin-kpi-card:hover,
 .guest-tab,
 .admin-tab,
 .listings-view-btn {
-    border-radius: var(--us-radius-sm) !important;
+    border-radius: 9999px !important;
     font-family: var(--us-font-ui) !important;
     font-size: 13px !important;
     font-weight: 500 !important;
@@ -726,19 +816,19 @@ a.admin-kpi-card:hover,
 .guest-tab.is-active,
 .admin-tab.is-active,
 .listings-view-btn.is-active {
-    background-color: var(--us-card) !important;
-    color: var(--us-text-primary) !important;
-    border: 1px solid var(--us-hairline) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    background-color: #ffffff !important;
+    color: #171512 !important;
+    border: 1px solid rgba(31, 27, 22, 0.08) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
 }
 
 .has-sliding-thumb .segmented-thumb,
 .listings-view-toggle .listings-view-thumb {
-    background-color: var(--us-card) !important;
+    background-color: #ffffff !important;
     background-image: none !important;
-    border: 1px solid var(--us-hairline) !important;
-    border-radius: var(--us-radius-sm) !important;
-    box-shadow: var(--us-shadow-sm) !important;
+    border: 1px solid rgba(31, 27, 22, 0.08) !important;
+    border-radius: 9999px !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08) !important;
 }
 
 .has-sliding-thumb > a.is-active {
@@ -760,7 +850,7 @@ a.admin-kpi-card:hover,
 }
 
 /* ==========================================================================
-   7. QUIET BADGES, AVATARS & WISHLIST CONTROLS (6px Tags — No Neon Pills)
+   7. QUIET BADGES, AVATARS & WISHLIST CONTROLS (6px Tags Ã¢â‚¬â€ No Neon Pills)
    ========================================================================== */
 
 .listing-type,
@@ -812,13 +902,11 @@ a.admin-kpi-card:hover,
     gap: 7px !important;
     padding: 5px 10px !important;
     border-radius: 6px !important;
-    background-color: rgba(18, 17, 15, 0.66) !important;
-    backdrop-filter: blur(14px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-    border: 1px solid rgba(239, 233, 222, 0.22) !important;
-    box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+    background-color: rgba(20, 18, 15, 0.84) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(235, 217, 180, 0.22) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
     font-family: var(--us-font-mono) !important;
     font-size: 11.5px !important;
     font-weight: 400 !important;
@@ -889,13 +977,15 @@ a.admin-kpi-card:hover,
     border: 1px solid var(--us-hairline) !important;
 }
 
-/* Remove bright blue-gradient avatar & indigo/green rainbow icon boxes in Host Welcome modal */
+/* Crisp circular Airbnb-style host avatar fallback */
 .host-avatar-fallback {
-    background: var(--us-raised) !important;
-    background-image: none !important;
-    color: var(--us-text-primary) !important;
-    border: 1px solid var(--us-hairline) !important;
-    box-shadow: none !important;
+    background: linear-gradient(145deg, #2b2926 0%, #171512 100%) !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 9999px !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 8px 20px -4px rgba(15, 23, 42, 0.16) !important;
 }
 
 .host-welcome-icon,
@@ -910,7 +1000,7 @@ a.admin-kpi-card:hover,
     box-shadow: none !important;
 }
 
-/* Wishlist Heart & Saved Controls (Obsidian Smoked Glass over Photos · Refined Save Pill) */
+/* Wishlist Heart & Saved Controls (Obsidian Smoked Glass over Photos Ã‚Â· Refined Save Pill) */
 .listing-media-wrap {
     position: relative;
 }
@@ -928,12 +1018,10 @@ a.admin-kpi-card:hover,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: rgba(18, 17, 15, 0.62);
-    backdrop-filter: blur(14px) saturate(160%);
-    -webkit-backdrop-filter: blur(14px) saturate(160%);
-    box-shadow:
-        0 4px 14px rgba(0, 0, 0, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    background-color: rgba(20, 18, 15, 0.82);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
     color: #efe9de;
     cursor: pointer;
     transition:
@@ -948,7 +1036,7 @@ a.admin-kpi-card:hover,
     width: 17px;
     height: 17px;
     display: block;
-    transition: transform 200ms cubic-bezier(0.22, 1.32, 0.36, 1);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1075,9 +1163,9 @@ a.admin-kpi-card:hover,
 
 /* Mobile Sticky Book Bar on Show Page */
 .mobile-sticky-book-bar {
-    background: rgba(253, 251, 247, 0.94) !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
+    background: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     border: 1px solid var(--us-hairline-strong) !important;
     border-radius: var(--us-radius-panel) !important;
     box-shadow: var(--us-shadow-float) !important;
@@ -1183,11 +1271,15 @@ a.admin-kpi-card:hover,
 }
 
 .reviewer-avatar-fallback {
-    background: var(--us-raised) !important;
-    color: var(--us-text-primary) !important;
-    border: 1px solid var(--us-hairline) !important;
+    background: #edf3f8 !important;
+    color: #1b4d7e !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 9999px !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 4px 12px -2px rgba(15, 23, 42, 0.1) !important;
     font-family: var(--us-font-ui) !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
 }
 
 .similar-stays-eyebrow,
@@ -1520,7 +1612,7 @@ a.admin-kpi-card:hover,
     font-size: 14px !important;
 }
 
-/* Shared App Modals (Warm Linen Surface · Preserves .guest-confirmed-stage Confirmation Ripple) */
+/* Shared App Modals (Warm Linen Surface Ã‚Â· Preserves .guest-confirmed-stage Confirmation Ripple) */
 .stayora-modal,
 .guest-cancel-modal,
 .guest-review-modal,
@@ -1650,137 +1742,57 @@ a.admin-kpi-card:hover,
 .listings-section .listings-map-preview-heart,
 .listings-section .listings-map-preview-close,
 .listings-section ~ .pagination .pagination-btn {
-    overflow: hidden;
-    --btn-mx: 50%;
-    --btn-my: 50%;
-    --btn-tx: 0px;
-    --btn-ty: 0px;
-    transform: translate3d(var(--btn-tx), var(--btn-ty), 0);
     transition:
-        transform 240ms cubic-bezier(0.22, 1.24, 0.36, 1),
+        transform 180ms var(--us-ease),
         background-color 180ms var(--us-ease),
         border-color 180ms var(--us-ease),
         color 180ms var(--us-ease),
-        box-shadow 220ms var(--us-ease) !important;
-    will-change: transform;
-}
-
-.listings-section .filter-btn::after,
-.listings-section .filter-reset::after,
-.listings-section .listing-explore-pill::after,
-.listings-section .wishlist-card-btn::after,
-.listings-section .view-more-btn::after,
-.listings-section .recent-stays-clear::after,
-.listings-section .listings-map-back-btn::after,
-.listings-section .listings-map-browse-link::after,
-.listings-section .listings-map-preview-cta::after,
-.listings-section ~ .pagination .pagination-btn::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-        92px circle at var(--btn-mx) var(--btn-my),
-        rgba(255, 255, 255, 0.34) 0%,
-        rgba(255, 255, 255, 0.1) 42%,
-        rgba(255, 255, 255, 0) 72%
-    );
-    opacity: 0;
-    transition: opacity 200ms var(--us-ease);
-}
-
-.listings-section .listing-explore-pill::after,
-.listings-section .filter-reset::after,
-.listings-section ~ .pagination .pagination-btn::after {
-    background: radial-gradient(
-        92px circle at var(--btn-mx) var(--btn-my),
-        rgba(27, 77, 126, 0.18) 0%,
-        rgba(27, 77, 126, 0.06) 45%,
-        rgba(27, 77, 126, 0) 74%
-    );
+        box-shadow 200ms var(--us-ease) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    .listings-section .filter-btn:hover::after,
-    .listings-section .filter-reset:hover::after,
-    .listings-section .listing-explore-pill:hover::after,
-    .listings-section .wishlist-card-btn:hover::after,
-    .listings-section .view-more-btn:hover::after,
-    .listings-section .recent-stays-clear:hover::after,
-    .listings-section .listings-map-back-btn:hover::after,
-    .listings-section .listings-map-browse-link:hover::after,
-    .listings-section .listings-map-preview-cta:hover::after,
-    .listings-section ~ .pagination .pagination-btn:hover::after {
-        opacity: 1;
-    }
-
     .listings-section .filter-btn:hover,
     .listings-section .view-more-btn:hover,
     .listings-section .recent-stays-clear:hover,
     .listings-section .listings-map-browse-link:hover,
     .listings-section .listings-map-preview-cta:hover {
-        transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.03) !important;
-    }
-
-    .listings-section .filter-btn:hover,
-    .listings-section .view-more-btn:hover,
-    .listings-section .listings-map-browse-link:hover,
-    .listings-section .listings-map-preview-cta:hover {
-        box-shadow: 0 8px 20px -6px rgba(27, 77, 126, 0.42) !important;
+        transform: translate3d(0, -1px, 0) !important;
+        box-shadow: 0 6px 16px -6px rgba(27, 77, 126, 0.34) !important;
     }
 
     .listings-section .filter-reset:hover,
     .listings-section .listing-explore-pill:hover,
     .listings-section .listings-map-back-btn:hover,
     .listings-section ~ .pagination .pagination-btn:hover {
-        transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 2px), 0) scale(1.02) !important;
-        box-shadow: 0 6px 16px -6px rgba(31, 27, 22, 0.16) !important;
+        transform: translate3d(0, -1px, 0) !important;
+        box-shadow: 0 4px 12px -4px rgba(31, 27, 22, 0.12) !important;
     }
 
     .listings-section .wishlist-card-btn:hover,
     .listings-section .listings-map-preview-heart:hover {
-        transform: translate3d(var(--btn-tx), calc(var(--btn-ty) - 1px), 0) scale(1.09) !important;
-        box-shadow: 0 6px 16px -4px rgba(31, 27, 22, 0.18) !important;
-    }
-
-    .listings-section .wishlist-card-btn:hover svg,
-    .listings-section .listings-map-preview-heart:hover svg {
-        transform: scale(1.12);
-        transition: transform 220ms cubic-bezier(0.22, 1.32, 0.36, 1);
-    }
-
-    .listings-section .listings-view-btn:hover {
-        transform: translate3d(var(--btn-tx), var(--btn-ty), 0) scale(1.03) !important;
+        transform: translate3d(0, -1px, 0) scale(1.04) !important;
+        box-shadow: 0 4px 12px -4px rgba(31, 27, 22, 0.16) !important;
     }
 
     .listings-section .filter-group .stayora-select-trigger:hover {
         background-color: transparent !important;
-        transform: translateY(-1px);
     }
 
     .listings-section .filter-group .stayora-select-trigger:hover .filter-icon {
         color: var(--us-accent) !important;
-        background-color: rgba(27, 77, 126, 0.1) !important;
-        border-color: rgba(27, 77, 126, 0.22) !important;
-        transform: scale(1.06);
+        background-color: rgba(27, 77, 126, 0.08) !important;
+        border-color: rgba(27, 77, 126, 0.2) !important;
         box-shadow: none !important;
     }
 
     .listings-section .listing-card:hover {
-        transform: translate3d(0, -4px, 0) !important;
-        border-color: rgba(27, 77, 126, 0.26) !important;
-        box-shadow:
-            0 16px 34px -14px rgba(31, 27, 22, 0.14),
-            0 4px 12px -4px rgba(27, 77, 126, 0.08) !important;
-    }
-
-    .listings-section .listing-card:hover::after {
-        opacity: 1;
+        transform: translate3d(0, -3px, 0) !important;
+        border-color: rgba(31, 27, 22, 0.18) !important;
+        box-shadow: 0 12px 28px -12px rgba(31, 27, 22, 0.14) !important;
     }
 
     .listings-section .listing-card:hover .listing-img {
-        transform: scale(1.045) translateZ(0) !important;
+        transform: scale(1.03) !important;
     }
 
     .listings-section .listing-card:hover .listing-title-link {
@@ -1790,62 +1802,54 @@ a.admin-kpi-card:hover,
     .listings-section .listing-card:hover .listing-explore-pill {
         background: var(--us-accent) !important;
         border-color: var(--us-accent) !important;
-        color: #fdfbf7 !important;
-        transform: translate3d(2px, 0, 0) !important;
+        color: #ffffff !important;
     }
 
-    /* Particular Stay View (/listings/:id) Smooth Editorial Hover Motion */
+    /* Particular Stay View (/listings/:id) Quiet Editorial Hover Motion */
     .show-page .gallery-item:hover .gallery-img {
-        transform: scale(1.035) translateZ(0) !important;
+        transform: scale(1.03) !important;
     }
 
     .show-page .gallery-view-all-btn:hover {
-        background: rgba(26, 22, 18, 0.94) !important;
-        border-color: rgba(215, 189, 143, 0.52) !important;
-        color: #f7f4ee !important;
+        background: rgba(23, 21, 18, 0.94) !important;
+        border-color: rgba(215, 189, 143, 0.48) !important;
+        color: #fafaf9 !important;
         transform: translate3d(0, -1px, 0) !important;
-        box-shadow: 0 10px 24px -10px rgba(18, 15, 12, 0.45) !important;
+        box-shadow: 0 8px 20px -8px rgba(18, 15, 12, 0.4) !important;
     }
 
     .show-page .room-card:hover {
-        transform: translate3d(0, -3px, 0) !important;
-        border-color: rgba(27, 77, 126, 0.24) !important;
-        box-shadow:
-            0 14px 32px -14px rgba(31, 27, 22, 0.13),
-            0 3px 10px -4px rgba(27, 77, 126, 0.07) !important;
+        transform: translate3d(0, -2px, 0) !important;
+        border-color: rgba(31, 27, 22, 0.18) !important;
+        box-shadow: 0 12px 26px -12px rgba(31, 27, 22, 0.12) !important;
     }
 
     .show-page .room-card:hover .room-main-img {
-        transform: scale(1.035) translateZ(0) !important;
+        transform: scale(1.03) !important;
     }
 
     .show-page .room-thumb-img:hover {
-        transform: translate3d(0, -2px, 0) scale(1.02) !important;
         border-color: rgba(27, 77, 126, 0.36) !important;
     }
 
     .show-page .amenity-item:hover {
-        transform: translate3d(0, -1px, 0) !important;
-        border-color: rgba(27, 77, 126, 0.22) !important;
+        border-color: rgba(31, 27, 22, 0.16) !important;
         background-color: #f5f0e7 !important;
     }
 
     .show-page .review-card:hover {
-        transform: translate3d(0, -2px, 0) !important;
-        border-color: rgba(31, 27, 22, 0.18) !important;
-        box-shadow: 0 10px 24px -14px rgba(31, 27, 22, 0.1) !important;
+        border-color: rgba(31, 27, 22, 0.16) !important;
+        box-shadow: 0 8px 20px -12px rgba(31, 27, 22, 0.09) !important;
     }
 
     .show-page .similar-stay-card:hover {
-        transform: translate3d(0, -4px, 0) !important;
-        border-color: rgba(27, 77, 126, 0.26) !important;
-        box-shadow:
-            0 16px 32px -14px rgba(31, 27, 22, 0.14),
-            0 4px 10px -4px rgba(27, 77, 126, 0.08) !important;
+        transform: translate3d(0, -3px, 0) !important;
+        border-color: rgba(31, 27, 22, 0.18) !important;
+        box-shadow: 0 12px 28px -12px rgba(31, 27, 22, 0.13) !important;
     }
 
     .show-page .similar-stay-card:hover .similar-stay-img {
-        transform: scale(1.045) translateZ(0) !important;
+        transform: scale(1.03) !important;
     }
 
     .show-page .similar-stay-card:hover .similar-stay-title {
@@ -1855,7 +1859,7 @@ a.admin-kpi-card:hover,
     .show-page .show-primary-btn:hover,
     .show-page .room-book-btn:not(.room-book-disabled):hover {
         transform: translate3d(0, -1px, 0) !important;
-        box-shadow: 0 8px 20px -10px rgba(27, 77, 126, 0.45) !important;
+        box-shadow: 0 6px 16px -8px rgba(27, 77, 126, 0.4) !important;
     }
 
     .show-page .show-save-pill:hover {
@@ -1864,9 +1868,7 @@ a.admin-kpi-card:hover,
 }
 
 .listings-section .filter-group .stayora-select-trigger {
-    transition:
-        background-color 180ms var(--us-ease),
-        transform 240ms cubic-bezier(0.22, 1.24, 0.36, 1) !important;
+    transition: background-color 180ms var(--us-ease) !important;
 }
 
 .listings-section .filter-btn:active,
@@ -1884,43 +1886,30 @@ a.admin-kpi-card:hover,
 .show-page .room-book-btn:not(.room-book-disabled):active,
 .show-page .show-save-pill:active,
 .show-page .gallery-view-all-btn:active {
-    transform: scale(0.97) !important;
-    transition-duration: 110ms !important;
+    transform: scale(0.98) !important;
+    transition-duration: 100ms !important;
 }
 
-/* Hotel / Stay Listing Card Base & Press States on /listings */
+/* Hotel / Stay Listing Card Base & Containment on /listings */
+.listings-section .listing-card,
+.guest-booking-card,
+.host-card,
+.admin-card {
+    contain: layout style;
+}
+
 .listings-section .listing-card {
     position: relative;
     overflow: hidden;
-    --card-mx: 50%;
-    --card-my: 50%;
     transition:
-        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-    will-change: transform;
-}
-
-.listings-section .listing-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 2;
-    background: radial-gradient(
-        260px circle at var(--card-mx) var(--card-my),
-        rgba(236, 219, 183, 0.16) 0%,
-        rgba(27, 77, 126, 0.04) 48%,
-        rgba(27, 77, 126, 0) 74%
-    );
-    opacity: 0;
-    transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform 280ms var(--us-ease),
+        border-color 200ms var(--us-ease),
+        box-shadow 280ms var(--us-ease) !important;
 }
 
 .listings-section .listing-card:active {
     transform: translate3d(0, -1px, 0) scale(0.994) !important;
-    transition-duration: 120ms !important;
+    transition-duration: 110ms !important;
 }
 
 .listings-section .listing-card .listing-img-box {
@@ -1928,60 +1917,61 @@ a.admin-kpi-card:hover,
 }
 
 .listings-section .listing-card .listing-img {
-    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-    will-change: transform;
+    transition: transform 420ms var(--us-ease) !important;
 }
 
 /* Particular Stay View (/listings/:id) Smooth Base Transitions & Editorial Surfaces */
 .show-page .gallery-view-all-btn {
-    background: rgba(26, 22, 18, 0.78) !important;
-    border: 1px solid rgba(253, 251, 247, 0.24) !important;
-    color: #fdfbf7 !important;
-    backdrop-filter: blur(12px) saturate(140%) !important;
-    -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+    background: rgba(23, 21, 18, 0.9) !important;
+    border: 1px solid rgba(253, 251, 247, 0.22) !important;
+    color: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     transition:
-        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+        background-color 180ms var(--us-ease),
+        border-color 180ms var(--us-ease),
+        transform 200ms var(--us-ease),
+        box-shadow 200ms var(--us-ease) !important;
 }
 
 .show-page .host-avatar-fallback {
-    background: linear-gradient(145deg, #2b231d 0%, #1b1612 100%) !important;
-    color: #e6d2aa !important;
-    border: 1px solid rgba(215, 189, 143, 0.38) !important;
-    font-family: var(--us-font-display) !important;
-    font-weight: 500 !important;
+    background: linear-gradient(145deg, #2b2926 0%, #171512 100%) !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+    border-radius: 9999px !important;
+    box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.08),
+        0 8px 20px -4px rgba(15, 23, 42, 0.16) !important;
+    font-family: var(--us-font-ui) !important;
+    font-weight: 600 !important;
 }
 
 .show-page .gallery-img,
 .show-page .room-main-img,
 .show-page .similar-stay-img {
-    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-    will-change: transform;
+    transition: transform 420ms var(--us-ease) !important;
 }
 
 .show-page .room-card,
 .show-page .similar-stay-card,
 .show-page .review-card {
+    contain: layout style;
     transition:
-        transform 400ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-    will-change: transform;
+        transform 260ms var(--us-ease),
+        border-color 200ms var(--us-ease),
+        box-shadow 260ms var(--us-ease) !important;
 }
 
 .show-page .room-thumb-img,
 .show-page .amenity-item {
     transition:
-        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 220ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+        border-color 180ms var(--us-ease),
+        background-color 180ms var(--us-ease) !important;
 }
 
 .show-page .similar-stay-card:active {
     transform: translate3d(0, -1px, 0) scale(0.994) !important;
-    transition-duration: 120ms !important;
+    transition-duration: 110ms !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

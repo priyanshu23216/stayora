@@ -46,7 +46,7 @@ body:has(.booking-page) {
         background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
@@ -65,7 +65,6 @@ body:has(.booking-page) {
 
 .booking-header {
     margin-bottom: 30px;
-    animation: stayoraCheckoutRise 0.54s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .booking-eyebrow {
@@ -114,12 +113,10 @@ body:has(.booking-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 14px 36px -14px rgba(15, 23, 42, 0.07);
-    animation: stayoraCheckoutRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.04s backwards;
 }
 
 .booking-summary-col {
     grid-area: summary;
-    animation: stayoraCheckoutRise 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0.09s backwards;
 }
 
 .booking-confirm-box {
@@ -131,7 +128,6 @@ body:has(.booking-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 12px 30px -14px rgba(15, 23, 42, 0.06);
-    animation: stayoraCheckoutRise 0.66s cubic-bezier(0.22, 1, 0.36, 1) 0.13s backwards;
 }
 
 .booking-card-heading {
@@ -304,9 +300,7 @@ body:has(.booking-page) {
     border-radius: 18px;
     object-fit: cover;
     flex-shrink: 0;
-    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
-    background-size: 200% 100%;
-    animation: stayoraShimmer 1.6s ease-in-out infinite;
+    background-color: #f4f4f2;
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.09);
 }
 
@@ -404,7 +398,7 @@ body:has(.booking-page) {
 }
 
 #totalPriceText.is-price-pop {
-    animation: checkoutPricePop 0.34s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+    animation: checkoutPricePop 0.34s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .summary-availability-note {
@@ -444,7 +438,7 @@ body:has(.booking-page) {
     cursor: pointer;
     transition:
         background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         opacity 0.2s ease;
 }

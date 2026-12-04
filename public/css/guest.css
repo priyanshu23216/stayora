@@ -32,7 +32,6 @@ body:has(.guest-page) {
     justify-content: space-between;
     gap: 18px;
     margin-bottom: 28px;
-    animation: stayoraBookingRise 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .guest-eyebrow {
@@ -90,7 +89,7 @@ body:has(.guest-page) {
         inset 0 1px 0 rgba(255, 255, 255, 0.32);
     transition:
         background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
@@ -131,16 +130,11 @@ body:has(.guest-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 12px 28px -12px rgba(15, 23, 42, 0.06);
-    animation: stayoraBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
     transition:
-        transform 0.38s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.38s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        transform 0.3s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.3s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
-
-.guest-kpi-card:nth-child(2) { animation-delay: 0.04s; }
-.guest-kpi-card:nth-child(3) { animation-delay: 0.08s; }
-.guest-kpi-card:nth-child(4) { animation-delay: 0.12s; }
 
 .guest-kpi-card:hover {
     transform: translateY(-4px);
@@ -221,7 +215,7 @@ body:has(.guest-page) {
         background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.22s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-tab:hover {
@@ -303,18 +297,12 @@ body:has(.guest-page) {
     box-shadow:
         0 2px 8px rgba(0, 0, 0, 0.02),
         0 14px 34px -14px rgba(15, 23, 42, 0.07);
-    animation: stayoraBookingRise 0.58s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    contain: layout style;
     transition:
-        transform 0.42s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        box-shadow 0.42s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        border-color 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+        transform 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        box-shadow 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
+        border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
-
-.guest-bookings-list .guest-booking-card:nth-child(2) { animation-delay: 0.05s; }
-.guest-bookings-list .guest-booking-card:nth-child(3) { animation-delay: 0.1s; }
-.guest-bookings-list .guest-booking-card:nth-child(4) { animation-delay: 0.14s; }
-.guest-bookings-list .guest-booking-card:nth-child(5) { animation-delay: 0.18s; }
-.guest-bookings-list .guest-booking-card:nth-child(n+6) { animation-delay: 0.21s; }
 
 .guest-booking-card:hover {
     transform: translateY(-4px);
@@ -327,9 +315,7 @@ body:has(.guest-page) {
 .guest-booking-media {
     position: relative;
     min-height: 215px;
-    background: linear-gradient(110deg, #ececef 30%, #f7f7fa 50%, #ececef 70%);
-    background-size: 200% 100%;
-    animation: stayoraShimmer 1.6s ease-in-out infinite;
+    background-color: #f4f4f2;
     overflow: hidden;
 }
 
@@ -346,8 +332,7 @@ body:has(.guest-page) {
     height: 100%;
     object-fit: cover;
     display: block;
-    animation: stayoraImgFade 0.45s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)) both;
-    transition: transform 0.72s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
+    transition: transform 0.52s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
 .guest-booking-card:hover .guest-booking-img {
@@ -368,8 +353,6 @@ body:has(.guest-page) {
     letter-spacing: 0.07em;
     padding: 5.5px 12px;
     border-radius: 9999px;
-    backdrop-filter: saturate(190%) blur(16px);
-    -webkit-backdrop-filter: saturate(190%) blur(16px);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
@@ -383,17 +366,17 @@ body:has(.guest-page) {
 
 .guest-status-confirmed,
 .guest-status-pending {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.96);
     color: var(--stayora-primary);
 }
 
 .guest-status-ongoing {
-    background-color: rgba(0, 113, 227, 0.92);
+    background-color: rgba(0, 113, 227, 0.96);
     color: #ffffff;
 }
 
 .guest-status-completed {
-    background-color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(255, 255, 255, 0.96);
     color: #059669;
 }
 
@@ -552,7 +535,7 @@ body:has(.guest-page) {
     transition:
         background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-btn-secondary:hover {
@@ -580,7 +563,7 @@ body:has(.guest-page) {
         background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .guest-btn-danger:hover {
@@ -604,13 +587,10 @@ body:has(.guest-page) {
 }
 
 .guest-cancel-backdrop {
-    background-color: rgba(15, 15, 20, 0.36);
-    backdrop-filter: saturate(180%) blur(16px);
-    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    background-color: rgba(15, 13, 11, 0.56);
     padding: 20px;
     opacity: 0;
-    transition: opacity 0.24s cubic-bezier(0.4, 0, 1, 1);
-    will-change: opacity;
+    transition: opacity 0.22s cubic-bezier(0.4, 0, 1, 1);
 }
 
 .guest-cancel-backdrop.is-open {
@@ -624,9 +604,7 @@ body:has(.guest-page) {
     max-width: 440px;
     padding: 32px 26px 24px;
     border-radius: 26px;
-    background-color: rgba(255, 255, 255, 0.94);
-    backdrop-filter: saturate(180%) blur(24px);
-    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    background-color: rgba(255, 255, 255, 0.98);
     border: 1px solid rgba(0, 0, 0, 0.07);
     box-shadow:
         0 32px 72px -12px rgba(0, 0, 0, 0.22),
@@ -638,7 +616,6 @@ body:has(.guest-page) {
     transition:
         transform 0.2s cubic-bezier(0.4, 0, 1, 1),
         opacity 0.18s ease;
-    will-change: transform, opacity;
 }
 
 .guest-cancel-backdrop.is-open .guest-cancel-modal {
@@ -676,7 +653,7 @@ body:has(.guest-page) {
     transition:
         background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
         color 0.2s ease,
-        transform 0.18s cubic-bezier(0.32, 1.24, 0.52, 1);
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .guest-modal-close-btn svg {
@@ -905,7 +882,7 @@ body:has(.guest-page) {
     gap: 8px;
     transition:
         background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.22s cubic-bezier(0.32, 1.24, 0.52, 1),
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
         box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
         opacity 0.2s ease;
 }
@@ -1141,7 +1118,7 @@ body:has(.guest-page) {
     transform: scale(0.72);
     opacity: 0;
     transition:
-        transform 0.52s cubic-bezier(0.22, 1.28, 0.36, 1) 0.1s,
+        transform 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
         opacity 0.28s ease 0.08s;
 }
 
@@ -1311,7 +1288,7 @@ body:has(.guest-page) {
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
         background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
@@ -1378,7 +1355,7 @@ body:has(.guest-page) {
     cursor: pointer;
     transition:
         color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.26s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .review-star-btn.is-selected {
@@ -1466,7 +1443,7 @@ body:has(.guest-page) {
         inset 0 1px 0 rgba(255, 255, 255, 0.3);
     transition:
         background-color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         box-shadow 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 

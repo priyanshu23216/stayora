@@ -1,5 +1,5 @@
 body:has(.listings-filters) {
-    background: #f7f4ee;
+    background: #fafaf9;
 }
 
 .listings-filters {
@@ -21,14 +21,8 @@ body:has(.listings-filters) {
     width: 100%;
     padding: 12px;
     overflow: visible;
-    background: linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.86) 0%,
-        rgba(248, 248, 252, 0.74) 100%
-    );
-    backdrop-filter: saturate(220%) blur(28px);
-    -webkit-backdrop-filter: saturate(220%) blur(28px);
-    border: 1px solid rgba(255, 255, 255, 0.88);
+    background: #ffffff;
+    border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 26px;
     box-shadow:
         0 0 0 1px rgba(15, 23, 42, 0.065),
@@ -89,8 +83,6 @@ body:has(.listings-filters) {
         rgba(255, 255, 255, 0.92) 0%,
         rgba(236, 244, 255, 0.68) 100%
     );
-    backdrop-filter: saturate(200%) blur(14px);
-    -webkit-backdrop-filter: saturate(200%) blur(14px);
     border: 1px solid rgba(0, 113, 227, 0.16);
     box-shadow:
         0 8px 22px -8px rgba(0, 113, 227, 0.2),
@@ -98,12 +90,11 @@ body:has(.listings-filters) {
         inset 0 -1px 1px rgba(0, 113, 227, 0.08);
     opacity: 0;
     transform-origin: center center;
-    will-change: transform, width, height, opacity;
     transition:
-        transform 0.36s cubic-bezier(0.28, 1.26, 0.48, 1),
-        width 0.34s cubic-bezier(0.28, 1.26, 0.48, 1),
-        height 0.34s cubic-bezier(0.28, 1.26, 0.48, 1),
-        opacity 0.22s ease;
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.18s ease;
 }
 
 .filter-form:hover {
@@ -148,7 +139,7 @@ body:has(.listings-filters) {
         background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         box-shadow 0.26s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .filter-group.has-active-filter .stayora-select-trigger {
@@ -168,7 +159,7 @@ body:has(.listings-filters) {
 
 .filter-group.is-open .stayora-select-trigger,
 .stayora-select-trigger:focus-visible {
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border-color: rgba(27, 77, 126, 0.42);
     box-shadow: 0 0 0 3px rgba(27, 77, 126, 0.12);
     outline: none;
@@ -178,7 +169,7 @@ body:has(.listings-filters) {
     width: 34px;
     height: 34px;
     border-radius: 8px;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.08);
     color: #5e554a;
     display: inline-flex;
@@ -189,13 +180,13 @@ body:has(.listings-filters) {
         background-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         border-color 0.24s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
         color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.32s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.32s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .filter-icon svg {
     width: 16px;
     height: 16px;
-    transition: transform 0.32s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+    transition: transform 0.32s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .stayora-select-trigger:hover .filter-icon,
@@ -267,7 +258,7 @@ body:has(.listings-filters) {
     color: #86868b;
     flex-shrink: 0;
     transition:
-        transform 0.36s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1)),
+        transform 0.36s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1)),
         color 0.22s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1));
 }
 
@@ -287,14 +278,8 @@ body:has(.listings-filters) {
     right: 0;
     min-width: 262px;
     padding: 8px;
-    background: linear-gradient(
-        180deg,
-        rgba(38, 38, 44, 0.86) 0%,
-        rgba(18, 18, 22, 0.92) 100%
-    );
-    backdrop-filter: saturate(230%) blur(34px);
-    -webkit-backdrop-filter: saturate(230%) blur(34px);
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: #1b1815;
+    border: 1px solid rgba(235, 217, 180, 0.16);
     border-radius: 22px;
     box-shadow:
         0 30px 70px -12px rgba(0, 0, 0, 0.56),
@@ -348,8 +333,8 @@ body:has(.listings-filters) {
     transform: translate3d(0, 0, 0) scale(1);
     pointer-events: auto;
     transition:
-        opacity 0.28s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.42s cubic-bezier(0.22, 1.14, 0.36, 1),
+        opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 0s linear 0s;
 }
 
@@ -365,8 +350,6 @@ body:has(.listings-filters) {
         rgba(255, 255, 255, 0.18) 0%,
         rgba(255, 255, 255, 0.08) 100%
     );
-    backdrop-filter: saturate(210%) blur(14px);
-    -webkit-backdrop-filter: saturate(210%) blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.24);
     box-shadow:
         0 8px 22px -6px rgba(0, 0, 0, 0.42),
@@ -374,12 +357,11 @@ body:has(.listings-filters) {
         inset 0 -1px 1px rgba(41, 151, 255, 0.16);
     opacity: 0;
     transform-origin: center center;
-    will-change: transform, width, height, opacity;
     transition:
-        transform 0.34s cubic-bezier(0.28, 1.28, 0.48, 1),
-        width 0.3s cubic-bezier(0.28, 1.28, 0.48, 1),
-        height 0.3s cubic-bezier(0.28, 1.28, 0.48, 1),
-        opacity 0.2s ease;
+        transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.16s ease;
 }
 
 .stayora-menu-liquid-pill.is-stretching {
@@ -513,20 +495,8 @@ body:has(.listings-filters) {
     cursor: pointer;
     transition:
         color 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.24s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
 }
-
-.filter-group.is-open .stayora-select-option {
-    animation: stayoraOptionReveal 0.32s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
-}
-
-.filter-group.is-open .stayora-select-option:nth-of-type(1) { animation-delay: 0.02s; }
-.filter-group.is-open .stayora-select-option:nth-of-type(2) { animation-delay: 0.036s; }
-.filter-group.is-open .stayora-select-option:nth-of-type(3) { animation-delay: 0.052s; }
-.filter-group.is-open .stayora-select-option:nth-of-type(4) { animation-delay: 0.068s; }
-.filter-group.is-open .stayora-select-option:nth-of-type(5) { animation-delay: 0.084s; }
-.filter-group.is-open .stayora-select-option:nth-of-type(6) { animation-delay: 0.1s; }
-.filter-group.is-open .stayora-select-option:nth-of-type(n+7) { animation-delay: 0.112s; }
 
 .stayora-select-option[hidden] {
     display: none;
@@ -590,7 +560,7 @@ body:has(.listings-filters) {
     transform: scale(0.55) rotate(-8deg);
     transition:
         opacity 0.2s var(--ease-stayora-out, cubic-bezier(0.16, 1, 0.3, 1)),
-        transform 0.34s var(--ease-stayora-spring, cubic-bezier(0.32, 1.24, 0.52, 1));
+        transform 0.34s var(--ease-stayora-spring, cubic-bezier(0.22, 1, 0.36, 1));
     flex-shrink: 0;
 }
 
@@ -616,7 +586,7 @@ body:has(.listings-filters) {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0;
-    color: #fdfbf7;
+    color: #ffffff;
     background-color: #1b4d7e;
     border: 1px solid #1b4d7e;
     border-radius: 9px;
@@ -652,7 +622,7 @@ body:has(.listings-filters) {
     font-weight: 500;
     letter-spacing: 0;
     color: #5e554a;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.12);
     text-decoration: none;
     padding: 10px 16px;
@@ -666,7 +636,7 @@ body:has(.listings-filters) {
 
 .filter-reset:hover {
     color: #1f1b16;
-    background-color: #e6dfd2;
+    background-color: #eaeae6;
     border-color: rgba(31, 27, 22, 0.22);
     transform: translateY(-1px);
 }
@@ -697,14 +667,13 @@ body:has(.listings-filters) {
 }
 
 .listings-eyebrow .brand-mark-svg {
-    width: 20px;
-    height: 20px;
-    padding: 3px;
-    box-sizing: border-box;
-    border-radius: 5px;
-    background: radial-gradient(circle at 26% 20%, #2c251e 0%, #1a1613 55%, #120f0d 100%);
-    border: 1px solid rgba(215, 189, 143, 0.24);
-    color: #d7bd8f;
+    width: 18px;
+    height: 16px;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: #1b4d7e;
 }
 
 .listings-heading {
@@ -758,39 +727,20 @@ body:has(.listings-filters) {
     pointer-events: none;
 }
 
-@keyframes stayoraCardFadeIn {
-    from {
-        opacity: 0;
-        transform: translate3d(0, 14px, 0) scale(0.992);
-    }
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
 .listing-card {
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 16px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
-    animation: stayoraCardFadeIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-    will-change: transform;
+    contain: layout style;
     transition:
-        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
-.listings-grid .listing-card:nth-child(2) { animation-delay: 0.035s; }
-.listings-grid .listing-card:nth-child(3) { animation-delay: 0.07s; }
-.listings-grid .listing-card:nth-child(4) { animation-delay: 0.105s; }
-.listings-grid .listing-card:nth-child(5) { animation-delay: 0.14s; }
-.listings-grid .listing-card:nth-child(6) { animation-delay: 0.175s; }
-.listings-grid .listing-card:nth-child(n+7) { animation-delay: 0.2s; }
 
 @media (hover: hover) and (pointer: fine) {
     .listing-card:hover {
@@ -813,9 +763,7 @@ body:has(.listings-filters) {
     width: 100%;
     aspect-ratio: 16 / 10;
     overflow: hidden;
-    background: linear-gradient(110deg, #efe9df 30%, #f7f4ee 50%, #efe9df 70%);
-    background-size: 200% 100%;
-    animation: stayoraShimmer 1.6s ease-in-out infinite;
+    background-color: #f4f4f2;
 }
 
 .listing-img-box::after {
@@ -824,7 +772,7 @@ body:has(.listings-filters) {
     inset: 0;
     background: linear-gradient(to top, rgba(20, 17, 15, 0.26) 0%, transparent 48%);
     opacity: 0;
-    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
 }
 
@@ -833,9 +781,7 @@ body:has(.listings-filters) {
     height: 100%;
     object-fit: cover;
     display: block;
-    transform: translate3d(0, 0, 0) scale(1);
-    animation: stayoraImgFade 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
-    transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -859,11 +805,9 @@ body:has(.listings-filters) {
     text-transform: capitalize;
     letter-spacing: 0.01em;
     color: #f4eee2;
-    background-color: rgba(20, 17, 15, 0.72);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    background-color: rgba(20, 18, 15, 0.84);
     border: 1px solid rgba(235, 217, 180, 0.22);
-    box-shadow: 0 4px 12px rgba(10, 8, 6, 0.2);
+    box-shadow: 0 2px 8px rgba(10, 8, 6, 0.2);
     padding: 4px 10px;
     border-radius: 7px;
 }
@@ -983,7 +927,7 @@ body:has(.listings-filters) {
     .listing-explore-pill:hover {
         background-color: #1b4d7e;
         border-color: #1b4d7e;
-        color: #fdfbf7;
+        color: #ffffff;
         transform: translate3d(2px, 0, 0);
     }
 }
@@ -1018,7 +962,7 @@ body:has(.listings-filters) {
 .view-more-btn:hover {
     background-color: #1b4d7e;
     border-color: #1b4d7e;
-    color: #fdfbf7;
+    color: #ffffff;
 }
 
 .view-more-btn:active {
@@ -1029,7 +973,7 @@ body:has(.listings-filters) {
 .no-listings {
     text-align: center;
     padding: 56px 28px;
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.1);
     border-radius: 16px;
     box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
@@ -1058,7 +1002,7 @@ body:has(.listings-filters) {
     padding: 11px 24px;
     background-color: #1b4d7e;
     border-color: #1b4d7e;
-    color: #fdfbf7;
+    color: #ffffff;
 }
 
 .no-listings .view-more-btn:hover {
@@ -1089,7 +1033,7 @@ body:has(.listings-filters) {
     font-weight: 500;
     letter-spacing: 0;
     color: #1f1b16;
-    background-color: #fdfbf7;
+    background-color: #ffffff;
     border: 1px solid rgba(31, 27, 22, 0.14);
     border-radius: 8px;
     padding: 9px 18px;
@@ -1106,7 +1050,7 @@ body:has(.listings-filters) {
     .pagination-btn:hover {
         background-color: #1b4d7e;
         border-color: #1b4d7e;
-        color: #fdfbf7;
+        color: #ffffff;
         transform: translate3d(0, -1px, 0);
     }
 }
@@ -1122,7 +1066,7 @@ body:has(.listings-filters) {
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     color: #5e554a;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     border: 1px solid rgba(31, 27, 22, 0.09);
     border-radius: 8px;
     padding: 9px 14px;
@@ -1362,7 +1306,7 @@ body:has(.listings-filters) {
     height: 48px;
     border-radius: 8px;
     overflow: hidden;
-    background-color: #efe9df;
+    background-color: #f4f4f2;
     flex-shrink: 0;
     display: block;
 }

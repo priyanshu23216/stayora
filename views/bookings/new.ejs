@@ -88,7 +88,7 @@
             <div class="booking-summary-card" id="priceSummary" data-price="<%= room.PRICE_PER_NIGHT %>">
 
                 <div class="summary-room-header">
-                    <img src="<%= roomImage %>" alt="<%= room.ROOM_TYPE %>" class="summary-room-img">
+                    <img src="<%= roomImage %>" alt="<%= room.ROOM_TYPE %>" class="summary-room-img" decoding="async">
                     <div class="summary-room-info">
                         <span class="summary-prop-name"><%= room.property_title %></span>
                         <h2 class="summary-room-name"><%= room.ROOM_TYPE %></h2>

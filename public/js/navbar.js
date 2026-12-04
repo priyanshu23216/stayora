@@ -110,36 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
         window.addEventListener("scroll", onScroll, { passive: true });
     }
 
-    const glassSurfaces = document.querySelectorAll(".site-header, .filter-form");
-    for (const surface of glassSurfaces) {
-        const updatePointer = (event) => {
-            const rect = surface.getBoundingClientRect();
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-            surface.style.setProperty("--gx", `${x}px`);
-            surface.style.setProperty("--gy", `${y}px`);
-            surface.style.setProperty("--g-opacity", "1");
-        };
-
-        surface.addEventListener("pointermove", updatePointer);
-        surface.addEventListener("pointerenter", updatePointer);
-
-        surface.addEventListener("pointerdown", (event) => {
-            updatePointer(event);
-            surface.classList.add("is-glass-dragging");
-        });
-
-        const releaseDrag = () => {
-            surface.classList.remove("is-glass-dragging");
-        };
-
-        surface.addEventListener("pointerup", releaseDrag);
-        surface.addEventListener("pointercancel", releaseDrag);
-        surface.addEventListener("pointerleave", () => {
-            releaseDrag();
-            surface.style.setProperty("--g-opacity", "0");
-        });
-    }
+    // Cursor-following radial glow listeners removed for calm, zero-overhead 165Hz rendering
 
     if (navMenu) {
         const pill = document.createElement("span");
@@ -259,18 +230,29 @@ document.addEventListener("DOMContentLoaded", () => {
             item.addEventListener("focus", () => glideProfilePillTo(item, false));
         });
 
-        navProfileMenu.addEventListener("pointermove", (event) => {
-            const rect = navProfileMenu.getBoundingClientRect();
-            navProfileMenu.style.setProperty("--pmx", `${event.clientX - rect.left}px`);
-            navProfileMenu.style.setProperty("--pmy", `${event.clientY - rect.top}px`);
-            navProfileMenu.style.setProperty("--pm-opacity", "1");
+        let profileMenuRect = null;
+        let profileMoveRaf = 0;
+        let profileLastEvent = null;
 
-            const hitEl = document.elementFromPoint(event.clientX, event.clientY);
-            const hitItem = hitEl ? hitEl.closest(".nav-profile-item") : null;
-            if (hitItem && navProfileMenu.contains(hitItem) && hitItem !== activeProfileItem) {
-                glideProfilePillTo(hitItem, true);
-            }
-        });
+        navProfileMenu.addEventListener("pointerenter", () => {
+            profileMenuRect = navProfileMenu.getBoundingClientRect();
+        }, { passive: true });
+
+        navProfileMenu.addEventListener("pointermove", (event) => {
+            if (!isProfileDragging) return;
+            profileLastEvent = event;
+            if (profileMoveRaf) return;
+            profileMoveRaf = window.requestAnimationFrame(() => {
+                profileMoveRaf = 0;
+                const ev = profileLastEvent;
+                if (!ev) return;
+                const hitEl = document.elementFromPoint(ev.clientX, ev.clientY);
+                const hitItem = hitEl ? hitEl.closest(".nav-profile-item") : null;
+                if (hitItem && navProfileMenu.contains(hitItem) && hitItem !== activeProfileItem) {
+                    glideProfilePillTo(hitItem, true);
+                }
+            });
+        }, { passive: true });
 
         navProfileMenu.addEventListener("pointerdown", (event) => {
             isProfileDragging = true;
@@ -299,11 +281,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         navProfileMenu.addEventListener("pointerleave", () => {
+            profileMenuRect = null;
+            if (profileMoveRaf) {
+                window.cancelAnimationFrame(profileMoveRaf);
+                profileMoveRaf = 0;
+            }
             navProfileMenu.style.setProperty("--pm-opacity", "0");
             if (!isProfileDragging) {
                 clearProfileLiquid();
             }
-        });
+        }, { passive: true });
 
         const cancelProfileClose = () => {
             if (profileCloseTimer) {
@@ -450,29 +437,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         };
 
-        const updateSearchSheen = (event) => {
-            const rect = searchForm.getBoundingClientRect();
-            searchForm.style.setProperty("--sx", `${event.clientX - rect.left}px`);
-            searchForm.style.setProperty("--sy", `${event.clientY - rect.top}px`);
-            searchForm.style.setProperty("--s-opacity", "1");
-        };
-
-        searchForm.addEventListener("pointermove", updateSearchSheen);
-        searchForm.addEventListener("pointerenter", updateSearchSheen);
-        searchForm.addEventListener("pointerleave", () => {
-            searchForm.style.setProperty("--s-opacity", "0");
-        });
-
-        searchPopover.addEventListener("pointermove", (event) => {
-            const rect = searchPopover.getBoundingClientRect();
-            searchPopover.style.setProperty("--smx", `${event.clientX - rect.left}px`);
-            searchPopover.style.setProperty("--smy", `${event.clientY - rect.top}px`);
-            searchPopover.style.setProperty("--sm-opacity", "1");
-        });
-
-        searchPopover.addEventListener("pointerleave", () => {
-            searchPopover.style.setProperty("--sm-opacity", "0");
-        });
+        // No cursor-following sheen glow on search input or popover for crisp, calm chrome
 
         if (popoverList) {
             popoverList.addEventListener("pointerleave", () => {

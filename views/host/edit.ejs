@@ -313,7 +313,7 @@
                 <div class="host-field host-field-full">
                     <label>Current Cover Photo</label>
                     <div class="host-preview-single">
-                        <img src="<%= property.image %>" alt="<%= property.title %>">
+                        <img src="<%= property.image %>" alt="<%= property.title %>" decoding="async">
                     </div>
                 </div>
 
@@ -334,7 +334,7 @@
                         <label>Current Gallery Photos</label>
                         <div class="host-preview-grid">
                             <% for (let img of propertyImages) { %>
-                                <img src="<%= img.IMAGE_URL %>" alt="<%= property.title %> gallery photo">
+                                <img src="<%= img.IMAGE_URL %>" alt="<%= property.title %> gallery photo" loading="lazy" decoding="async">
                             <% } %>
                         </div>
                     </div>
